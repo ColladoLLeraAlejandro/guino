@@ -1,0 +1,965 @@
+{
+ "ejes": "glTF: Y arriba, frente a +Z. Metros. Origen en el suelo y en el centro.",
+ "licencia": "Hechas para este juego (encargo 31). Sin paquetes de terceros. Las letras, con la fuente que trae Blender.",
+ "color": "el color va en los vértices (COLOR_0), uno por parte, de la paleta de src/aspecto/paleta.ts",
+ "sin_contorno": "mallas que empiezan por luz_, pintado_ o humo_",
+ "solo_para_ensenar": "mallas «poste» y «pared»: sostienen la pieza suelta; en el juego va colgada de otra cosa",
+ "grupos": [
+  {
+   "id": "aserradero",
+   "rotulo": "El aserradero (11)"
+  },
+  {
+   "id": "senderos",
+   "rotulo": "Los senderos (6)"
+  },
+  {
+   "id": "lumbre",
+   "rotulo": "Añadidos de la Lumbre (6)"
+  },
+  {
+   "id": "cosas",
+   "rotulo": "Cosas que se llevan (6)"
+  },
+  {
+   "id": "cueva",
+   "rotulo": "La cueva (9)"
+  },
+  {
+   "id": "letreros",
+   "rotulo": "Letreros y búho (9)"
+  }
+ ],
+ "piezas": {
+  "caseta_fausto": {
+   "archivo": "caseta_fausto.glb",
+   "grupo": "aserradero",
+   "rotulo": "Caseta de Fausto (4 × 3 m)",
+   "tamano": {
+    "ancho": 4.66,
+    "fondo": 3.71,
+    "alto": 3.44
+   },
+   "triangulos": 2988,
+   "bytes": 119304,
+   "mallas": [
+    "caseta",
+    "cristal",
+    "tejado",
+    "nieve",
+    "banco_siesta",
+    "clavo_gafas"
+   ],
+   "nota": "Abierta por delante a la derecha (la puerta, x 4 del plano), para que se vea dentro: el banco de la siesta y el clavo de las gafas en la pared del fondo, a 1,3 m."
+  },
+  "casa_fausto": {
+   "archivo": "casa_fausto.glb",
+   "grupo": "aserradero",
+   "rotulo": "Casa de Fausto (5 × 4 m)",
+   "tamano": {
+    "ancho": 5.76,
+    "fondo": 4.81,
+    "alto": 4.34
+   },
+   "triangulos": 2786,
+   "bytes": 109608,
+   "mallas": [
+    "casa",
+    "zocalo",
+    "puerta_ventana",
+    "tejado",
+    "nieve",
+    "encendida_cristal",
+    "apagada_cristal",
+    "luz_encendida"
+   ],
+   "nota": "Dos ventanas en el mismo sitio: «encendida_cristal» con su charco «luz_encendida» (1,8 m hacia el sur) y «apagada_cristal». Se enseña una.",
+   "variantes": {
+    "encendida": "^apagada",
+    "apagada": "encendida"
+   }
+  },
+  "sierra": {
+   "archivo": "sierra.glb",
+   "grupo": "aserradero",
+   "rotulo": "La sierra (4 × 2 m)",
+   "tamano": {
+    "ancho": 4.1,
+    "fondo": 2.12,
+    "alto": 1.55
+   },
+   "triangulos": 1852,
+   "bytes": 67364,
+   "mallas": [
+    "sierra",
+    "hoja",
+    "motor",
+    "tronco",
+    "nieve"
+   ],
+   "nota": "La hoja es «hoja» (el juego la puede girar: eje X de la pieza, en x 0,4 y a 1,0 m de alto)."
+  },
+  "brasero_serrin": {
+   "archivo": "brasero_serrin.glb",
+   "grupo": "aserradero",
+   "rotulo": "Brasero del serrín",
+   "tamano": {
+    "ancho": 1.2,
+    "fondo": 0.96,
+    "alto": 1.47
+   },
+   "triangulos": 1016,
+   "bytes": 32340,
+   "mallas": [
+    "brasero",
+    "brillo",
+    "brasas",
+    "humo_brasero"
+   ]
+  },
+  "tronco_comer": {
+   "archivo": "tronco_comer.glb",
+   "grupo": "aserradero",
+   "rotulo": "Tronco donde come",
+   "tamano": {
+    "ancho": 1.14,
+    "fondo": 1.14,
+    "alto": 0.75
+   },
+   "triangulos": 704,
+   "bytes": 23876,
+   "mallas": [
+    "tocon",
+    "fiambrera",
+    "nieve"
+   ]
+  },
+  "pila_troncos": {
+   "archivo": "pila_troncos.glb",
+   "grupo": "aserradero",
+   "rotulo": "Pila de troncos (1,5 m)",
+   "tamano": {
+    "ancho": 3.5,
+    "fondo": 2.2,
+    "alto": 1.53
+   },
+   "triangulos": 3804,
+   "bytes": 128200,
+   "mallas": [
+    "troncos",
+    "cortes",
+    "estacas",
+    "nieve"
+   ],
+   "nota": "3 × 2 m y 1,5 de alto con la nieve. Para las de 5 × 2 del plano, dos pilas juntas."
+  },
+  "lena_cortada": {
+   "archivo": "lena_cortada.glb",
+   "grupo": "aserradero",
+   "rotulo": "Leña cortada (para cargar)",
+   "tamano": {
+    "ancho": 2.0,
+    "fondo": 1.06,
+    "alto": 0.97
+   },
+   "triangulos": 1236,
+   "bytes": 49680,
+   "mallas": [
+    "lena",
+    "cortes",
+    "hacha",
+    "nieve"
+   ]
+  },
+  "cuadra": {
+   "archivo": "cuadra.glb",
+   "grupo": "aserradero",
+   "rotulo": "Cuadra (4 × 4 m, abierta al oeste)",
+   "tamano": {
+    "ancho": 4.66,
+    "fondo": 4.7,
+    "alto": 3.72
+   },
+   "triangulos": 2284,
+   "bytes": 80860,
+   "mallas": [
+    "cuadra",
+    "heno",
+    "tejado",
+    "nieve"
+   ],
+   "nota": "Abierta al oeste (-X). Al sur, media pared de 1,05 m para que desde la cámara se vea a Petra dentro. Pesebre con heno contra el este."
+  },
+  "abuelo": {
+   "archivo": "abuelo.glb",
+   "grupo": "aserradero",
+   "rotulo": "El Abuelo (pino viejo, hueco al sur)",
+   "tamano": {
+    "ancho": 4.6,
+    "fondo": 4.6,
+    "alto": 7.1
+   },
+   "triangulos": 1292,
+   "bytes": 39272,
+   "mallas": [
+    "tronco",
+    "hueco",
+    "copa",
+    "nieve"
+   ],
+   "nota": "Tronco de 1,9 m de ancho; el hueco (1 m de alto) mira al sur (-Y en Blender, +Z en el juego). Copa de 4,6 m de ancho y 7 m de alto."
+  },
+  "letrero_aserradero": {
+   "archivo": "letrero_aserradero.glb",
+   "grupo": "aserradero",
+   "rotulo": "Letrero «ASERRADERO FAUSTO»",
+   "tamano": {
+    "ancho": 2.52,
+    "fondo": 0.46,
+    "alto": 1.87
+   },
+   "triangulos": 1144,
+   "bytes": 41720,
+   "mallas": [
+    "letrero",
+    "pintado_letras",
+    "nieve"
+   ]
+  },
+  "trineo": {
+   "archivo": "trineo.glb",
+   "grupo": "aserradero",
+   "rotulo": "Trineo del vecino",
+   "tamano": {
+    "ancho": 1.91,
+    "fondo": 0.74,
+    "alto": 0.35
+   },
+   "triangulos": 1316,
+   "bytes": 48900,
+   "mallas": [
+    "patines",
+    "trineo",
+    "nieve"
+   ]
+  },
+  "banco_piedra": {
+   "archivo": "banco_piedra.glb",
+   "grupo": "senderos",
+   "rotulo": "Banco de piedra",
+   "tamano": {
+    "ancho": 1.7,
+    "fondo": 0.72,
+    "alto": 0.64
+   },
+   "triangulos": 680,
+   "bytes": 22784,
+   "mallas": [
+    "banco",
+    "nieve"
+   ],
+   "nota": "La mitad izquierda sin nieve: ahí se sienta Ramiro."
+  },
+  "carbonera": {
+   "archivo": "carbonera.glb",
+   "grupo": "senderos",
+   "rotulo": "Carbonera humeando (3 m)",
+   "tamano": {
+    "ancho": 3.3,
+    "fondo": 3.3,
+    "alto": 2.41
+   },
+   "triangulos": 1308,
+   "bytes": 36284,
+   "mallas": [
+    "carbonera",
+    "nieve",
+    "brasas",
+    "humo_carbonera"
+   ],
+   "nota": "Da calor. El humo es «humo_carbonera» (sin contorno; el juego lo puede mover)."
+  },
+  "letrero_flecha": {
+   "archivo": "letrero_flecha.glb",
+   "grupo": "senderos",
+   "rotulo": "Letrero «ASERRADERO →»",
+   "tamano": {
+    "ancho": 1.32,
+    "fondo": 0.44,
+    "alto": 1.5
+   },
+   "triangulos": 494,
+   "bytes": 18704,
+   "mallas": [
+    "letrero",
+    "pintado_letras",
+    "nieve"
+   ]
+  },
+  "respiradero": {
+   "archivo": "respiradero.glb",
+   "grupo": "senderos",
+   "rotulo": "Respiradero (grieta con vaho)",
+   "tamano": {
+    "ancho": 2.7,
+    "fondo": 1.97,
+    "alto": 1.4
+   },
+   "triangulos": 848,
+   "bytes": 23368,
+   "mallas": [
+    "roca",
+    "grieta",
+    "nieve",
+    "humo_vaho"
+   ],
+   "nota": "La grieta mide 1 m de alto y mira al sur. Delante, la nieve derretida deja ver la roca."
+  },
+  "tronco_arroyo": {
+   "archivo": "tronco_arroyo.glb",
+   "grupo": "senderos",
+   "rotulo": "Tronco sobre el arroyo helado (4 m)",
+   "tamano": {
+    "ancho": 4.3,
+    "fondo": 3.36,
+    "alto": 0.89
+   },
+   "triangulos": 856,
+   "bytes": 29884,
+   "mallas": [
+    "tronco",
+    "corte",
+    "hielo",
+    "pintado_grietas",
+    "nieve"
+   ],
+   "nota": "El tronco va de oeste a este (4 m, a 0,36 m del suelo); el arroyo, de norte a sur (1,6 m de hielo)."
+  },
+  "sendero_tramo": {
+   "archivo": "sendero_tramo.glb",
+   "grupo": "senderos",
+   "rotulo": "Tramo de sendero pisado (4 × 1,4 m)",
+   "tamano": {
+    "ancho": 4.0,
+    "fondo": 1.93,
+    "alto": 0.09
+   },
+   "triangulos": 688,
+   "bytes": 18632,
+   "mallas": [
+    "pintado_senda",
+    "pintado_huellas",
+    "nieve"
+   ],
+   "nota": "Se repite en fila para hacer los senderos. La senda y las huellas van sin contorno."
+  },
+  "ventana_candela": {
+   "archivo": "ventana_candela.glb",
+   "grupo": "lumbre",
+   "rotulo": "Ventana de Candela con luz",
+   "tamano": {
+    "ancho": 1.88,
+    "fondo": 0.34,
+    "alto": 1.91
+   },
+   "triangulos": 890,
+   "bytes": 38592,
+   "mallas": [
+    "pared",
+    "ventana",
+    "contraventanas",
+    "cristal_encendido",
+    "nieve",
+    "luz_candela"
+   ],
+   "nota": "«pared» es solo para enseñarla suelta: en el juego va sobre la casa de Ramiro (x 17, z 3). El charco «luz_candela» mide 3 × 2 m (x 16 a 18, z 4 a 5)."
+  },
+  "cartel_se_busca": {
+   "archivo": "cartel_se_busca.glb",
+   "grupo": "lumbre",
+   "rotulo": "Cartel «Se busca»",
+   "tamano": {
+    "ancho": 0.53,
+    "fondo": 0.06,
+    "alto": 1.69
+   },
+   "triangulos": 493,
+   "bytes": 18544,
+   "mallas": [
+    "poste",
+    "cartel",
+    "pintado_dibujo"
+   ],
+   "nota": "«poste» es solo para enseñarlo suelto: en el juego va en la farola (x 13, z 5), con el papel a 1,35 m."
+  },
+  "latas_cuerda": {
+   "archivo": "latas_cuerda.glb",
+   "grupo": "lumbre",
+   "rotulo": "Latas atadas a la cuerda (3)",
+   "tamano": {
+    "ancho": 1.6,
+    "fondo": 0.16,
+    "alto": 1.63
+   },
+   "triangulos": 328,
+   "bytes": 17576,
+   "mallas": [
+    "poste",
+    "cuerda",
+    "latas"
+   ],
+   "nota": "La cuerda va a 1,62 m, la del tendedero de la plaza. «poste»: solo para enseñarlas sueltas. Cada lata es parte de «latas»."
+  },
+  "manta_turquesa_tendida": {
+   "archivo": "manta_turquesa_tendida.glb",
+   "grupo": "lumbre",
+   "rotulo": "Manta turquesa tendida",
+   "tamano": {
+    "ancho": 2.0,
+    "fondo": 0.11,
+    "alto": 1.67
+   },
+   "triangulos": 664,
+   "bytes": 25964,
+   "mallas": [
+    "poste",
+    "cuerda",
+    "manta",
+    "pintado_rayas"
+   ],
+   "nota": "La cuerda, a 1,62 m. «poste»: solo para enseñarla suelta."
+  },
+  "estufa_brasas": {
+   "archivo": "estufa_brasas.glb",
+   "grupo": "lumbre",
+   "rotulo": "Estufa en brasas",
+   "tamano": {
+    "ancho": 1.0,
+    "fondo": 1.0,
+    "alto": 2.48
+   },
+   "triangulos": 796,
+   "bytes": 29496,
+   "mallas": [
+    "estufa",
+    "hierros",
+    "brasas",
+    "nieve",
+    "humo_estufa"
+   ],
+   "nota": "Roja como la de la plaza; de noche, solo la boquilla brilla."
+  },
+  "puente_barandilla": {
+   "archivo": "puente_barandilla.glb",
+   "grupo": "lumbre",
+   "rotulo": "Puente con barandilla (4 m)",
+   "tamano": {
+    "ancho": 4.6,
+    "fondo": 1.8,
+    "alto": 1.38
+   },
+   "triangulos": 2200,
+   "bytes": 129584,
+   "mallas": [
+    "puente",
+    "barandilla",
+    "nieve"
+   ],
+   "nota": "Va de oeste a este; 1,5 m de ancho; el tablero sube 0,25 m en el centro."
+  },
+  "manta_turquesa_doblada": {
+   "archivo": "manta_turquesa_doblada.glb",
+   "grupo": "cosas",
+   "rotulo": "Manta turquesa doblada",
+   "tamano": {
+    "ancho": 0.53,
+    "fondo": 0.39,
+    "alto": 0.25
+   },
+   "triangulos": 588,
+   "bytes": 16112,
+   "mallas": [
+    "manta",
+    "pintado_raya"
+   ]
+  },
+  "manta_cuadros_doblada": {
+   "archivo": "manta_cuadros_doblada.glb",
+   "grupo": "cosas",
+   "rotulo": "Manta de cuadros doblada",
+   "tamano": {
+    "ancho": 0.53,
+    "fondo": 0.39,
+    "alto": 0.25
+   },
+   "triangulos": 648,
+   "bytes": 20324,
+   "mallas": [
+    "manta",
+    "pintado_cuadros"
+   ]
+  },
+  "tronco_cargar": {
+   "archivo": "tronco_cargar.glb",
+   "grupo": "cosas",
+   "rotulo": "Tronco para cargar",
+   "tamano": {
+    "ancho": 0.92,
+    "fondo": 0.26,
+    "alto": 0.34
+   },
+   "triangulos": 152,
+   "bytes": 8312,
+   "mallas": [
+    "tronco",
+    "corte"
+   ]
+  },
+  "pina": {
+   "archivo": "pina.glb",
+   "grupo": "cosas",
+   "rotulo": "Piña",
+   "tamano": {
+    "ancho": 0.18,
+    "fondo": 0.19,
+    "alto": 0.18
+   },
+   "triangulos": 620,
+   "bytes": 15692,
+   "mallas": [
+    "pina"
+   ]
+  },
+  "zanahoria": {
+   "archivo": "zanahoria.glb",
+   "grupo": "cosas",
+   "rotulo": "Zanahoria",
+   "tamano": {
+    "ancho": 0.35,
+    "fondo": 0.1,
+    "alto": 0.12
+   },
+   "triangulos": 120,
+   "bytes": 9108,
+   "mallas": [
+    "zanahoria",
+    "hojas"
+   ]
+  },
+  "gafas_serrar": {
+   "archivo": "gafas_serrar.glb",
+   "grupo": "cosas",
+   "rotulo": "Gafas de serrar",
+   "tamano": {
+    "ancho": 0.28,
+    "fondo": 0.14,
+    "alto": 0.11
+   },
+   "triangulos": 256,
+   "bytes": 13632,
+   "mallas": [
+    "montura",
+    "cristales",
+    "correa"
+   ]
+  },
+  "cueva_pared": {
+   "archivo": "cueva_pared.glb",
+   "grupo": "cueva",
+   "rotulo": "La pared de la cueva (14 × 10 m)",
+   "tamano": {
+    "ancho": 14.81,
+    "fondo": 10.65,
+    "alto": 3.56
+   },
+   "triangulos": 4044,
+   "bytes": 102384,
+   "mallas": [
+    "roca",
+    "nieve",
+    "carambanos",
+    "pintado_grietas"
+   ],
+   "sitio": {
+    "x": 0,
+    "z": 0,
+    "giro": 0
+   },
+   "nota": "El anillo de roca, de 14 × 10 por dentro, centrado en el plano: la casilla (x, z) del plano va en (x − 7, z − 5). Abierta por delante (+z, la cámara) y sin techo; alta al fondo (3,5 m), baja delante (≤ 1 m). La boca, en el borde de delante, de x −1 a 3 (casillas 6 a 9; centro x 1, z 5). La grieta tibia, pintada en el fondo en x −3,5 (de 0,25 a 2,15 m). Los carámbanos largos de la casilla k, en la pared oeste (x −5,6, z −0,5)."
+  },
+  "cueva_suelo": {
+   "archivo": "cueva_suelo.glb",
+   "grupo": "cueva",
+   "rotulo": "El suelo de la cueva (14 × 10 m)",
+   "tamano": {
+    "ancho": 14.4,
+    "fondo": 10.4,
+    "alto": 0.21
+   },
+   "triangulos": 752,
+   "bytes": 40564,
+   "mallas": [
+    "suelo",
+    "losas",
+    "nieve"
+   ],
+   "sitio": {
+    "x": 0,
+    "z": 0,
+    "giro": 0
+   },
+   "nota": "Tierra apisonada; va debajo de cueva_pared, en el mismo sitio. La nieve entra por la boca (x −1 a 3, z 5) hasta z 2,9."
+  },
+  "cueva_hogar": {
+   "archivo": "cueva_hogar.glb",
+   "grupo": "cueva",
+   "rotulo": "Hogar apagado (1,7 m)",
+   "tamano": {
+    "ancho": 1.86,
+    "fondo": 1.62,
+    "alto": 0.32
+   },
+   "triangulos": 588,
+   "bytes": 20328,
+   "mallas": [
+    "piedras",
+    "ceniza",
+    "pintado_huecos"
+   ],
+   "sitio": {
+    "x": -3,
+    "z": 1,
+    "giro": 0
+   },
+   "nota": "Corro de piedras con ceniza y tres huecos de tronco en estrella, a 90°, 210° y 330° (0° = este, 90° = fondo); cada hueco, de 0,05 a 0,55 m del centro. En el plano, casillas H (centro x −3, z 1)."
+  },
+  "cueva_hogar_encendido": {
+   "archivo": "cueva_hogar_encendido.glb",
+   "grupo": "cueva",
+   "rotulo": "Hogar encendido (3 troncos)",
+   "tamano": {
+    "ancho": 1.86,
+    "fondo": 1.62,
+    "alto": 1.07
+   },
+   "triangulos": 994,
+   "bytes": 34092,
+   "mallas": [
+    "piedras",
+    "ceniza",
+    "pintado_huecos",
+    "troncos",
+    "llama",
+    "llama_dentro"
+   ],
+   "sitio": {
+    "x": -3,
+    "z": 1,
+    "giro": 0
+   },
+   "nota": "El mismo corro con los 3 troncos en sus huecos y la llama (naranja por fuera, amarillo dentro): «llama» y «llama_dentro» se pueden mover. Es una cosa, no una luz: no lleva charco cálido (la guía: dentro de la cueva, ninguna luz cálida)."
+  },
+  "cueva_repisa": {
+   "archivo": "cueva_repisa.glb",
+   "grupo": "cueva",
+   "rotulo": "Repisa de piedra (3 huecos)",
+   "tamano": {
+    "ancho": 2.1,
+    "fondo": 0.62,
+    "alto": 0.89
+   },
+   "triangulos": 264,
+   "bytes": 13392,
+   "mallas": [
+    "pies",
+    "repisa",
+    "pintado_huecos"
+   ],
+   "sitio": {
+    "x": 5,
+    "z": -2.6,
+    "giro": 0
+   },
+   "nota": "De cara a la cámara (+z), 2,1 × 0,62 m, arriba a 0,88 m. Los 3 huecos, en x −0,65, 0 y 0,65 (z 0,02), a 0,89 m: ahí van gorro y gafas. En el plano, casillas r (x 11 y 12 de la fila 2)."
+  },
+  "cueva_percha": {
+   "archivo": "cueva_percha.glb",
+   "grupo": "cueva",
+   "rotulo": "Percha de rama (1,8 m)",
+   "tamano": {
+    "ancho": 0.83,
+    "fondo": 0.48,
+    "alto": 1.81
+   },
+   "triangulos": 564,
+   "bytes": 19348,
+   "mallas": [
+    "piedras",
+    "rama",
+    "ganchos"
+   ],
+   "sitio": {
+    "x": 5.5,
+    "z": -0.5,
+    "giro": 0
+   },
+   "nota": "Tres ganchos: a 1,0 m (izquierda, x −0,3), 1,35 m (derecha, x 0,34) y 1,6 m (izquierda); el plumón va en el de 1,35. Casilla P (x 12, fila 4)."
+  },
+  "cueva_charco": {
+   "archivo": "cueva_charco.glb",
+   "grupo": "cueva",
+   "rotulo": "Charco helado (1,5 m)",
+   "tamano": {
+    "ancho": 1.57,
+    "fondo": 1.25,
+    "alto": 0.08
+   },
+   "triangulos": 126,
+   "bytes": 9384,
+   "mallas": [
+    "orilla",
+    "hielo",
+    "pintado_brillo"
+   ],
+   "sitio": {
+    "x": 0.5,
+    "z": 1.5,
+    "giro": 0
+   },
+   "nota": "El espejo: hielo de 1,4 × 1 m con una orilla de piedra; 0,07 m de alto. Casilla c (x 7, fila 6)."
+  },
+  "cueva_lenera": {
+   "archivo": "cueva_lenera.glb",
+   "grupo": "cueva",
+   "rotulo": "Leñera de la cueva (3 palos)",
+   "tamano": {
+    "ancho": 1.83,
+    "fondo": 0.89,
+    "alto": 0.47
+   },
+   "triangulos": 304,
+   "bytes": 11296,
+   "mallas": [
+    "piedras",
+    "palos"
+   ],
+   "sitio": {
+    "x": 3,
+    "z": 2.5,
+    "giro": 0
+   },
+   "nota": "Rincón de 1,9 × 0,9 m abierto hacia la cámara, con 3 palos tumbados. «palos» se puede esconder si la leña se acaba. Casillas L (x 9 y 10, fila 7)."
+  },
+  "cueva_nido": {
+   "archivo": "cueva_nido.glb",
+   "grupo": "cueva",
+   "rotulo": "Nido de paja (2,4 m)",
+   "tamano": {
+    "ancho": 2.74,
+    "fondo": 2.4,
+    "alto": 0.45
+   },
+   "triangulos": 1308,
+   "bytes": 42744,
+   "mallas": [
+    "paja",
+    "ramas",
+    "hueco_manta"
+   ],
+   "sitio": {
+    "x": 1,
+    "z": -1,
+    "giro": 0
+   },
+   "nota": "2,4 × 2,0 m, 0,3 m de borde. El hueco de la manta doblada (0,62 × 0,46, marco de ramitas) a la izquierda: centro x −0,42, z −0,05, cama a 0,11 m. Mota se echa a la derecha (x 0,5, z 0,25), a 0,11 m. Casillas N (x 6 a 9, filas 3 y 4)."
+  },
+  "letrero_dibujo_casilda": {
+   "archivo": "letrero_dibujo_casilda.glb",
+   "grupo": "letreros",
+   "rotulo": "Letrero de Casilda: castaña y taza humeante",
+   "tamano": {
+    "ancho": 1.36,
+    "fondo": 0.49,
+    "alto": 1.84
+   },
+   "triangulos": 474,
+   "bytes": 21108,
+   "mallas": [
+    "letrero",
+    "pintado_dibujo",
+    "nieve"
+   ],
+   "sustituye": "«CASA CASILDA. Castañas y chocolate. El vaso, 2 reales»",
+   "nota": "Tablilla de 1,2 × 0,8 m en un poste, echada 16° atrás; la cara, a 1,3 m. Va de cara a la cámara, delante del puesto o la puerta de Casilda."
+  },
+  "letrero_dibujo_ramiro": {
+   "archivo": "letrero_dibujo_ramiro.glb",
+   "grupo": "letreros",
+   "rotulo": "Letrero de Ramiro: la manta roja tachada",
+   "tamano": {
+    "ancho": 1.36,
+    "fondo": 0.49,
+    "alto": 1.84
+   },
+   "triangulos": 384,
+   "bytes": 16408,
+   "mallas": [
+    "letrero",
+    "pintado_dibujo",
+    "nieve"
+   ],
+   "sustituye": "«ROPA DE RAMIRO. NI TOCARLA.»",
+   "nota": "Tablilla de 1,2 × 0,8 m en un poste. La manta roja tendida con dos pinzas, dentro de un círculo tachado (granate). Junto al tendedero de Ramiro."
+  },
+  "letrero_dibujo_perro": {
+   "archivo": "letrero_dibujo_perro.glb",
+   "grupo": "letreros",
+   "rotulo": "Letrero del perro: caseta con el perro dormido y «z z»",
+   "tamano": {
+    "ancho": 1.36,
+    "fondo": 0.47,
+    "alto": 1.84
+   },
+   "triangulos": 368,
+   "bytes": 16372,
+   "mallas": [
+    "letrero",
+    "pintado_dibujo",
+    "nieve"
+   ],
+   "sustituye": "«CUIDADO CON EL PERRO (si lo despiertas)»",
+   "nota": "Tablilla de 1,2 × 0,8 m en un poste. La caseta de tejado rojo con el hocico del perro asomado y dos «z» de sueño. Junto a la caseta del perro."
+  },
+  "letrero_dibujo_bruno": {
+   "archivo": "letrero_dibujo_bruno.glb",
+   "grupo": "letreros",
+   "rotulo": "Letrero de Bruno: el muñeco con su gorrito",
+   "tamano": {
+    "ancho": 1.16,
+    "fondo": 0.45,
+    "alto": 1.79
+   },
+   "triangulos": 298,
+   "bytes": 13004,
+   "mallas": [
+    "letrero",
+    "pintado_dibujo",
+    "nieve"
+   ],
+   "sustituye": "«Se llama Bruno. El gorro es suyo.»",
+   "nota": "Tablilla de 1,0 × 0,8 m en un poste: la cabeza de un muñeco de nieve con el gorrito rojo puesto. Junto a Bruno."
+  },
+  "letrero_dibujo_cruce": {
+   "archivo": "letrero_dibujo_cruce.glb",
+   "grupo": "letreros",
+   "rotulo": "Poste del cruce: monte, plaza y lavadero",
+   "tamano": {
+    "ancho": 2.03,
+    "fondo": 0.47,
+    "alto": 2.29
+   },
+   "triangulos": 623,
+   "bytes": 28516,
+   "mallas": [
+    "letrero",
+    "nieve",
+    "flecha_monte_nieve",
+    "flecha_monte_tabla",
+    "pintado_flecha_monte",
+    "flecha_plaza_nieve",
+    "flecha_plaza_tabla",
+    "pintado_flecha_plaza",
+    "flecha_lavadero_nieve",
+    "flecha_lavadero_tabla",
+    "pintado_flecha_lavadero"
+   ],
+   "sustituye": "«← MONTE · PLAZA DE LA LUMBRE · LAVADERO →»",
+   "nota": "Poste de 2,24 m con tres flechas de 1,15 × 0,42 m: arriba «flecha_monte» (a la izquierda: la montaña con la boca de la cueva), en medio «flecha_plaza» (a la derecha: la estufa con humo), abajo «flecha_lavadero» (a la derecha: el barreño con espuma). Cada flecha es un nodo con su tabla, su dibujo y su nieve: se gira con rotation.y alrededor del poste (origen) para que apunte a su sitio."
+  },
+  "letrero_dibujo_aserradero": {
+   "archivo": "letrero_dibujo_aserradero.glb",
+   "grupo": "letreros",
+   "rotulo": "Letrero del aserradero: sierra y tronco",
+   "tamano": {
+    "ancho": 1.81,
+    "fondo": 0.45,
+    "alto": 1.86
+   },
+   "triangulos": 482,
+   "bytes": 20144,
+   "mallas": [
+    "letrero",
+    "pintado_dibujo",
+    "nieve"
+   ],
+   "sustituye": "«ASERRADERO FAUSTO · Leña a domicilio»",
+   "nota": "Tablilla de 1,6 × 0,8 m en dos postes, como el letrero_aserradero de letras. Un tronco tumbado con la sierra encima."
+  },
+  "letrero_dibujo_flecha_aserradero": {
+   "archivo": "letrero_dibujo_flecha_aserradero.glb",
+   "grupo": "letreros",
+   "rotulo": "Flecha del aserradero: la sierra",
+   "tamano": {
+    "ancho": 1.24,
+    "fondo": 0.45,
+    "alto": 1.64
+   },
+   "triangulos": 266,
+   "bytes": 13520,
+   "mallas": [
+    "letrero",
+    "nieve",
+    "flecha_aserradero_nieve",
+    "flecha_aserradero_tabla",
+    "pintado_flecha_aserradero"
+   ],
+   "sustituye": "«ASERRADERO →»",
+   "nota": "Poste de 1,6 m con una flecha de 1,15 × 0,42 m hacia la derecha y la sierra dibujada. «flecha_aserradero» se gira con rotation.y si hace falta."
+  },
+  "buho": {
+   "archivo": "buho.glb",
+   "grupo": "letreros",
+   "rotulo": "Búho despierto (35 cm)",
+   "tamano": {
+    "ancho": 0.24,
+    "fondo": 0.2,
+    "alto": 0.35
+   },
+   "triangulos": 670,
+   "bytes": 20640,
+   "mallas": [
+    "buho",
+    "alas",
+    "cara",
+    "pico",
+    "ojos",
+    "pintado_ninas"
+   ],
+   "sustituye": "nada (es nuevo)",
+   "nota": "0,35 m de alto, de cara a la cámara. El origen, bajo las patas: se pone encima de la rama del pino hueco. Ojos amarillos abiertos."
+  },
+  "buho_dormido": {
+   "archivo": "buho_dormido.glb",
+   "grupo": "letreros",
+   "rotulo": "Búho dormido (35 cm)",
+   "tamano": {
+    "ancho": 0.24,
+    "fondo": 0.2,
+    "alto": 0.33
+   },
+   "triangulos": 598,
+   "bytes": 18836,
+   "mallas": [
+    "buho",
+    "alas",
+    "cara",
+    "pico",
+    "pintado_ojos"
+   ],
+   "sustituye": "nada (es nuevo)",
+   "nota": "El mismo búho con los ojos cerrados (dos rayas de tinta) y la cabeza 2 cm más baja. Mismo origen y tamaño: se cambia uno por otro."
+  }
+ },
+ "cueva": "Grupo «cueva» (encargo de la noche del 29-11, diseno/yeti/src/capitulo3d/cueva.py): origen de la cueva en el centro del plano de 14 × 10; «sitio» = dónde va cada pieza, en metros desde ese centro (x al este, z al sur, la cámara); la casilla (x, z) del plano queda en (x − 7, z − 5). Ninguna va girada. cueva_hogar y cueva_hogar_encendido van en el mismo sitio: se enseña una.",
+ "letreros": "Grupo «letreros» (encargo del productor del 29-11; diseno/yeti/src/capitulo3d/letreros.py): letreros en dibujo, sin letras, que sustituyen a los rótulos con frases («sustituye» en cada pieza), y el búho. El dibujo de cada tablilla es «pintado_*» (sin contorno del juego: lleva el suyo en tinta). Las flechas del cruce y la del aserradero son nodos que se giran alrededor del poste."
+}

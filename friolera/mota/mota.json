@@ -1,0 +1,349 @@
+{
+ "triangulos": 4680,
+ "bytes": 105296,
+ "unidad": "radio de la bola de la cabeza",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecha en el estudio (encargo 25); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "antebrazo_d_tubo",
+   "padre": "codo_d",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "antebrazo_i_tubo",
+   "padre": "codo_i",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "boca_o",
+   "padre": "cara",
+   "triangulos": 60,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boca_raya",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boca_tirita",
+   "padre": "cara",
+   "triangulos": 108,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "bola",
+   "padre": "cabeza",
+   "triangulos": 960,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "brazo_d_tubo",
+   "padre": "hombro_d",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "brazo_i_tubo",
+   "padre": "hombro_i",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "cadera",
+   "padre": "mota"
+  },
+  {
+   "nombre": "canilla_d_tubo",
+   "padre": "rodilla_d",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "canilla_i_tubo",
+   "padre": "rodilla_i",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cara_antifaz",
+   "padre": "cara",
+   "triangulos": 360,
+   "de": [
+    "piel"
+   ]
+  },
+  {
+   "nombre": "cara_mejillas",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "mejilla"
+   ]
+  },
+  {
+   "nombre": "cara_nariz",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "nariz"
+   ]
+  },
+  {
+   "nombre": "codo_d",
+   "padre": "hombro_d"
+  },
+  {
+   "nombre": "codo_d_bola",
+   "padre": "codo_d",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "codo_i",
+   "padre": "hombro_i"
+  },
+  {
+   "nombre": "codo_i_bola",
+   "padre": "codo_i",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "cadera",
+   "triangulos": 360,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "hombro_d",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "hombro_d_bola",
+   "padre": "hombro_d",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "hombro_i",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "hombro_i_bola",
+   "padre": "hombro_i",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "mano_d",
+   "padre": "muneca_d",
+   "triangulos": 148,
+   "de": [
+    "piel"
+   ]
+  },
+  {
+   "nombre": "mano_i",
+   "padre": "muneca_i",
+   "triangulos": 148,
+   "de": [
+    "piel"
+   ]
+  },
+  {
+   "nombre": "mota",
+   "padre": null
+  },
+  {
+   "nombre": "muneca_d",
+   "padre": "codo_d"
+  },
+  {
+   "nombre": "muneca_i",
+   "padre": "codo_i"
+  },
+  {
+   "nombre": "muslo_d",
+   "padre": "mota"
+  },
+  {
+   "nombre": "muslo_d_bola",
+   "padre": "muslo_d",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "muslo_d_tubo",
+   "padre": "muslo_d",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "muslo_i",
+   "padre": "mota"
+  },
+  {
+   "nombre": "muslo_i_bola",
+   "padre": "muslo_i",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "muslo_i_tubo",
+   "padre": "muslo_i",
+   "triangulos": 16,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 336,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "ojos_susto",
+   "padre": "cara",
+   "triangulos": 336,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "orejera_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "orejera_d_bola",
+   "padre": "orejera_d",
+   "triangulos": 224,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "orejera_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "orejera_i_bola",
+   "padre": "orejera_i",
+   "triangulos": 224,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "pie_d",
+   "padre": "tobillo_d",
+   "triangulos": 120,
+   "de": [
+    "piel"
+   ]
+  },
+  {
+   "nombre": "pie_i",
+   "padre": "tobillo_i",
+   "triangulos": 120,
+   "de": [
+    "piel"
+   ]
+  },
+  {
+   "nombre": "rodilla_d",
+   "padre": "muslo_d"
+  },
+  {
+   "nombre": "rodilla_d_bola",
+   "padre": "rodilla_d",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "rodilla_i",
+   "padre": "muslo_i"
+  },
+  {
+   "nombre": "rodilla_i_bola",
+   "padre": "rodilla_i",
+   "triangulos": 80,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "tobillo_d",
+   "padre": "rodilla_d"
+  },
+  {
+   "nombre": "tobillo_i",
+   "padre": "rodilla_i"
+  }
+ ]
+}

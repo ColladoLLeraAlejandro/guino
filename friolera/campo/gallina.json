@@ -1,0 +1,168 @@
+{
+ "triangulos": 940,
+ "bytes": 31784,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo campo-piezas-1); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "ala_d",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "ala_d_m",
+   "padre": "ala_d",
+   "triangulos": 72,
+   "de": [
+    "ala",
+    "cola"
+   ]
+  },
+  {
+   "nombre": "ala_i",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "ala_i_m",
+   "padre": "ala_i",
+   "triangulos": 72,
+   "de": [
+    "ala",
+    "cola"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "cuello"
+  },
+  {
+   "nombre": "cabeza_m",
+   "padre": "cabeza",
+   "triangulos": 180,
+   "de": [
+    "pluma",
+    "cresta",
+    "pico"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cola",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cola_m",
+   "padre": "cola",
+   "triangulos": 108,
+   "de": [
+    "cola",
+    "pluma"
+   ]
+  },
+  {
+   "nombre": "cuello",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cuello_m",
+   "padre": "cuello",
+   "triangulos": 32,
+   "de": [
+    "pluma"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "gallina"
+  },
+  {
+   "nombre": "gallina",
+   "padre": null
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 64,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "pata_d",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_d_m",
+   "padre": "pata_d",
+   "triangulos": 20,
+   "de": [
+    "pico"
+   ]
+  },
+  {
+   "nombre": "pata_i",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_i_m",
+   "padre": "pata_i",
+   "triangulos": 20,
+   "de": [
+    "pico"
+   ]
+  },
+  {
+   "nombre": "pie_d",
+   "padre": "pata_d"
+  },
+  {
+   "nombre": "pie_d_m",
+   "padre": "pie_d",
+   "triangulos": 64,
+   "de": [
+    "pico"
+   ]
+  },
+  {
+   "nombre": "pie_i",
+   "padre": "pata_i"
+  },
+  {
+   "nombre": "pie_i_m",
+   "padre": "pie_i",
+   "triangulos": 64,
+   "de": [
+    "pico"
+   ]
+  },
+  {
+   "nombre": "tronco",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "tronco_m",
+   "padre": "tronco",
+   "triangulos": 196,
+   "de": [
+    "pluma",
+    "pecho"
+   ]
+  }
+ ],
+ "cuerpo": 0.2,
+ "pata": 0.1,
+ "alto": 0.42
+}

@@ -1,0 +1,19 @@
+{
+ "licencia": "Hecho en el estudio (encargo campo-piezas-3); sin piezas de terceros",
+ "bytes": 100288,
+ "triangulos": {
+  "taburete": 80,
+  "cajon": 264,
+  "silla": 240,
+  "cubo_leche": 106,
+  "cana": 90,
+  "agujas": 92,
+  "llave": 148,
+  "banderin": 24,
+  "reloj": 92,
+  "bulto": 48,
+  "prenda": 56,
+  "gorra_plato": 216,
+  "casco": 324
+ }
+}

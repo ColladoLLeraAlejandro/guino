@@ -1,0 +1,305 @@
+{
+ "triangulos": 2824,
+ "bytes": 75220,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 29); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "cabeza",
+   "padre": "cuello"
+  },
+  {
+   "nombre": "cabeza_m",
+   "padre": "cabeza",
+   "triangulos": 452,
+   "de": [
+    "pelo",
+    "claro",
+    "nariz",
+    "boca"
+   ]
+  },
+  {
+   "nombre": "canilla_dd",
+   "padre": "rodilla_dd",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "canilla_di",
+   "padre": "rodilla_di",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "canilla_td",
+   "padre": "rodilla_td",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "canilla_ti",
+   "padre": "rodilla_ti",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cola",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cola_m",
+   "padre": "cola",
+   "triangulos": 128,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "cuello",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cuello_m",
+   "padre": "cuello",
+   "triangulos": 144,
+   "de": [
+    "pelo",
+    "collar",
+    "chapa"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "perro"
+  },
+  {
+   "nombre": "dientes",
+   "padre": "cabeza",
+   "triangulos": 56,
+   "de": [
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "mandibula",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "mandibula_m",
+   "padre": "mandibula",
+   "triangulos": 112,
+   "de": [
+    "claro",
+    "lengua"
+   ]
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 160,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "ojos_enfado",
+   "padre": "cara",
+   "triangulos": 192,
+   "de": [
+    "ojo",
+    "blanco",
+    "oreja"
+   ]
+  },
+  {
+   "nombre": "ojos_uno",
+   "padre": "cara",
+   "triangulos": 104,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "oreja_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_d_m",
+   "padre": "oreja_d",
+   "triangulos": 80,
+   "de": [
+    "oreja"
+   ]
+  },
+  {
+   "nombre": "oreja_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_i_m",
+   "padre": "oreja_i",
+   "triangulos": 80,
+   "de": [
+    "oreja"
+   ]
+  },
+  {
+   "nombre": "pata_dd",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_dd_m",
+   "padre": "pata_dd",
+   "triangulos": 88,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_di",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_di_m",
+   "padre": "pata_di",
+   "triangulos": 88,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_td",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_td_m",
+   "padre": "pata_td",
+   "triangulos": 88,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_ti",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_ti_m",
+   "padre": "pata_ti",
+   "triangulos": 88,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "perro",
+   "padre": null
+  },
+  {
+   "nombre": "pie_dd",
+   "padre": "rodilla_dd"
+  },
+  {
+   "nombre": "pie_dd_m",
+   "padre": "pie_dd",
+   "triangulos": 48,
+   "de": [
+    "claro"
+   ]
+  },
+  {
+   "nombre": "pie_di",
+   "padre": "rodilla_di"
+  },
+  {
+   "nombre": "pie_di_m",
+   "padre": "pie_di",
+   "triangulos": 48,
+   "de": [
+    "claro"
+   ]
+  },
+  {
+   "nombre": "pie_td",
+   "padre": "rodilla_td"
+  },
+  {
+   "nombre": "pie_td_m",
+   "padre": "pie_td",
+   "triangulos": 48,
+   "de": [
+    "claro"
+   ]
+  },
+  {
+   "nombre": "pie_ti",
+   "padre": "rodilla_ti"
+  },
+  {
+   "nombre": "pie_ti_m",
+   "padre": "pie_ti",
+   "triangulos": 48,
+   "de": [
+    "claro"
+   ]
+  },
+  {
+   "nombre": "rodilla_dd",
+   "padre": "pata_dd"
+  },
+  {
+   "nombre": "rodilla_di",
+   "padre": "pata_di"
+  },
+  {
+   "nombre": "rodilla_td",
+   "padre": "pata_td"
+  },
+  {
+   "nombre": "rodilla_ti",
+   "padre": "pata_ti"
+  },
+  {
+   "nombre": "tronco",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "tronco_m",
+   "padre": "tronco",
+   "triangulos": 484,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  }
+ ],
+ "cruz": 0.52,
+ "S1": 0.15,
+ "S2": 0.13
+}

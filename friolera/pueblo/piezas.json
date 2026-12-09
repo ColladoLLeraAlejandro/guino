@@ -1,0 +1,2994 @@
+{
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo pueblo-piezas-1); sin piezas de terceros",
+ "grupos": [
+  {
+   "id": "casas",
+   "rotulo": "Las casas"
+  },
+  {
+   "id": "plaza",
+   "rotulo": "En medio de la plaza"
+  },
+  {
+   "id": "tiendas",
+   "rotulo": "Las tiendas y el bar"
+  },
+  {
+   "id": "genero",
+   "rotulo": "El género"
+  },
+  {
+   "id": "bar",
+   "rotulo": "La terraza"
+  },
+  {
+   "id": "calle",
+   "rotulo": "La calle"
+  },
+  {
+   "id": "suelo",
+   "rotulo": "El suelo"
+  },
+  {
+   "id": "solana",
+   "rotulo": "La Solana y la ermita"
+  },
+  {
+   "id": "patios",
+   "rotulo": "Patios y corrales"
+  },
+  {
+   "id": "mayor",
+   "rotulo": "El ayuntamiento y la iglesia"
+  },
+  {
+   "id": "mercado",
+   "rotulo": "El mercado"
+  },
+  {
+   "id": "estacion",
+   "rotulo": "La estación"
+  },
+  {
+   "id": "pista",
+   "rotulo": "La pista de hielo"
+  }
+ ],
+ "piezas": {
+  "casa_balcon": {
+   "archivo": "casa_balcon.glb",
+   "grupo": "casas",
+   "rotulo": "La casa del balcón (5 × 3,3 m)",
+   "tamano": {
+    "ancho": 6.09,
+    "fondo": 4.64,
+    "alto": 5.88
+   },
+   "triangulos": 2660,
+   "bytes": 155748,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "postigo_1i",
+    "postigo_1d",
+    "luz_2",
+    "luz_3",
+    "cuerda",
+    "cesto",
+    "pan",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3",
+    "carambano_4"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "cesto",
+     "tipo": "sube",
+     "eje": "y",
+     "abre": -2.03,
+     "rotulo": "el cesto del balcón (baja a la calle y sube)",
+     "arrastra": [
+      "cuerda"
+     ]
+    },
+    {
+     "nombre": "cuerda",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 4.172,
+     "rotulo": "la cuerda del cesto (va con él)"
+    },
+    {
+     "nombre": "pan",
+     "tipo": "quita",
+     "rotulo": "el pan del cesto (se coge)"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_4",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "Dos pisos. Arriba, balcón con barandilla de hierro y jardinera de acebo; al lado, el brazo con la polea: el cesto baja a medio metro del suelo con un pan dentro y vuelve a subir, y la cuerda se alarga con él. Postigos y puerta verdes."
+  },
+  "casa_entramado": {
+   "archivo": "casa_entramado.glb",
+   "grupo": "casas",
+   "rotulo": "La casa de vigas (3,8 × 3,5 m)",
+   "tamano": {
+    "ancho": 4.89,
+    "fondo": 4.2,
+    "alto": 5.55
+   },
+   "triangulos": 2274,
+   "bytes": 146048,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "postigo_1i",
+    "postigo_1d",
+    "luz_2",
+    "postigo_2i",
+    "postigo_2d",
+    "luz_3",
+    "postigo_3i",
+    "postigo_3d",
+    "luz_4",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3",
+    "carambano_4"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "luz_4",
+     "tipo": "enciende",
+     "rotulo": "la luz del desván"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_4",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "Estrecha, con el hastial a la plaza: planta baja de piedra y piso de arriba encalado con las vigas a la vista. Postigos rojos en los dos pisos y ojo de buey en el desván, que también se enciende."
+  },
+  "casa_baja": {
+   "archivo": "casa_baja.glb",
+   "grupo": "casas",
+   "rotulo": "La casa baja (5,6 × 3 m)",
+   "tamano": {
+    "ancho": 6.69,
+    "fondo": 3.83,
+    "alto": 4.13
+   },
+   "triangulos": 2098,
+   "bytes": 130008,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "postigo_1i",
+    "postigo_1d",
+    "luz_2",
+    "postigo_2i",
+    "postigo_2d",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3",
+    "carambano_4",
+    "luz_3"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_4",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la buhardilla"
+    }
+   ],
+   "nota": "De un piso, de tabla con zócalo granate, y una buhardilla en el tejado con su ventana. Postigos y puerta malva."
+  },
+  "fuente_mayor": {
+   "archivo": "fuente_mayor.glb",
+   "grupo": "plaza",
+   "rotulo": "La fuente Mayor (3,4 m)",
+   "tamano": {
+    "ancho": 3.6,
+    "fondo": 3.6,
+    "alto": 2.54
+   },
+   "triangulos": 1280,
+   "bytes": 63884,
+   "mallas": [
+    "cuerpo",
+    "hielo",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3",
+    "carambano_4",
+    "carambano_5"
+   ],
+   "partes": [
+    {
+     "nombre": "hielo",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": -0.05,
+     "rotulo": "el hielo del pilón (cede y vuelve)"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano de la taza (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano de la taza (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano de la taza (se coge)"
+    },
+    {
+     "nombre": "carambano_4",
+     "tipo": "quita",
+     "rotulo": "un carámbano de la taza (se coge)"
+    },
+    {
+     "nombre": "carambano_5",
+     "tipo": "quita",
+     "rotulo": "un carámbano de la taza (se coge)"
+    }
+   ],
+   "nota": "Pilón de ocho lados de sillares, columna con una taza arriba y una piña de piedra. Cuatro caños de hierro con el chorro hecho hielo. El hielo del pilón cede bajo el pie; los cinco carámbanos de la taza se cogen."
+  },
+  "farola_mayor": {
+   "archivo": "farola_mayor.glb",
+   "grupo": "plaza",
+   "rotulo": "La farola Mayor (3,4 m)",
+   "tamano": {
+    "ancho": 1.66,
+    "fondo": 0.76,
+    "alto": 3.42
+   },
+   "triangulos": 792,
+   "bytes": 37984,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "luz_2"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "el farol izquierdo"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "el farol derecho"
+    }
+   ],
+   "nota": "De hierro, con dos brazos y un farol colgado de cada uno; cada farol se enciende por separado. Es más alta y más de pueblo que la de la Lumbre."
+  },
+  "banco_mayor": {
+   "archivo": "banco_mayor.glb",
+   "grupo": "plaza",
+   "rotulo": "El banco Mayor (1,8 m)",
+   "tamano": {
+    "ancho": 2.02,
+    "fondo": 0.96,
+    "alto": 1.09
+   },
+   "triangulos": 852,
+   "bytes": 48496,
+   "mallas": [
+    "cuerpo",
+    "nieve"
+   ],
+   "partes": [
+    {
+     "nombre": "nieve",
+     "tipo": "quita",
+     "rotulo": "la nieve del banco (se sacude)"
+    }
+   ],
+   "nota": "Patas de hierro en voluta y listones rojos. La nieve del asiento y del respaldo es una parte: se sacude para sentarse."
+  },
+  "termometro": {
+   "archivo": "termometro.glb",
+   "grupo": "plaza",
+   "rotulo": "El termómetro (2,7 m)",
+   "tamano": {
+    "ancho": 1.0,
+    "fondo": 0.8,
+    "alto": 2.74
+   },
+   "triangulos": 656,
+   "bytes": 31628,
+   "mallas": [
+    "cuerpo",
+    "mercurio"
+   ],
+   "partes": [
+    {
+     "nombre": "mercurio",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 2.6,
+     "rotulo": "la columna roja (sube y baja con el frío)"
+    }
+   ],
+   "nota": "Un termómetro de pared, de pie, en medio de la plaza. Sin números: rayas, un sol arriba y un copo abajo. La columna roja es una parte que se estira desde la bola: el juego la pone donde toque cada semana."
+  },
+  "panaderia": {
+   "archivo": "panaderia.glb",
+   "grupo": "tiendas",
+   "rotulo": "La panadería (4,8 × 3,2 m)",
+   "tamano": {
+    "ancho": 5.86,
+    "fondo": 4.25,
+    "alto": 5.48
+   },
+   "triangulos": 2868,
+   "bytes": 160064,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "pan_1",
+    "pan_2",
+    "pan_3",
+    "nieve_toldo",
+    "cartel",
+    "luz_2",
+    "luz_3",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del escaparate"
+    },
+    {
+     "nombre": "pan_1",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    },
+    {
+     "nombre": "pan_2",
+     "tipo": "quita",
+     "rotulo": "una hogaza (se coge)"
+    },
+    {
+     "nombre": "pan_3",
+     "tipo": "quita",
+     "rotulo": "una rosca (se coge)"
+    },
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "Encalada, con la madera a la vista y el toldo naranja. En la repisa del escaparate, una barra, una hogaza y una rosca: las tres se cogen. Cartel con un pan. La chimenea del horno va sin nieve: está caliente."
+  },
+  "bar": {
+   "archivo": "bar.glb",
+   "grupo": "tiendas",
+   "rotulo": "El bar «El Deshielo» (5,6 × 3,2 m)",
+   "tamano": {
+    "ancho": 6.66,
+    "fondo": 4.25,
+    "alto": 5.65
+   },
+   "triangulos": 3010,
+   "bytes": 168264,
+   "mallas": [
+    "cuerpo",
+    "puerta_i",
+    "puerta_d",
+    "luz_1",
+    "botella_1",
+    "botella_2",
+    "botella_3",
+    "nieve_toldo",
+    "cartel",
+    "luz_2",
+    "luz_3",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "puerta_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del escaparate"
+    },
+    {
+     "nombre": "botella_1",
+     "tipo": "quita",
+     "rotulo": "una botella (se coge)"
+    },
+    {
+     "nombre": "botella_2",
+     "tipo": "quita",
+     "rotulo": "una botella (se coge)"
+    },
+    {
+     "nombre": "botella_3",
+     "tipo": "quita",
+     "rotulo": "una botella (se coge)"
+    },
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "De tabla, con la madera oscura y el toldo granate. Puerta de dos hojas con cristal, que abren cada una por su lado. En la repisa, tres botellas. Cartel con un carámbano que gotea: el Deshielo. La terraza va delante."
+  },
+  "ultramarinos": {
+   "archivo": "ultramarinos.glb",
+   "grupo": "tiendas",
+   "rotulo": "El ultramarinos (5 × 3,2 m)",
+   "tamano": {
+    "ancho": 6.06,
+    "fondo": 4.25,
+    "alto": 5.65
+   },
+   "triangulos": 2918,
+   "bytes": 169016,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "tarro_1",
+    "tarro_2",
+    "tarro_3",
+    "tarro_4",
+    "nieve_toldo",
+    "cartel",
+    "luz_2",
+    "luz_3",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del escaparate"
+    },
+    {
+     "nombre": "tarro_1",
+     "tipo": "quita",
+     "rotulo": "un tarro (se coge)"
+    },
+    {
+     "nombre": "tarro_2",
+     "tipo": "quita",
+     "rotulo": "un tarro (se coge)"
+    },
+    {
+     "nombre": "tarro_3",
+     "tipo": "quita",
+     "rotulo": "un tarro (se coge)"
+    },
+    {
+     "nombre": "tarro_4",
+     "tipo": "quita",
+     "rotulo": "un tarro (se coge)"
+    },
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "Pintado de verde, con la madera crema y el toldo turquesa. En la repisa, cuatro tarros de colores que se cogen. Cartel con un tarro. El mostrador y las cajas van delante."
+  },
+  "mostrador": {
+   "archivo": "mostrador.glb",
+   "grupo": "genero",
+   "rotulo": "El mostrador (2,4 m)",
+   "tamano": {
+    "ancho": 2.5,
+    "fondo": 0.99,
+    "alto": 1.25
+   },
+   "triangulos": 788,
+   "bytes": 47340,
+   "mallas": [
+    "cuerpo",
+    "plato",
+    "queso",
+    "tapa",
+    "monedas",
+    "lata_1",
+    "lata_2",
+    "lata_3"
+   ],
+   "partes": [
+    {
+     "nombre": "plato",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": -0.045,
+     "rotulo": "el plato de la balanza (cede)"
+    },
+    {
+     "nombre": "queso",
+     "tipo": "quita",
+     "rotulo": "el queso (se coge)"
+    },
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 1.9,
+     "rotulo": "la tapa de la caja del dinero"
+    },
+    {
+     "nombre": "monedas",
+     "tipo": "quita",
+     "rotulo": "las perras de la caja (se cogen con la tapa abierta)",
+     "bajo": "tapa"
+    },
+    {
+     "nombre": "lata_1",
+     "tipo": "quita",
+     "rotulo": "una lata (se coge)"
+    },
+    {
+     "nombre": "lata_2",
+     "tipo": "quita",
+     "rotulo": "una lata (se coge)"
+    },
+    {
+     "nombre": "lata_3",
+     "tipo": "quita",
+     "rotulo": "una lata (se coge)"
+    }
+   ],
+   "nota": "Verde con cuarterones crema y tablero de madera. Encima, la balanza (el plato cede), un queso, tres latas apiladas y la caja del dinero: la tapa abre hacia atrás y dentro están las perras."
+  },
+  "caja_fruta": {
+   "archivo": "caja_fruta.glb",
+   "grupo": "genero",
+   "rotulo": "La caja de fruta (0,8 m)",
+   "tamano": {
+    "ancho": 0.99,
+    "fondo": 0.62,
+    "alto": 0.4
+   },
+   "triangulos": 984,
+   "bytes": 56556,
+   "mallas": [
+    "cuerpo",
+    "fruta_1",
+    "fruta_2",
+    "fruta_3",
+    "fruta_4",
+    "fruta_5",
+    "fruta_6"
+   ],
+   "partes": [
+    {
+     "nombre": "fruta_1",
+     "tipo": "quita",
+     "rotulo": "una naranja (se coge)"
+    },
+    {
+     "nombre": "fruta_2",
+     "tipo": "quita",
+     "rotulo": "una naranja (se coge)"
+    },
+    {
+     "nombre": "fruta_3",
+     "tipo": "quita",
+     "rotulo": "una naranja (se coge)"
+    },
+    {
+     "nombre": "fruta_4",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "fruta_5",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "fruta_6",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    }
+   ],
+   "nota": "De listones. Tres naranjas detrás y tres manzanas delante: cada una se coge."
+  },
+  "barril": {
+   "archivo": "barril.glb",
+   "grupo": "genero",
+   "rotulo": "El barril (0,9 m)",
+   "tamano": {
+    "ancho": 0.9,
+    "fondo": 0.86,
+    "alto": 0.98
+   },
+   "triangulos": 404,
+   "bytes": 15720,
+   "mallas": [
+    "cuerpo",
+    "tapa"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "quita",
+     "rotulo": "la tapa del barril, con su nieve (se quita)"
+    }
+   ],
+   "nota": "De duelas, con dos aros de hierro. La tapa, con su pegote de nieve, se quita: dentro cabe lo que el juego quiera esconder."
+  },
+  "cesta_pan": {
+   "archivo": "cesta_pan.glb",
+   "grupo": "genero",
+   "rotulo": "La cesta del pan (1,1 m)",
+   "tamano": {
+    "ancho": 0.8,
+    "fondo": 0.76,
+    "alto": 1.07
+   },
+   "triangulos": 820,
+   "bytes": 40148,
+   "mallas": [
+    "cuerpo",
+    "pan_1",
+    "pan_2",
+    "pan_3",
+    "pan_4",
+    "pan_5"
+   ],
+   "partes": [
+    {
+     "nombre": "pan_1",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    },
+    {
+     "nombre": "pan_2",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    },
+    {
+     "nombre": "pan_3",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    },
+    {
+     "nombre": "pan_4",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    },
+    {
+     "nombre": "pan_5",
+     "tipo": "quita",
+     "rotulo": "una barra de pan (se coge)"
+    }
+   ],
+   "nota": "De mimbre, a la puerta de la panadería. Cinco barras que asoman: cada una se coge."
+  },
+  "pizarra": {
+   "archivo": "pizarra.glb",
+   "grupo": "genero",
+   "rotulo": "La pizarra (1,1 m)",
+   "tamano": {
+    "ancho": 0.86,
+    "fondo": 0.43,
+    "alto": 1.11
+   },
+   "triangulos": 404,
+   "bytes": 22336,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "De tijera, a la puerta. A tiza, una taza que humea y un pan: lo que hay hoy, sin letras."
+  },
+  "mesa_terraza": {
+   "archivo": "mesa_terraza.glb",
+   "grupo": "bar",
+   "rotulo": "La mesa de la terraza (0,85 m)",
+   "tamano": {
+    "ancho": 0.9,
+    "fondo": 0.9,
+    "alto": 0.9
+   },
+   "triangulos": 528,
+   "bytes": 23780,
+   "mallas": [
+    "cuerpo",
+    "taza_1",
+    "taza_2"
+   ],
+   "partes": [
+    {
+     "nombre": "taza_1",
+     "tipo": "quita",
+     "rotulo": "una taza (se coge)"
+    },
+    {
+     "nombre": "taza_2",
+     "tipo": "quita",
+     "rotulo": "una taza (se coge)"
+    }
+   ],
+   "nota": "Velador de hierro con tablero crema, un pegote de nieve y el servilletero. Dos tazas rojas que se cogen."
+  },
+  "silla_terraza": {
+   "archivo": "silla_terraza.glb",
+   "grupo": "bar",
+   "rotulo": "La silla de la terraza (1 m)",
+   "tamano": {
+    "ancho": 0.48,
+    "fondo": 0.48,
+    "alto": 1.01
+   },
+   "triangulos": 416,
+   "bytes": 22544,
+   "mallas": [
+    "cuerpo",
+    "manta"
+   ],
+   "partes": [
+    {
+     "nombre": "manta",
+     "tipo": "quita",
+     "rotulo": "la manta de la silla (se coge)"
+    }
+   ],
+   "nota": "De hierro, con el asiento de tabla. En el respaldo, una manta turquesa de rayas doblada, de las que el bar deja para el frío: se coge."
+  },
+  "estufa_terraza": {
+   "archivo": "estufa_terraza.glb",
+   "grupo": "bar",
+   "rotulo": "La estufa de la terraza (2,2 m)",
+   "tamano": {
+    "ancho": 0.92,
+    "fondo": 0.87,
+    "alto": 2.1
+   },
+   "triangulos": 480,
+   "bytes": 20064,
+   "mallas": [
+    "cuerpo",
+    "luz_brasa"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_brasa",
+     "tipo": "enciende",
+     "rotulo": "la estufa"
+    }
+   ],
+   "nota": "Una seta de terraza: bombona, tubo, quemador y sombrero. Encendida, el quemador se pone naranja. Es el calor de la terraza; sin nieve encima, que está caliente."
+  },
+  "quiosco": {
+   "archivo": "quiosco.glb",
+   "grupo": "calle",
+   "rotulo": "El quiosco (2,7 m, 3,1 de alto)",
+   "tamano": {
+    "ancho": 3.1,
+    "fondo": 2.38,
+    "alto": 3.21
+   },
+   "triangulos": 872,
+   "bytes": 55956,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "persiana",
+    "molinillo",
+    "revista_1",
+    "revista_2",
+    "revista_3"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del quiosco"
+    },
+    {
+     "nombre": "persiana",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 0.08,
+     "rotulo": "la persiana (se enrolla)"
+    },
+    {
+     "nombre": "molinillo",
+     "tipo": "rueda",
+     "eje": "y",
+     "abre": 1,
+     "rotulo": "el molinillo de postales (gira)"
+    },
+    {
+     "nombre": "revista_1",
+     "tipo": "quita",
+     "rotulo": "una revista (se coge)"
+    },
+    {
+     "nombre": "revista_2",
+     "tipo": "quita",
+     "rotulo": "una revista (se coge)"
+    },
+    {
+     "nombre": "revista_3",
+     "tipo": "quita",
+     "rotulo": "una revista (se coge)"
+    }
+   ],
+   "nota": "De seis lados, granate, con el tejado en punta y su nieve. La persiana se enrolla hacia arriba y deja ver el hueco (y su luz). En la repisa, tres revistas que se cogen; al lado, el molinillo de postales, que gira de un empujón. Carteles de colores sin letras."
+  },
+  "soportal": {
+   "archivo": "soportal.glb",
+   "grupo": "calle",
+   "rotulo": "El soportal (un tramo de 3,6 m)",
+   "tamano": {
+    "ancho": 4.26,
+    "fondo": 3.62,
+    "alto": 5.37
+   },
+   "triangulos": 1476,
+   "bytes": 97076,
+   "mallas": [
+    "cuerpo",
+    "piso",
+    "farol",
+    "luz_farol",
+    "luz_1",
+    "luz_2"
+   ],
+   "partes": [
+    {
+     "nombre": "piso",
+     "tipo": "quita",
+     "rotulo": "el piso de arriba (se levanta para ver debajo)"
+    },
+    {
+     "nombre": "farol",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.4,
+     "rotulo": "el farol de la viga (se mece)"
+    },
+    {
+     "nombre": "luz_farol",
+     "tipo": "enciende",
+     "rotulo": "la luz del farol"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    }
+   ],
+   "nota": "Un tramo: losa de piedra seca (sin nieve: es donde se está a cubierto), pared del fondo con una puerta, dos pilares de piedra con sus jabalcones y la viga. Los tramos se ponen uno al lado del otro y comparten pilar. El piso de arriba (vigas a la vista, dos ventanas, tejado) es una sola parte: el juego la levanta cuando Mota se esconde debajo. De la viga cuelga un farol que se mece y se enciende."
+  },
+  "tablon_bando": {
+   "archivo": "tablon_bando.glb",
+   "grupo": "calle",
+   "rotulo": "El tablón del bando (1,6 m)",
+   "tamano": {
+    "ancho": 1.75,
+    "fondo": 0.52,
+    "alto": 2.18
+   },
+   "triangulos": 716,
+   "bytes": 38936,
+   "mallas": [
+    "cuerpo",
+    "bando",
+    "aviso"
+   ],
+   "partes": [
+    {
+     "nombre": "bando",
+     "tipo": "quita",
+     "rotulo": "el bando de la semana (se coge)"
+    },
+    {
+     "nombre": "aviso",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "el aviso (se mece de su chincheta)"
+    }
+   ],
+   "nota": "Tablón de madera con su tejadillo. El bando es un papel con rayas en vez de letras y un sello rojo: se coge. Al lado, un aviso amarillo con una flecha, que se mece de su chincheta."
+  },
+  "poste_carteles": {
+   "archivo": "poste_carteles.glb",
+   "grupo": "calle",
+   "rotulo": "El poste de las flechas (2,7 m)",
+   "tamano": {
+    "ancho": 1.6,
+    "fondo": 0.6,
+    "alto": 2.7
+   },
+   "triangulos": 604,
+   "bytes": 31916,
+   "mallas": [
+    "cuerpo",
+    "flecha_1",
+    "flecha_2",
+    "flecha_3"
+   ],
+   "partes": [
+    {
+     "nombre": "flecha_1",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.3,
+     "rotulo": "la flecha de la panadería (se mece)"
+    },
+    {
+     "nombre": "flecha_2",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.3,
+     "rotulo": "la flecha de el bar (se mece)"
+    },
+    {
+     "nombre": "flecha_3",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.3,
+     "rotulo": "la flecha de el ultramarinos (se mece)"
+    }
+   ],
+   "nota": "Tres tablas en punta, cada una con su dibujo: un pan, una taza y un tarro. Dicen por dónde se va sin una letra. Se mecen al tocarlas."
+  },
+  "adoquinado": {
+   "archivo": "adoquinado.glb",
+   "grupo": "suelo",
+   "rotulo": "El adoquinado (un trozo de 5 × 4 m)",
+   "tamano": {
+    "ancho": 5.32,
+    "fondo": 4.25,
+    "alto": 0.02
+   },
+   "triangulos": 165,
+   "bytes": 8984,
+   "mallas": [
+    "pintado_adoquinado"
+   ],
+   "partes": [],
+   "nota": "Plano y sin contorno, como las manchas del suelo: nieve pisada (más gris), lo más pisado dentro y tres corros de adoquines que asoman. Se gira y se repite para hacer la plaza y las calles."
+  },
+  "bordillo": {
+   "archivo": "bordillo.glb",
+   "grupo": "suelo",
+   "rotulo": "El bordillo (4 m)",
+   "tamano": {
+    "ancho": 4.0,
+    "fondo": 0.36,
+    "alto": 0.24
+   },
+   "triangulos": 224,
+   "bytes": 10208,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "De piedra, en tramos de un metro, con la nieve a trozos. Marca dónde acaba la acera de las tiendas."
+  },
+  "escalones": {
+   "archivo": "escalones.glb",
+   "grupo": "suelo",
+   "rotulo": "Los escalones (2,4 m)",
+   "tamano": {
+    "ancho": 3.05,
+    "fondo": 1.51,
+    "alto": 0.59
+   },
+   "triangulos": 420,
+   "bytes": 21136,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Tres peldaños de piedra con nieve en los rincones: para la puerta de la iglesia o del ayuntamiento, y para salvar un desnivel de la calle."
+  },
+  "ermita": {
+   "archivo": "ermita.glb",
+   "grupo": "solana",
+   "rotulo": "La ermita (4,2 × 3,6 m, 6,9 de alto)",
+   "tamano": {
+    "ancho": 5.58,
+    "fondo": 4.45,
+    "alto": 6.69
+   },
+   "triangulos": 2292,
+   "bytes": 119688,
+   "mallas": [
+    "cuerpo",
+    "puerta",
+    "luz_1",
+    "campana",
+    "cuerda",
+    "veleta"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del ojo de buey"
+    },
+    {
+     "nombre": "campana",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la campana (voltea)"
+    },
+    {
+     "nombre": "cuerda",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": -0.3,
+     "rotulo": "la cuerda de la campana (se tira)",
+     "tira": [
+      "campana"
+     ]
+    },
+    {
+     "nombre": "veleta",
+     "tipo": "rueda",
+     "eje": "y",
+     "abre": 1,
+     "rotulo": "la veleta (gira)"
+    }
+   ],
+   "nota": "Encalada, con contrafuertes de piedra y espadaña. La cuerda baja por la fachada: al tirar de ella, la campana voltea. Veleta de flecha que gira."
+  },
+  "pozo_ermita": {
+   "archivo": "pozo_ermita.glb",
+   "grupo": "solana",
+   "rotulo": "El pozo de la ermita (1,9 m, 2,7 de alto)",
+   "tamano": {
+    "ancho": 2.58,
+    "fondo": 1.9,
+    "alto": 2.67
+   },
+   "triangulos": 1104,
+   "bytes": 53560,
+   "mallas": [
+    "cuerpo",
+    "manivela",
+    "cuerda",
+    "cubo",
+    "tapa"
+   ],
+   "partes": [
+    {
+     "nombre": "manivela",
+     "tipo": "rueda",
+     "eje": "x",
+     "abre": 1,
+     "rotulo": "la manivela (gira)"
+    },
+    {
+     "nombre": "cubo",
+     "tipo": "sube",
+     "eje": "y",
+     "abre": -0.85,
+     "rotulo": "el cubo (baja al pozo)",
+     "arrastra": [
+      "cuerda"
+     ]
+    },
+    {
+     "nombre": "cuerda",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "la cuerda"
+    },
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 1.5,
+     "rotulo": "la media tapa (se levanta)"
+    }
+   ],
+   "nota": "De piedra, con tejadillo rojo. El cubo baja con su cuerda; la media tapa se levanta: dentro cabe quien se esconda."
+  },
+  "escuela": {
+   "archivo": "escuela.glb",
+   "grupo": "solana",
+   "rotulo": "La escuela (7,2 × 3,4 m)",
+   "tamano": {
+    "ancho": 8.12,
+    "fondo": 5.19,
+    "alto": 6.34
+   },
+   "triangulos": 3408,
+   "bytes": 194676,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "postigo_1i",
+    "postigo_1d",
+    "luz_2",
+    "postigo_2i",
+    "postigo_2d",
+    "luz_3",
+    "postigo_3i",
+    "postigo_3d",
+    "puerta",
+    "campanilla",
+    "gorro_1",
+    "gorro_2",
+    "bufanda",
+    "humo",
+    "cartel",
+    "carambano_1",
+    "carambano_2",
+    "carambano_3"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "campanilla",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.6,
+     "rotulo": "la campanilla del recreo (suena)"
+    },
+    {
+     "nombre": "gorro_1",
+     "tipo": "quita",
+     "rotulo": "un gorro de niño (se coge)"
+    },
+    {
+     "nombre": "gorro_2",
+     "tipo": "quita",
+     "rotulo": "un gorro de niño (se coge)"
+    },
+    {
+     "nombre": "bufanda",
+     "tipo": "quita",
+     "rotulo": "una bufanda de niño (se coge)"
+    },
+    {
+     "nombre": "humo",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.25,
+     "rotulo": "el humo de la estufa (se mece)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    },
+    {
+     "nombre": "carambano_1",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_2",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    },
+    {
+     "nombre": "carambano_3",
+     "tipo": "quita",
+     "rotulo": "un carámbano (se coge)"
+    }
+   ],
+   "nota": "Encalada, de verde. Tres ventanales con postigos y luz, la campanilla del recreo sobre la puerta, el perchero de fuera con dos gorros y una bufanda que se cogen, y el tubo de la estufa echando humo: aquí hay calor."
+  },
+  "tapia": {
+   "archivo": "tapia.glb",
+   "grupo": "patios",
+   "rotulo": "La tapia del corral (4 m)",
+   "tamano": {
+    "ancho": 4.3,
+    "fondo": 0.8,
+    "alto": 1.27
+   },
+   "triangulos": 816,
+   "bytes": 48408,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "De piedra, de un metro, con su albardilla y la nieve a trozos. Tapa a Mota agachada."
+  },
+  "tapia_cancela": {
+   "archivo": "tapia_cancela.glb",
+   "grupo": "patios",
+   "rotulo": "La cancela del corral (2,2 m)",
+   "tamano": {
+    "ancho": 2.5,
+    "fondo": 0.8,
+    "alto": 1.66
+   },
+   "triangulos": 1002,
+   "bytes": 67436,
+   "mallas": [
+    "cuerpo",
+    "cancela"
+   ],
+   "partes": [
+    {
+     "nombre": "cancela",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.6,
+     "rotulo": "la cancela"
+    }
+   ],
+   "nota": "Dos machones de piedra con su gorro de nieve y la cancela roja, que abre hacia dentro."
+  },
+  "tendedero_patio": {
+   "archivo": "tendedero_patio.glb",
+   "grupo": "patios",
+   "rotulo": "El tendedero del patio (3,6 m)",
+   "tamano": {
+    "ancho": 3.92,
+    "fondo": 0.9,
+    "alto": 2.01
+   },
+   "triangulos": 1068,
+   "bytes": 77456,
+   "mallas": [
+    "cuerpo",
+    "pinza_1",
+    "pinza_2",
+    "manta",
+    "calcetin_1",
+    "calcetin_2",
+    "sabana"
+   ],
+   "partes": [
+    {
+     "nombre": "pinza_1",
+     "tipo": "quita",
+     "rotulo": "una pinza (se quita)"
+    },
+    {
+     "nombre": "pinza_2",
+     "tipo": "quita",
+     "rotulo": "una pinza (se quita)"
+    },
+    {
+     "nombre": "manta",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.3,
+     "rotulo": "la manta de cuadros (dos pinzas)",
+     "sujeta": [
+      "pinza_1",
+      "pinza_2"
+     ],
+     "cae": 1.84
+    },
+    {
+     "nombre": "calcetin_1",
+     "tipo": "quita",
+     "rotulo": "un calcetín (se coge)"
+    },
+    {
+     "nombre": "calcetin_2",
+     "tipo": "quita",
+     "rotulo": "un calcetín (se coge)"
+    },
+    {
+     "nombre": "sabana",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.35,
+     "rotulo": "la sábana (se mece; tapa a quien pase por detrás)"
+    }
+   ],
+   "nota": "Dos postes y dos cuerdas. Delante, la manta de cuadros con sus dos pinzas (quitadas las dos, cae) y dos calcetines; detrás, la sábana, que tapa."
+  },
+  "lenera": {
+   "archivo": "lenera.glb",
+   "grupo": "patios",
+   "rotulo": "La leñera (2,7 m) y el tocón del hacha",
+   "tamano": {
+    "ancho": 3.84,
+    "fondo": 1.2,
+    "alto": 1.76
+   },
+   "triangulos": 1444,
+   "bytes": 72420,
+   "mallas": [
+    "cuerpo",
+    "leno_1",
+    "leno_2",
+    "leno_3",
+    "hacha"
+   ],
+   "partes": [
+    {
+     "nombre": "leno_1",
+     "tipo": "quita",
+     "rotulo": "un leño (se coge)"
+    },
+    {
+     "nombre": "leno_2",
+     "tipo": "quita",
+     "rotulo": "un leño (se coge)"
+    },
+    {
+     "nombre": "leno_3",
+     "tipo": "quita",
+     "rotulo": "un leño (se coge)"
+    },
+    {
+     "nombre": "hacha",
+     "tipo": "quita",
+     "rotulo": "el hacha (se coge)"
+    }
+   ],
+   "nota": "Cobertizo a un agua con la leña apilada de testa. Los tres leños de arriba y el hacha del tocón se cogen."
+  },
+  "trineo_pan": {
+   "archivo": "trineo_pan.glb",
+   "grupo": "solana",
+   "rotulo": "El trineo del pan (1,5 m)",
+   "tamano": {
+    "ancho": 2.46,
+    "fondo": 0.6,
+    "alto": 0.67
+   },
+   "triangulos": 844,
+   "bytes": 51532,
+   "mallas": [
+    "cuerpo",
+    "pan_1",
+    "pan_2",
+    "pan_3"
+   ],
+   "partes": [
+    {
+     "nombre": "pan_1",
+     "tipo": "quita",
+     "rotulo": "una hogaza caliente (se coge)"
+    },
+    {
+     "nombre": "pan_2",
+     "tipo": "quita",
+     "rotulo": "una hogaza caliente (se coge)"
+    },
+    {
+     "nombre": "pan_3",
+     "tipo": "quita",
+     "rotulo": "una hogaza caliente (se coge)"
+    }
+   ],
+   "nota": "De madera, con los patines rojos y la cuerda de tiro. La cesta lleva tres hogazas que se cogen: es el trineo del reparto."
+  },
+  "muneco_grande": {
+   "archivo": "muneco_grande.glb",
+   "grupo": "solana",
+   "rotulo": "El muñeco grande de los niños (3 m)",
+   "tamano": {
+    "ancho": 2.7,
+    "fondo": 1.8,
+    "alto": 3.03
+   },
+   "triangulos": 1140,
+   "bytes": 40764,
+   "mallas": [
+    "cuerpo",
+    "bufanda",
+    "nariz",
+    "cubo"
+   ],
+   "partes": [
+    {
+     "nombre": "bufanda",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.4,
+     "rotulo": "la bufanda (se mece)"
+    },
+    {
+     "nombre": "nariz",
+     "tipo": "quita",
+     "rotulo": "la zanahoria (se coge)"
+    },
+    {
+     "nombre": "cubo",
+     "tipo": "quita",
+     "rotulo": "el cubo de sombrero (se quita)"
+    }
+   ],
+   "nota": "Tres bolas, más alto que nadie: detrás cabe Mota entera. Bufanda roja, zanahoria y un cubo por sombrero."
+  },
+  "columpio": {
+   "archivo": "columpio.glb",
+   "grupo": "solana",
+   "rotulo": "El columpio (2,2 m de alto)",
+   "tamano": {
+    "ancho": 2.44,
+    "fondo": 1.82,
+    "alto": 2.31
+   },
+   "triangulos": 508,
+   "bytes": 22944,
+   "mallas": [
+    "cuerpo",
+    "asiento"
+   ],
+   "partes": [
+    {
+     "nombre": "asiento",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.55,
+     "rotulo": "el asiento (se columpia)"
+    }
+   ],
+   "nota": "De palos, con el asiento rojo colgado de dos cuerdas y nieve en el travesaño. Se columpia de delante atrás."
+  },
+  "fuerte_nieve": {
+   "archivo": "fuerte_nieve.glb",
+   "grupo": "solana",
+   "rotulo": "El fuerte de nieve (3,2 m)",
+   "tamano": {
+    "ancho": 3.7,
+    "fondo": 1.32,
+    "alto": 1.75
+   },
+   "triangulos": 1132,
+   "bytes": 71880,
+   "mallas": [
+    "cuerpo",
+    "bola_1",
+    "bola_2",
+    "bola_3",
+    "bola_4",
+    "bola_5",
+    "banderin"
+   ],
+   "partes": [
+    {
+     "nombre": "bola_1",
+     "tipo": "quita",
+     "rotulo": "una bola de nieve (se coge)"
+    },
+    {
+     "nombre": "bola_2",
+     "tipo": "quita",
+     "rotulo": "una bola de nieve (se coge)"
+    },
+    {
+     "nombre": "bola_3",
+     "tipo": "quita",
+     "rotulo": "una bola de nieve (se coge)"
+    },
+    {
+     "nombre": "bola_4",
+     "tipo": "quita",
+     "rotulo": "una bola de nieve (se coge)"
+    },
+    {
+     "nombre": "bola_5",
+     "tipo": "quita",
+     "rotulo": "una bola de nieve (se coge)"
+    },
+    {
+     "nombre": "banderin",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.5,
+     "rotulo": "el banderín (ondea)"
+    }
+   ],
+   "nota": "Un muro curvo de bloques de nieve, de 0,9 m: tapa a Mota agachada. Banderín rojo y un montón de cinco bolas que se cogen."
+  },
+  "catalejo": {
+   "archivo": "catalejo.glb",
+   "grupo": "solana",
+   "rotulo": "El catalejo del mirador (1,5 m)",
+   "tamano": {
+    "ancho": 0.96,
+    "fondo": 0.96,
+    "alto": 1.59
+   },
+   "triangulos": 330,
+   "bytes": 13460,
+   "mallas": [
+    "cuerpo",
+    "catalejo"
+   ],
+   "partes": [
+    {
+     "nombre": "catalejo",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.2,
+     "rotulo": "el catalejo (gira)"
+    }
+   ],
+   "nota": "En la peana de piedra de la ermita, desde donde se ve el valle entero. Gira sobre su pie."
+  },
+  "ayuntamiento": {
+   "archivo": "ayuntamiento.glb",
+   "grupo": "mayor",
+   "rotulo": "El ayuntamiento (8,4 × 3,6 m, 8 de alto)",
+   "tamano": {
+    "ancho": 9.32,
+    "fondo": 5.4,
+    "alto": 8.05
+   },
+   "triangulos": 3602,
+   "bytes": 213296,
+   "mallas": [
+    "cuerpo",
+    "luz_4",
+    "luz_5",
+    "puerta_i",
+    "puerta_d",
+    "luz_1",
+    "postigo_1i",
+    "postigo_1d",
+    "luz_2",
+    "postigo_2i",
+    "postigo_2d",
+    "luz_3",
+    "postigo_3i",
+    "postigo_3d",
+    "banderola",
+    "aguja_larga",
+    "aguja_corta"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_4",
+     "tipo": "enciende",
+     "rotulo": "el farol del soportal"
+    },
+    {
+     "nombre": "luz_5",
+     "tipo": "enciende",
+     "rotulo": "el farol del soportal"
+    },
+    {
+     "nombre": "puerta_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "puerta_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "postigo_1d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 1"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "postigo_2d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 2"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "banderola",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "la banderola (ondea)"
+    },
+    {
+     "nombre": "aguja_larga",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la aguja larga del reloj (gira)"
+    },
+    {
+     "nombre": "aguja_corta",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la aguja corta del reloj (gira)"
+    }
+   ],
+   "nota": "Planta baja de piedra con tres arcos: el del centro, la puerta de dos hojas; los de los lados, soportal oscuro con su farol, para esconderse. Arriba, balcón de hierro con banderola, y la torreta del reloj, sin números: las agujas giran."
+  },
+  "iglesia": {
+   "archivo": "iglesia.glb",
+   "grupo": "mayor",
+   "rotulo": "La iglesia (7,8 × 3,6 m; el campanario, 10 de alto)",
+   "tamano": {
+    "ancho": 8.61,
+    "fondo": 4.54,
+    "alto": 10.13
+   },
+   "triangulos": 2864,
+   "bytes": 149512,
+   "mallas": [
+    "cuerpo",
+    "puerta_i",
+    "puerta_d",
+    "luz_1",
+    "luz_2",
+    "luz_3",
+    "luz_4",
+    "campana",
+    "cuerda"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "puerta_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del rosetón"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la vidriera"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la vidriera"
+    },
+    {
+     "nombre": "luz_4",
+     "tipo": "enciende",
+     "rotulo": "la luz de la escalera del campanario"
+    },
+    {
+     "nombre": "campana",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.55,
+     "rotulo": "la campana (voltea)"
+    },
+    {
+     "nombre": "cuerda",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": -0.35,
+     "rotulo": "la cuerda del campanario (se tira)",
+     "tira": [
+      "campana"
+     ]
+    }
+   ],
+   "nota": "Nave encalada con portón de dos hojas bajo un arco de piedra (para esconderse), rosetón y dos vidrieras que se encienden. Campanario con la campana a la vista y la cuerda por fuera: al tirar, voltea."
+  },
+  "puesto_verdura": {
+   "archivo": "puesto_verdura.glb",
+   "grupo": "mercado",
+   "rotulo": "El puesto de la verdura (2,7 m)",
+   "tamano": {
+    "ancho": 2.74,
+    "fondo": 1.4,
+    "alto": 2.68
+   },
+   "triangulos": 1896,
+   "bytes": 94812,
+   "mallas": [
+    "cuerpo",
+    "nieve_toldo",
+    "col_1",
+    "col_2",
+    "col_3",
+    "manzana_1",
+    "manzana_2",
+    "manzana_3",
+    "manzana_4",
+    "calabaza"
+   ],
+   "partes": [
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "col_1",
+     "tipo": "quita",
+     "rotulo": "una col (se coge)"
+    },
+    {
+     "nombre": "col_2",
+     "tipo": "quita",
+     "rotulo": "una col (se coge)"
+    },
+    {
+     "nombre": "col_3",
+     "tipo": "quita",
+     "rotulo": "una col (se coge)"
+    },
+    {
+     "nombre": "manzana_1",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "manzana_2",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "manzana_3",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "manzana_4",
+     "tipo": "quita",
+     "rotulo": "una manzana (se coge)"
+    },
+    {
+     "nombre": "calabaza",
+     "tipo": "quita",
+     "rotulo": "la calabaza (se coge)"
+    }
+   ],
+   "nota": "Toldo verde. Tres coles, cuatro manzanas y la calabaza se cogen; la nieve del toldo se cae."
+  },
+  "puesto_quesos": {
+   "archivo": "puesto_quesos.glb",
+   "grupo": "mercado",
+   "rotulo": "El puesto de los quesos (2,7 m)",
+   "tamano": {
+    "ancho": 2.74,
+    "fondo": 1.4,
+    "alto": 2.68
+   },
+   "triangulos": 1940,
+   "bytes": 96364,
+   "mallas": [
+    "cuerpo",
+    "nieve_toldo",
+    "queso_1",
+    "queso_2",
+    "queso_3",
+    "ristra_1",
+    "ristra_2",
+    "ristra_3",
+    "miel_1",
+    "miel_2",
+    "miel_3"
+   ],
+   "partes": [
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "queso_1",
+     "tipo": "quita",
+     "rotulo": "un queso (se coge)"
+    },
+    {
+     "nombre": "queso_2",
+     "tipo": "quita",
+     "rotulo": "un queso (se coge)"
+    },
+    {
+     "nombre": "queso_3",
+     "tipo": "quita",
+     "rotulo": "un queso (se coge)"
+    },
+    {
+     "nombre": "ristra_1",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una ristra de chorizos (se mece)"
+    },
+    {
+     "nombre": "ristra_2",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una ristra de chorizos (se mece)"
+    },
+    {
+     "nombre": "ristra_3",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una ristra de chorizos (se mece)"
+    },
+    {
+     "nombre": "miel_1",
+     "tipo": "quita",
+     "rotulo": "un tarro de miel (se coge)"
+    },
+    {
+     "nombre": "miel_2",
+     "tipo": "quita",
+     "rotulo": "un tarro de miel (se coge)"
+    },
+    {
+     "nombre": "miel_3",
+     "tipo": "quita",
+     "rotulo": "un tarro de miel (se coge)"
+    }
+   ],
+   "nota": "Toldo amarillo. Tres quesos y tres tarros de miel que se cogen, y tres ristras colgadas que se mecen."
+  },
+  "puesto_lanas": {
+   "archivo": "puesto_lanas.glb",
+   "grupo": "mercado",
+   "rotulo": "El puesto de las lanas (2,7 m)",
+   "tamano": {
+    "ancho": 2.74,
+    "fondo": 1.4,
+    "alto": 2.68
+   },
+   "triangulos": 1840,
+   "bytes": 106432,
+   "mallas": [
+    "cuerpo",
+    "nieve_toldo",
+    "ovillo_1",
+    "ovillo_2",
+    "ovillo_3",
+    "ovillo_4",
+    "ovillo_5",
+    "bufanda_1",
+    "bufanda_2",
+    "bufanda_3",
+    "mantas"
+   ],
+   "partes": [
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "ovillo_1",
+     "tipo": "quita",
+     "rotulo": "un ovillo de lana (se coge)"
+    },
+    {
+     "nombre": "ovillo_2",
+     "tipo": "quita",
+     "rotulo": "un ovillo de lana (se coge)"
+    },
+    {
+     "nombre": "ovillo_3",
+     "tipo": "quita",
+     "rotulo": "un ovillo de lana (se coge)"
+    },
+    {
+     "nombre": "ovillo_4",
+     "tipo": "quita",
+     "rotulo": "un ovillo de lana (se coge)"
+    },
+    {
+     "nombre": "ovillo_5",
+     "tipo": "quita",
+     "rotulo": "un ovillo de lana (se coge)"
+    },
+    {
+     "nombre": "bufanda_1",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una bufanda colgada (se mece)"
+    },
+    {
+     "nombre": "bufanda_2",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una bufanda colgada (se mece)"
+    },
+    {
+     "nombre": "bufanda_3",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.4,
+     "rotulo": "una bufanda colgada (se mece)"
+    },
+    {
+     "nombre": "mantas",
+     "tipo": "quita",
+     "rotulo": "las mantas dobladas (se cogen)"
+    }
+   ],
+   "nota": "Toldo malva. La cesta de ovillos (cinco, se cogen), tres bufandas colgadas que se mecen y un montón de mantas dobladas."
+  },
+  "brasero_castanas": {
+   "archivo": "brasero_castanas.glb",
+   "grupo": "mercado",
+   "rotulo": "El brasero de las castañas (1,6 m)",
+   "tamano": {
+    "ancho": 2.01,
+    "fondo": 1.2,
+    "alto": 2.09
+   },
+   "triangulos": 820,
+   "bytes": 35684,
+   "mallas": [
+    "cuerpo",
+    "luz_brasa",
+    "cucurucho_1",
+    "cucurucho_2",
+    "cucurucho_3"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_brasa",
+     "tipo": "enciende",
+     "rotulo": "el brasero"
+    },
+    {
+     "nombre": "cucurucho_1",
+     "tipo": "quita",
+     "rotulo": "un cucurucho de castañas (se coge)"
+    },
+    {
+     "nombre": "cucurucho_2",
+     "tipo": "quita",
+     "rotulo": "un cucurucho de castañas (se coge)"
+    },
+    {
+     "nombre": "cucurucho_3",
+     "tipo": "quita",
+     "rotulo": "un cucurucho de castañas (se coge)"
+    }
+   ],
+   "nota": "El bidón con su tubo, la sartén de las castañas y la mesita con tres cucuruchos que se cogen. La brasa se enciende: da calor en mitad de la plaza."
+  },
+  "boca_galeria": {
+   "archivo": "boca_galeria.glb",
+   "grupo": "mayor",
+   "rotulo": "La boca de galería (2,3 × 2,6 m)",
+   "tamano": {
+    "ancho": 2.99,
+    "fondo": 3.32,
+    "alto": 2.31
+   },
+   "triangulos": 750,
+   "bytes": 42756,
+   "mallas": [
+    "cuerpo",
+    "reja",
+    "luz_farol"
+   ],
+   "partes": [
+    {
+     "nombre": "reja",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.7,
+     "rotulo": "la reja"
+    },
+    {
+     "nombre": "luz_farol",
+     "tipo": "enciende",
+     "rotulo": "el farol de la boca"
+    }
+   ],
+   "nota": "Una cuña de piedra que se hunde en la plaza: arco, tres peldaños que bajan a oscuras, reja de hierro con su candado, que abre, y un farol."
+  },
+  "hotel": {
+   "archivo": "hotel.glb",
+   "grupo": "estacion",
+   "rotulo": "El hotel y su cafetería (8,6 × 3,6 m)",
+   "tamano": {
+    "ancho": 9.62,
+    "fondo": 5.53,
+    "alto": 7.3
+   },
+   "triangulos": 4194,
+   "bytes": 252268,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "taza_1",
+    "taza_2",
+    "taza_3",
+    "puerta_i",
+    "puerta_d",
+    "luz_2",
+    "nieve_toldo",
+    "cartel",
+    "luz_3",
+    "postigo_3i",
+    "postigo_3d",
+    "luz_4",
+    "postigo_4i",
+    "postigo_4d",
+    "luz_5",
+    "postigo_5i",
+    "postigo_5d",
+    "manta"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la cafetería"
+    },
+    {
+     "nombre": "taza_1",
+     "tipo": "quita",
+     "rotulo": "una taza de chocolate (se coge)"
+    },
+    {
+     "nombre": "taza_2",
+     "tipo": "quita",
+     "rotulo": "una taza de chocolate (se coge)"
+    },
+    {
+     "nombre": "taza_3",
+     "tipo": "quita",
+     "rotulo": "una taza de chocolate (se coge)"
+    },
+    {
+     "nombre": "puerta_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "puerta_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.5,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "luz_2",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 2"
+    },
+    {
+     "nombre": "nieve_toldo",
+     "tipo": "quita",
+     "rotulo": "la nieve del toldo (se cae)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    },
+    {
+     "nombre": "luz_3",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "postigo_3d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 3"
+    },
+    {
+     "nombre": "luz_4",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 4"
+    },
+    {
+     "nombre": "postigo_4i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 4"
+    },
+    {
+     "nombre": "postigo_4d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 4"
+    },
+    {
+     "nombre": "luz_5",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 5"
+    },
+    {
+     "nombre": "postigo_5i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.7,
+     "rotulo": "postigo de la ventana 5"
+    },
+    {
+     "nombre": "postigo_5d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.7,
+     "rotulo": "postigo de la ventana 5"
+    },
+    {
+     "nombre": "manta",
+     "tipo": "quita",
+     "rotulo": "la manta eléctrica del hotel, con su cable (se coge)"
+    }
+   ],
+   "nota": "Abajo encalado, arriba de tabla, que vuela un palmo. La cafetería: ventanal con luz y tres tazas en la repisa, toldo rojo y puerta de dos hojas. Arriba, balcón corrido y tres ventanas; en la baranda cuelga la manta eléctrica, con su cable."
+  },
+  "caseta_telesilla": {
+   "archivo": "caseta_telesilla.glb",
+   "grupo": "estacion",
+   "rotulo": "La caseta del telesilla (3,2 × 2,6 m)",
+   "tamano": {
+    "ancho": 5.78,
+    "fondo": 3.82,
+    "alto": 4.0
+   },
+   "triangulos": 1554,
+   "bytes": 89900,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "puerta",
+    "rueda",
+    "luz_motor",
+    "palanca"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la ventana 1"
+    },
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.75,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "rueda",
+     "tipo": "rueda",
+     "eje": "y",
+     "abre": 1,
+     "rotulo": "la rueda del telesilla (gira)"
+    },
+    {
+     "nombre": "luz_motor",
+     "tipo": "enciende",
+     "rotulo": "el motor (da calor)"
+    },
+    {
+     "nombre": "palanca",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": -0.9,
+     "rotulo": "la palanca de marcha"
+    }
+   ],
+   "nota": "Turquesa, con el tejado a un agua. Encima, la rueda grande tumbada, que gira, y los dos cables. Fuera, el motor, que se enciende y da calor, y la palanca de marcha."
+  },
+  "pilona": {
+   "archivo": "pilona.glb",
+   "grupo": "estacion",
+   "rotulo": "La pilona del telesilla (4 m)",
+   "tamano": {
+    "ancho": 2.6,
+    "fondo": 2.7,
+    "alto": 4.21
+   },
+   "triangulos": 500,
+   "bytes": 24616,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "El poste con su cruceta, las cuatro ruedecillas rojas y los dos cables. La chapa amarilla va sin número."
+  },
+  "silla_telesilla": {
+   "archivo": "silla_telesilla.glb",
+   "grupo": "estacion",
+   "rotulo": "La silla del telesilla (1,5 m; cuelga a 3,7)",
+   "tamano": {
+    "ancho": 2.2,
+    "fondo": 0.88,
+    "alto": 3.74
+   },
+   "triangulos": 372,
+   "bytes": 26312,
+   "mallas": [
+    "cuerpo",
+    "silla",
+    "barra"
+   ],
+   "partes": [
+    {
+     "nombre": "silla",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.22,
+     "rotulo": "la silla (se balancea)"
+    },
+    {
+     "nombre": "barra",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 1.1,
+     "rotulo": "la barra de seguridad (se levanta)"
+    }
+   ],
+   "nota": "De dos plazas, roja, colgada de su trozo de cable. Se balancea al tocarla y la barra amarilla se levanta."
+  },
+  "alquiler_esquis": {
+   "archivo": "alquiler_esquis.glb",
+   "grupo": "estacion",
+   "rotulo": "El alquiler de esquís (3,8 × 2,4 m)",
+   "tamano": {
+    "ancho": 4.72,
+    "fondo": 3.48,
+    "alto": 3.37
+   },
+   "triangulos": 2642,
+   "bytes": 185216,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "persiana",
+    "botas_1",
+    "botas_2",
+    "esquis_1",
+    "esquis_2",
+    "esquis_3",
+    "cartel"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz del alquiler"
+    },
+    {
+     "nombre": "persiana",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 0.08,
+     "rotulo": "la persiana (se enrolla)"
+    },
+    {
+     "nombre": "botas_1",
+     "tipo": "quita",
+     "rotulo": "un par de botas (se coge)"
+    },
+    {
+     "nombre": "botas_2",
+     "tipo": "quita",
+     "rotulo": "un par de botas (se coge)"
+    },
+    {
+     "nombre": "esquis_1",
+     "tipo": "quita",
+     "rotulo": "un par de esquís (se coge)"
+    },
+    {
+     "nombre": "esquis_2",
+     "tipo": "quita",
+     "rotulo": "un par de esquís (se coge)"
+    },
+    {
+     "nombre": "esquis_3",
+     "tipo": "quita",
+     "rotulo": "un par de esquís (se coge)"
+    },
+    {
+     "nombre": "cartel",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.35,
+     "rotulo": "el cartel (se mece)"
+    }
+   ],
+   "nota": "Caseta de tabla con tejado verde. El mostrador tiene persiana, que se enrolla, luz y dos pares de botas. A la izquierda, el esquiero: cinco pares de pie, tres se cogen."
+  },
+  "tipi_esquis": {
+   "archivo": "tipi_esquis.glb",
+   "grupo": "estacion",
+   "rotulo": "El montón de esquís (2,2 m de alto)",
+   "tamano": {
+    "ancho": 2.27,
+    "fondo": 1.91,
+    "alto": 2.34
+   },
+   "triangulos": 496,
+   "bytes": 28640,
+   "mallas": [
+    "cuerpo",
+    "esqui_1",
+    "esqui_2",
+    "baston"
+   ],
+   "partes": [
+    {
+     "nombre": "esqui_1",
+     "tipo": "quita",
+     "rotulo": "un esquí del montón (se coge)"
+    },
+    {
+     "nombre": "esqui_2",
+     "tipo": "quita",
+     "rotulo": "un esquí del montón (se coge)"
+    },
+    {
+     "nombre": "baston",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.4,
+     "rotulo": "un bastón clavado (se mece)"
+    }
+   ],
+   "nota": "Nueve esquís de colores clavados en un montón de nieve y apoyados unos en otros, como un tipi: dentro cabe Mota. Dos esquís se cogen; el bastón se mece."
+  },
+  "pista_hielo": {
+   "archivo": "pista_hielo.glb",
+   "grupo": "pista",
+   "rotulo": "La pista de hielo (9 × 5,6 m)",
+   "tamano": {
+    "ancho": 9.44,
+    "fondo": 6.16,
+    "alto": 0.22
+   },
+   "triangulos": 442,
+   "bytes": 15588,
+   "mallas": [
+    "pintado_pista",
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Hielo liso, sin contorno, con su brillo y cuatro rayas de patín; alrededor, el rodete de nieve apartada. Va en el suelo: se pisa (y resbala)."
+  },
+  "valla_pista": {
+   "archivo": "valla_pista.glb",
+   "grupo": "pista",
+   "rotulo": "La valla de la pista (3 m)",
+   "tamano": {
+    "ancho": 3.42,
+    "fondo": 0.4,
+    "alto": 1.08
+   },
+   "triangulos": 496,
+   "bytes": 24980,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Tres postes y dos tablas rojas, con su nieve. Para apoyarse quien no sabe patinar."
+  },
+  "banco_patines": {
+   "archivo": "banco_patines.glb",
+   "grupo": "pista",
+   "rotulo": "El banco de los patines (1,7 m)",
+   "tamano": {
+    "ancho": 1.95,
+    "fondo": 0.91,
+    "alto": 1.0
+   },
+   "triangulos": 840,
+   "bytes": 58172,
+   "mallas": [
+    "cuerpo",
+    "patines_1",
+    "patines_2"
+   ],
+   "partes": [
+    {
+     "nombre": "patines_1",
+     "tipo": "quita",
+     "rotulo": "unos patines blancos (se cogen)"
+    },
+    {
+     "nombre": "patines_2",
+     "tipo": "quita",
+     "rotulo": "unos patines rojos (se cogen)"
+    }
+   ],
+   "nota": "Un banco de madera con nieve. Encima, unos patines blancos; al pie, unos rojos. Los dos pares se cogen."
+  },
+  "coche_nevado": {
+   "archivo": "coche_nevado.glb",
+   "grupo": "estacion",
+   "rotulo": "El coche enterrado (3,3 m)",
+   "tamano": {
+    "ancho": 4.42,
+    "fondo": 2.17,
+    "alto": 2.16
+   },
+   "triangulos": 1588,
+   "bytes": 60628,
+   "mallas": [
+    "cuerpo",
+    "nieve",
+    "luz_faros",
+    "antena"
+   ],
+   "partes": [
+    {
+     "nombre": "nieve",
+     "tipo": "quita",
+     "rotulo": "la nieve de encima (se quita: debajo, la baca con los esquís)"
+    },
+    {
+     "nombre": "luz_faros",
+     "tipo": "enciende",
+     "rotulo": "los faros"
+    },
+    {
+     "nombre": "antena",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la antena (se mece)"
+    }
+   ],
+   "nota": "Un coche turquesa de turista con un palmo de nieve encima. La nieve se quita y aparece la baca con dos esquís; los faros se encienden; detrás cabe Mota agachada."
+  },
+  "taquilla": {
+   "archivo": "taquilla.glb",
+   "grupo": "estacion",
+   "rotulo": "La taquilla del forfait y el torno (3,8 m)",
+   "tamano": {
+    "ancho": 4.29,
+    "fondo": 2.93,
+    "alto": 3.63
+   },
+   "triangulos": 1328,
+   "bytes": 71936,
+   "mallas": [
+    "cuerpo",
+    "luz_1",
+    "persiana",
+    "forfait",
+    "torno"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_1",
+     "tipo": "enciende",
+     "rotulo": "la luz de la taquilla"
+    },
+    {
+     "nombre": "persiana",
+     "tipo": "estira",
+     "eje": "y",
+     "abre": 0.09,
+     "rotulo": "la persiana (se enrolla)"
+    },
+    {
+     "nombre": "forfait",
+     "tipo": "quita",
+     "rotulo": "el forfait (se coge)"
+    },
+    {
+     "nombre": "torno",
+     "tipo": "rueda",
+     "eje": "y",
+     "abre": 1,
+     "rotulo": "el torno (gira)"
+    }
+   ],
+   "nota": "Roja, con tejado de pizarra en punta y un copo por cartel. La persiana se enrolla; en la repisa, el forfait amarillo con su cordón, que se coge. Al lado, el torno de tres brazos, que gira."
+  },
+  "cartel_pistas": {
+   "archivo": "cartel_pistas.glb",
+   "grupo": "estacion",
+   "rotulo": "El cartel de las pistas (2,9 m)",
+   "tamano": {
+    "ancho": 3.2,
+    "fondo": 0.87,
+    "alto": 2.96
+   },
+   "triangulos": 826,
+   "bytes": 47044,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "El monte dibujado con sus tres bajadas (verde, azul y roja), la línea del telesilla con sus sillas amarillas y la casita de abajo. Sin letras."
+  }
+ }
+}

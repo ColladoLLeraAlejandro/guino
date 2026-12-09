@@ -1,0 +1,313 @@
+{
+ "triangulos": 2212,
+ "bytes": 64848,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 29); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "boca_o",
+   "padre": "cara",
+   "triangulos": 84,
+   "de": [
+    "ojo",
+    "lengua"
+   ]
+  },
+  {
+   "nombre": "boca_raya",
+   "padre": "cara",
+   "triangulos": 32,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "pecho"
+  },
+  {
+   "nombre": "cana_dd",
+   "padre": "pata_dd"
+  },
+  {
+   "nombre": "cana_dd_m",
+   "padre": "cana_dd",
+   "triangulos": 72,
+   "de": [
+    "pelo",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cana_di",
+   "padre": "pata_di"
+  },
+  {
+   "nombre": "cana_di_m",
+   "padre": "cana_di",
+   "triangulos": 72,
+   "de": [
+    "pelo",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cana_td",
+   "padre": "pata_td"
+  },
+  {
+   "nombre": "cana_td_m",
+   "padre": "cana_td",
+   "triangulos": 72,
+   "de": [
+    "pelo",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cana_ti",
+   "padre": "pata_ti"
+  },
+  {
+   "nombre": "cana_ti_m",
+   "padre": "cana_ti",
+   "triangulos": 72,
+   "de": [
+    "pelo",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cola_1",
+   "padre": "grupa"
+  },
+  {
+   "nombre": "cola_1_m",
+   "padre": "cola_1",
+   "triangulos": 24,
+   "de": [
+    "pelo",
+    "raya"
+   ]
+  },
+  {
+   "nombre": "cola_2",
+   "padre": "cola_1"
+  },
+  {
+   "nombre": "cola_2_m",
+   "padre": "cola_2",
+   "triangulos": 24,
+   "de": [
+    "pelo",
+    "raya"
+   ]
+  },
+  {
+   "nombre": "cola_3",
+   "padre": "cola_2"
+  },
+  {
+   "nombre": "cola_3_m",
+   "padre": "cola_3",
+   "triangulos": 24,
+   "de": [
+    "pelo",
+    "raya"
+   ]
+  },
+  {
+   "nombre": "cola_4",
+   "padre": "cola_3"
+  },
+  {
+   "nombre": "cola_4_m",
+   "padre": "cola_4",
+   "triangulos": 24,
+   "de": [
+    "pelo",
+    "raya"
+   ]
+  },
+  {
+   "nombre": "craneo",
+   "padre": "cabeza",
+   "triangulos": 268,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "gata"
+  },
+  {
+   "nombre": "gata",
+   "padre": null
+  },
+  {
+   "nombre": "grupa",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "grupa_m",
+   "padre": "grupa",
+   "triangulos": 288,
+   "de": [
+    "pelo",
+    "raya"
+   ]
+  },
+  {
+   "nombre": "hocico",
+   "padre": "cara",
+   "triangulos": 100,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "naricilla",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "naricilla"
+   ]
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 248,
+   "de": [
+    "ojo_gata",
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 64,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "ojos_entornados",
+   "padre": "cara",
+   "triangulos": 144,
+   "de": [
+    "ojo_gata",
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "oreja_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_d_m",
+   "padre": "oreja_d",
+   "triangulos": 40,
+   "de": [
+    "pelo",
+    "oreja"
+   ]
+  },
+  {
+   "nombre": "oreja_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_i_m",
+   "padre": "oreja_i",
+   "triangulos": 40,
+   "de": [
+    "pelo",
+    "oreja"
+   ]
+  },
+  {
+   "nombre": "pata_dd",
+   "padre": "pecho"
+  },
+  {
+   "nombre": "pata_dd_m",
+   "padre": "pata_dd",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_di",
+   "padre": "pecho"
+  },
+  {
+   "nombre": "pata_di_m",
+   "padre": "pata_di",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_td",
+   "padre": "grupa"
+  },
+  {
+   "nombre": "pata_td_m",
+   "padre": "pata_td",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_ti",
+   "padre": "grupa"
+  },
+  {
+   "nombre": "pata_ti_m",
+   "padre": "pata_ti",
+   "triangulos": 60,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pecho",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pecho_m",
+   "padre": "pecho",
+   "triangulos": 208,
+   "de": [
+    "pelo",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "prop_lengua",
+   "padre": "cara"
+  },
+  {
+   "nombre": "prop_lengua_m",
+   "padre": "prop_lengua",
+   "triangulos": 24,
+   "de": [
+    "lengua"
+   ]
+  }
+ ],
+ "escala": 0.8,
+ "L1": 0.07,
+ "L2": 0.07
+}

@@ -1,0 +1,3398 @@
+{
+ "ejes": "glTF: Y arriba, frente a +Z (en Blender: Z arriba, frente a -Y). Metros. Origen en el suelo y en el centro, salvo lo que diga «nota».",
+ "tamano": "ancho = x, fondo = profundidad, alto = vertical; medido de la malla. «tabla» es lo que pide docs/primera-noche.md",
+ "materiales": "el color va en la malla (COLOR_0); el nombre del material es la clase: liso, vivo, yeti, propio, ventana, manta, manta_raya",
+ "piezas": {
+  "yeti": {
+   "archivo": "yeti.glb",
+   "tamano": {
+    "ancho": 0.62,
+    "fondo": 0.61,
+    "alto": 1.1
+   },
+   "tabla": {
+    "ancho": 0.6,
+    "fondo": 0.6,
+    "alto": 1.05
+   },
+   "nodos": [
+    {
+     "nombre": "yeti",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "yeti",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1150
+    },
+    {
+     "nombre": "brazo_d",
+     "padre": "cuerpo",
+     "giro": [
+      -0.215,
+      0.7,
+      -0.0
+     ],
+     "triangulos": 350
+    },
+    {
+     "nombre": "manga_d",
+     "padre": "brazo_d",
+     "giro": [
+      -0.215,
+      0.7,
+      -0.0
+     ],
+     "triangulos": 212,
+     "oculto": true
+    },
+    {
+     "nombre": "brazo_i",
+     "padre": "cuerpo",
+     "giro": [
+      0.215,
+      0.7,
+      -0.0
+     ],
+     "triangulos": 350
+    },
+    {
+     "nombre": "manga_i",
+     "padre": "brazo_i",
+     "giro": [
+      0.215,
+      0.7,
+      -0.0
+     ],
+     "triangulos": 212,
+     "oculto": true
+    },
+    {
+     "nombre": "cabeza",
+     "padre": "cuerpo",
+     "giro": [
+      0.0,
+      0.74,
+      -0.0
+     ],
+     "triangulos": 1632
+    },
+    {
+     "nombre": "gafas",
+     "padre": "cabeza",
+     "giro": [
+      0.0,
+      0.74,
+      -0.0
+     ],
+     "triangulos": 444,
+     "oculto": true
+    },
+    {
+     "nombre": "gorro",
+     "padre": "cabeza",
+     "giro": [
+      0.0,
+      0.74,
+      -0.0
+     ],
+     "triangulos": 616,
+     "oculto": true
+    },
+    {
+     "nombre": "plumon",
+     "padre": "cuerpo",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 740,
+     "oculto": true
+    },
+    {
+     "nombre": "pie_d",
+     "padre": "yeti",
+     "giro": [
+      -0.16,
+      0.07,
+      0.02
+     ],
+     "triangulos": 336
+    },
+    {
+     "nombre": "pie_i",
+     "padre": "yeti",
+     "giro": [
+      0.16,
+      0.07,
+      0.02
+     ],
+     "triangulos": 336
+    }
+   ],
+   "materiales": [
+    "propio",
+    "vivo",
+    "yeti"
+   ],
+   "triangulos": 6378,
+   "kb": 148.8
+  },
+  "manta_tendida": {
+   "archivo": "manta_tendida.glb",
+   "tamano": {
+    "ancho": 1.1,
+    "fondo": 0.09,
+    "alto": 1.02
+   },
+   "tabla": {
+    "ancho": 1.1,
+    "fondo": 0.1,
+    "alto": 0.95
+   },
+   "nodos": [
+    {
+     "nombre": "manta_tendida",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 632
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya",
+    "propio"
+   ],
+   "triangulos": 632,
+   "kb": 19.0,
+   "nota": "origen en la cuerda (en el centro de la manta): se cuelga a la altura de la cuerda del tendedero"
+  },
+  "manta_puesta": {
+   "archivo": "manta_puesta.glb",
+   "tamano": {
+    "ancho": 0.85,
+    "fondo": 0.68,
+    "alto": 0.69
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "manta_puesta",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 932
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 932,
+   "kb": 24.6,
+   "nota": "en los ejes de la yeti: se pone en el mismo sitio que la yeti (o como hija de su cuerpo)"
+  },
+  "manta_doblada": {
+   "archivo": "manta_doblada.glb",
+   "tamano": {
+    "ancho": 0.7,
+    "fondo": 0.48,
+    "alto": 0.15
+   },
+   "tabla": {
+    "ancho": 0.7,
+    "fondo": 0.5,
+    "alto": 0.15
+   },
+   "nodos": [
+    {
+     "nombre": "manta_doblada",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 396
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 396,
+   "kb": 11.1
+  },
+  "casa_a": {
+   "archivo": "casa_a.glb",
+   "tamano": {
+    "ancho": 7.2,
+    "fondo": 5.07,
+    "alto": 5.15
+   },
+   "tabla": {
+    "ancho": 7,
+    "fondo": 5,
+    "alto": 5
+   },
+   "nodos": [
+    {
+     "nombre": "casa_a",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2302
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 2302,
+   "kb": 95.6,
+   "aspecto": "a"
+  },
+  "casa_b": {
+   "archivo": "casa_b.glb",
+   "tamano": {
+    "ancho": 4.46,
+    "fondo": 3.52,
+    "alto": 3.85
+   },
+   "tabla": {
+    "ancho": 4.4,
+    "fondo": 3.4,
+    "alto": 4
+   },
+   "nodos": [
+    {
+     "nombre": "casa_b",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2342
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 2342,
+   "kb": 99.0,
+   "aspecto": "a"
+  },
+  "casa_c": {
+   "archivo": "casa_c.glb",
+   "tamano": {
+    "ancho": 4.29,
+    "fondo": 3.62,
+    "alto": 3.85
+   },
+   "tabla": {
+    "ancho": 4.4,
+    "fondo": 3.4,
+    "alto": 4
+   },
+   "nodos": [
+    {
+     "nombre": "casa_c",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2080
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 2080,
+   "kb": 89.1,
+   "aspecto": "a"
+  },
+  "casa_d": {
+   "archivo": "casa_d.glb",
+   "tamano": {
+    "ancho": 4.47,
+    "fondo": 3.72,
+    "alto": 3.78
+   },
+   "tabla": {
+    "ancho": 4.4,
+    "fondo": 3.4,
+    "alto": 4
+   },
+   "nodos": [
+    {
+     "nombre": "casa_d",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2334
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 2334,
+   "kb": 97.7,
+   "aspecto": "a",
+   "nota": "el cobertizo va a la derecha (+X); la puerta de la casa, en x = -1.1"
+  },
+  "casa_e": {
+   "archivo": "casa_e.glb",
+   "tamano": {
+    "ancho": 5.06,
+    "fondo": 3.59,
+    "alto": 4.6
+   },
+   "tabla": {
+    "ancho": 5,
+    "fondo": 3.6,
+    "alto": 4.6
+   },
+   "nodos": [
+    {
+     "nombre": "casa_e",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2920
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 2920,
+   "kb": 122.1,
+   "aspecto": "a",
+   "nota": "el balcón sobresale 0.7 m por delante, a 1.6 m de alto"
+  },
+  "pino": {
+   "archivo": "pino.glb",
+   "tamano": {
+    "ancho": 2.3,
+    "fondo": 2.3,
+    "alto": 4.17
+   },
+   "tabla": {
+    "ancho": 2.3,
+    "fondo": 2.3,
+    "alto": 4.2
+   },
+   "nodos": [
+    {
+     "nombre": "pino",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 672
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 672,
+   "kb": 21.9,
+   "aspecto": "a"
+  },
+  "valla": {
+   "archivo": "valla.glb",
+   "tamano": {
+    "ancho": 2.15,
+    "fondo": 0.21,
+    "alto": 0.99
+   },
+   "tabla": {
+    "ancho": 2,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "valla",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 240
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 240,
+   "kb": 6.6,
+   "nota": "el poste está en x = -1; el del otro extremo lo pone el tramo siguiente"
+  },
+  "farola": {
+   "archivo": "farola.glb",
+   "tamano": {
+    "ancho": 0.82,
+    "fondo": 0.4,
+    "alto": 3.34
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": 3.2
+   },
+   "nodos": [
+    {
+     "nombre": "farola",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 382
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 382,
+   "kb": 10.5,
+   "nota": "origen al pie del poste; la bombilla está en (-0.55, 2.86, 0) (ejes del juego)"
+  },
+  "muneco": {
+   "archivo": "muneco.glb",
+   "tamano": {
+    "ancho": 1.16,
+    "fondo": 0.64,
+    "alto": 1.35
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": 1.3
+   },
+   "nodos": [
+    {
+     "nombre": "muneco",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "muneco",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1070
+    },
+    {
+     "nombre": "gorro",
+     "padre": "cuerpo",
+     "giro": [
+      0.0,
+      1.102,
+      -0.0
+     ],
+     "triangulos": 46
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 1116,
+   "kb": 28.6
+  },
+  "tendedero": {
+   "archivo": "tendedero.glb",
+   "tamano": {
+    "ancho": 4.17,
+    "fondo": 0.9,
+    "alto": 1.92
+   },
+   "tabla": {
+    "ancho": 4,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "tendedero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 372
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 372,
+   "kb": 9.6,
+   "nota": "cuerda recta a 1.62 m, de x = -2 a x = 2"
+  },
+  "lenera": {
+   "archivo": "lenera.glb",
+   "tamano": {
+    "ancho": 1.14,
+    "fondo": 1.51,
+    "alto": 0.82
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "lenera",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 942
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 942,
+   "kb": 22.6
+  },
+  "roca": {
+   "archivo": "roca.glb",
+   "tamano": {
+    "ancho": 1.21,
+    "fondo": 1.0,
+    "alto": 0.79
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "roca",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 180
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 180,
+   "kb": 14.1
+  },
+  "monton": {
+   "archivo": "monton.glb",
+   "tamano": {
+    "ancho": 1.56,
+    "fondo": 1.2,
+    "alto": 0.45
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "monton",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 296
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 296,
+   "kb": 7.6
+  },
+  "cueva_fuera": {
+   "archivo": "cueva_fuera.glb",
+   "tamano": {
+    "ancho": 9.0,
+    "fondo": 6.0,
+    "alto": 5.0
+   },
+   "tabla": {
+    "ancho": 9,
+    "fondo": 6,
+    "alto": 5
+   },
+   "nodos": [
+    {
+     "nombre": "cueva_fuera",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1820
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 1820,
+   "kb": 41.6,
+   "nota": "la boca mira al frente (+Z en el juego)"
+  },
+  "cueva_dentro": {
+   "archivo": "cueva_dentro.glb",
+   "tamano": {
+    "ancho": 9.0,
+    "fondo": 7.0,
+    "alto": 3.0
+   },
+   "tabla": {
+    "ancho": 9,
+    "fondo": 7,
+    "alto": 3
+   },
+   "nodos": [
+    {
+     "nombre": "cueva_dentro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2824
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 2824,
+   "kb": 107.8,
+   "aspecto": "a",
+   "nota": "sin pared de delante ni techo; el suelo de andar es llano (los escalones van al pie de las paredes)"
+  },
+  "nido": {
+   "archivo": "nido.glb",
+   "tamano": {
+    "ancho": 1.56,
+    "fondo": 1.31,
+    "alto": 0.26
+   },
+   "tabla": {
+    "ancho": 1.6,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "nido",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1136
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 1136,
+   "kb": 27.2
+  },
+  "nido_con_manta": {
+   "archivo": "nido_con_manta.glb",
+   "tamano": {
+    "ancho": 1.56,
+    "fondo": 1.37,
+    "alto": 0.26
+   },
+   "tabla": {
+    "ancho": 1.6,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "nido_con_manta",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1448
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 1448,
+   "kb": 35.9,
+   "nota": "el mismo nido con la manta doblada dentro: se cambia por «nido» cuando ella deja la primera manta"
+  },
+  "ramiro": {
+   "archivo": "ramiro.glb",
+   "tamano": {
+    "ancho": 0.53,
+    "fondo": 0.84,
+    "alto": 2.03
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": 1.97
+   },
+   "nodos": [
+    {
+     "nombre": "ramiro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "ramiro",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 470
+    },
+    {
+     "nombre": "brazo_d",
+     "padre": "cuerpo",
+     "giro": [
+      -0.17,
+      1.44,
+      -0.0
+     ],
+     "triangulos": 328
+    },
+    {
+     "nombre": "brazo_i",
+     "padre": "cuerpo",
+     "giro": [
+      0.17,
+      1.44,
+      -0.0
+     ],
+     "triangulos": 204
+    },
+    {
+     "nombre": "cabeza",
+     "padre": "cuerpo",
+     "giro": [
+      0.0,
+      1.57,
+      -0.0
+     ],
+     "triangulos": 516
+    },
+    {
+     "nombre": "pierna_d",
+     "padre": "ramiro",
+     "giro": [
+      -0.085,
+      1.02,
+      -0.0
+     ],
+     "triangulos": 240
+    },
+    {
+     "nombre": "pierna_i",
+     "padre": "ramiro",
+     "giro": [
+      0.085,
+      1.02,
+      -0.0
+     ],
+     "triangulos": 240
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 1998,
+   "kb": 50.8,
+   "nota": "la linterna nace en (-0.19, 1.09, 0.64) (ejes del juego), mirando a +Z"
+  },
+  "alud": {
+   "archivo": "alud.glb",
+   "tamano": {
+    "ancho": 18.51,
+    "fondo": 9.38,
+    "alto": 2.9
+   },
+   "tabla": {
+    "ancho": 18.51,
+    "fondo": 9.38,
+    "alto": 2.9
+   },
+   "nodos": [
+    {
+     "nombre": "alud",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 641
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 641,
+   "kb": 16.6,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "antena": {
+   "archivo": "antena.glb",
+   "tamano": {
+    "ancho": 7.1,
+    "fondo": 6.05,
+    "alto": 12.6
+   },
+   "tabla": {
+    "ancho": 6.92,
+    "fondo": 6.0,
+    "alto": 12.6
+   },
+   "nodos": [
+    {
+     "nombre": "antena",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 452
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 452,
+   "kb": 12.4,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "aparcamiento": {
+   "archivo": "aparcamiento.glb",
+   "tamano": {
+    "ancho": 21.21,
+    "fondo": 12.8,
+    "alto": 2.5
+   },
+   "tabla": {
+    "ancho": 21.21,
+    "fondo": 12.8,
+    "alto": 2.5
+   },
+   "nodos": [
+    {
+     "nombre": "aparcamiento",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1560
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 1560,
+   "kb": 38.2,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "apeadero": {
+   "archivo": "apeadero.glb",
+   "tamano": {
+    "ancho": 20.0,
+    "fondo": 12.1,
+    "alto": 8.17
+   },
+   "tabla": {
+    "ancho": 20.0,
+    "fondo": 12.1,
+    "alto": 8.04
+   },
+   "nodos": [
+    {
+     "nombre": "apeadero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 596
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 596,
+   "kb": 17.5,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "arbol_plaza": {
+   "archivo": "arbol_plaza.glb",
+   "tamano": {
+    "ancho": 4.2,
+    "fondo": 4.2,
+    "alto": 6.64
+   },
+   "tabla": {
+    "ancho": 4.2,
+    "fondo": 4.2,
+    "alto": 6.5
+   },
+   "nodos": [
+    {
+     "nombre": "arbol_plaza",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1820
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 1820,
+   "kb": 53.5,
+   "aspecto": "a",
+   "nota": "origen en el centro y en el suelo; sin luces (las 16 bolas y la estrella son de clase vivo); las bolas y la estrella miran al frente (+Z): no se gira"
+  },
+  "aserradero": {
+   "archivo": "aserradero.glb",
+   "tamano": {
+    "ancho": 35.66,
+    "fondo": 14.93,
+    "alto": 7.6
+   },
+   "tabla": {
+    "ancho": 35.75,
+    "fondo": 14.93,
+    "alto": 7.6
+   },
+   "nodos": [
+    {
+     "nombre": "aserradero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1716
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 1716,
+   "kb": 44.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "ayuntamiento": {
+   "archivo": "ayuntamiento.glb",
+   "tamano": {
+    "ancho": 14.0,
+    "fondo": 10.9,
+    "alto": 16.0
+   },
+   "tabla": {
+    "ancho": 14.0,
+    "fondo": 10.9,
+    "alto": 16.0
+   },
+   "nodos": [
+    {
+     "nombre": "ayuntamiento",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 808
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 808,
+   "kb": 24.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "balneario": {
+   "archivo": "balneario.glb",
+   "tamano": {
+    "ancho": 21.0,
+    "fondo": 13.7,
+    "alto": 11.8
+   },
+   "tabla": {
+    "ancho": 21.0,
+    "fondo": 12.8,
+    "alto": 11.8
+   },
+   "nodos": [
+    {
+     "nombre": "balneario",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1056
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 1056,
+   "kb": 26.9,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "cabinas_viejas": {
+   "archivo": "cabinas_viejas.glb",
+   "tamano": {
+    "ancho": 24.02,
+    "fondo": 14.49,
+    "alto": 2.36
+   },
+   "tabla": {
+    "ancho": 24.04,
+    "fondo": 14.53,
+    "alto": 2.23
+   },
+   "nodos": [
+    {
+     "nombre": "cabinas_viejas",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 884
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 884,
+   "kb": 23.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "caravana": {
+   "archivo": "caravana.glb",
+   "tamano": {
+    "ancho": 5.24,
+    "fondo": 3.09,
+    "alto": 3.38
+   },
+   "tabla": {
+    "ancho": 5.2,
+    "fondo": 3.06,
+    "alto": 3.38
+   },
+   "nodos": [
+    {
+     "nombre": "caravana",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 368
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "ventana"
+   ],
+   "triangulos": 368,
+   "kb": 11.3,
+   "nota": "origen donde lo pone valle.json; el color de la chapa va en «manta» (las 7 copias de mundo.py: crema, turquesa, mostaza y rosa)"
+  },
+  "casa_lanuda": {
+   "archivo": "casa_lanuda.glb",
+   "tamano": {
+    "ancho": 12.02,
+    "fondo": 12.84,
+    "alto": 4.77
+   },
+   "tabla": {
+    "ancho": 11.52,
+    "fondo": 11.76,
+    "alto": 4.61
+   },
+   "nodos": [
+    {
+     "nombre": "casa_lanuda",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 776
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 776,
+   "kb": 19.5,
+   "nota": "origen donde lo pone valle.json; la copia mediana de mundo.py (radio 1.8 de 1.4 a 2.5): el juego puede escalarla. La luz fría, en «propio»"
+  },
+  "cascada": {
+   "archivo": "cascada.glb",
+   "tamano": {
+    "ancho": 15.65,
+    "fondo": 7.14,
+    "alto": 12.72
+   },
+   "tabla": {
+    "ancho": 15.65,
+    "fondo": 7.15,
+    "alto": 12.74
+   },
+   "nodos": [
+    {
+     "nombre": "cascada",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 500
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 500,
+   "kb": 13.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "caseta_cumbre": {
+   "archivo": "caseta_cumbre.glb",
+   "tamano": {
+    "ancho": 6.4,
+    "fondo": 7.02,
+    "alto": 6.37
+   },
+   "tabla": {
+    "ancho": 6.4,
+    "fondo": 7.0,
+    "alto": 6.24
+   },
+   "nodos": [
+    {
+     "nombre": "caseta_cumbre",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 300
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 300,
+   "kb": 11.6,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "caseta_hielo": {
+   "archivo": "caseta_hielo.glb",
+   "tamano": {
+    "ancho": 5.86,
+    "fondo": 5.08,
+    "alto": 4.57
+   },
+   "tabla": {
+    "ancho": 5.86,
+    "fondo": 5.0,
+    "alto": 4.44
+   },
+   "nodos": [
+    {
+     "nombre": "caseta_hielo",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 364
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 364,
+   "kb": 13.3,
+   "nota": "origen donde lo pone valle.json; el color de las paredes va en «manta» (en mundo.py: rojo, turquesa, mostaza y naranja)"
+  },
+  "corral": {
+   "archivo": "corral.glb",
+   "tamano": {
+    "ancho": 25.5,
+    "fondo": 18.3,
+    "alto": 1.9
+   },
+   "tabla": {
+    "ancho": 25.5,
+    "fondo": 18.3,
+    "alto": 1.9
+   },
+   "nodos": [
+    {
+     "nombre": "corral",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 2098
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 2098,
+   "kb": 48.8,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "cueva_hielo": {
+   "archivo": "cueva_hielo.glb",
+   "tamano": {
+    "ancho": 8.8,
+    "fondo": 8.8,
+    "alto": 3.7
+   },
+   "tabla": {
+    "ancho": 8.8,
+    "fondo": 8.8,
+    "alto": 3.7
+   },
+   "nodos": [
+    {
+     "nombre": "cueva_hielo",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 312
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 312,
+   "kb": 9.4,
+   "nota": "origen donde lo pone valle.json; la copia mediana de mundo.py (radio 1.5 de 1.3 a 1.9): el juego puede escalarla"
+  },
+  "embarcadero": {
+   "archivo": "embarcadero.glb",
+   "tamano": {
+    "ancho": 2.51,
+    "fondo": 14.0,
+    "alto": 1.24
+   },
+   "tabla": {
+    "ancho": 2.51,
+    "fondo": 14.0,
+    "alto": 1.24
+   },
+   "nodos": [
+    {
+     "nombre": "embarcadero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 672
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 672,
+   "kb": 17.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "ermita": {
+   "archivo": "ermita.glb",
+   "tamano": {
+    "ancho": 8.6,
+    "fondo": 9.74,
+    "alto": 10.8
+   },
+   "tabla": {
+    "ancho": 8.6,
+    "fondo": 9.74,
+    "alto": 10.1
+   },
+   "nodos": [
+    {
+     "nombre": "ermita",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 424
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 424,
+   "kb": 13.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "escuela": {
+   "archivo": "escuela.glb",
+   "tamano": {
+    "ancho": 18.62,
+    "fondo": 9.8,
+    "alto": 8.98
+   },
+   "tabla": {
+    "ancho": 18.2,
+    "fondo": 9.8,
+    "alto": 8.44
+   },
+   "nodos": [
+    {
+     "nombre": "escuela",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 538
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 538,
+   "kb": 18.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "estacion": {
+   "archivo": "estacion.glb",
+   "tamano": {
+    "ancho": 25.6,
+    "fondo": 13.89,
+    "alto": 8.93
+   },
+   "tabla": {
+    "ancho": 25.6,
+    "fondo": 13.92,
+    "alto": 8.96
+   },
+   "nodos": [
+    {
+     "nombre": "estacion",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 320
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 320,
+   "kb": 11.6,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "fuente": {
+   "archivo": "fuente.glb",
+   "tamano": {
+    "ancho": 3.46,
+    "fondo": 3.46,
+    "alto": 1.9
+   },
+   "tabla": {
+    "ancho": 3.4,
+    "fondo": 3.4,
+    "alto": 1.9
+   },
+   "nodos": [
+    {
+     "nombre": "fuente",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1906
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 1906,
+   "kb": 59.2,
+   "aspecto": "a",
+   "nota": "origen en el centro y en el suelo; 3,4 m de diámetro: no hay que escalarla"
+  },
+  "gran_hotel": {
+   "archivo": "gran_hotel.glb",
+   "tamano": {
+    "ancho": 28.6,
+    "fondo": 11.6,
+    "alto": 26.4
+   },
+   "tabla": {
+    "ancho": 28.6,
+    "fondo": 10.6,
+    "alto": 26.4
+   },
+   "nodos": [
+    {
+     "nombre": "gran_hotel",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1008
+    }
+   ],
+   "materiales": [
+    "liso",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 1008,
+   "kb": 29.9,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "granero": {
+   "archivo": "granero.glb",
+   "tamano": {
+    "ancho": 13.08,
+    "fondo": 10.6,
+    "alto": 10.37
+   },
+   "tabla": {
+    "ancho": 13.0,
+    "fondo": 10.6,
+    "alto": 10.24
+   },
+   "nodos": [
+    {
+     "nombre": "granero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 324
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 324,
+   "kb": 11.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "hotel": {
+   "archivo": "hotel.glb",
+   "tamano": {
+    "ancho": 25.2,
+    "fondo": 11.2,
+    "alto": 14.0
+   },
+   "tabla": {
+    "ancho": 25.2,
+    "fondo": 11.2,
+    "alto": 14.0
+   },
+   "nodos": [
+    {
+     "nombre": "hotel",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 716
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 716,
+   "kb": 22.5,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "iglesia": {
+   "archivo": "iglesia.glb",
+   "tamano": {
+    "ancho": 16.5,
+    "fondo": 14.8,
+    "alto": 25.8
+   },
+   "tabla": {
+    "ancho": 16.5,
+    "fondo": 14.8,
+    "alto": 25.8
+   },
+   "nodos": [
+    {
+     "nombre": "iglesia",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 652
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 652,
+   "kb": 19.2,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "invernadero": {
+   "archivo": "invernadero.glb",
+   "tamano": {
+    "ancho": 10.1,
+    "fondo": 5.75,
+    "alto": 5.79
+   },
+   "tabla": {
+    "ancho": 10.0,
+    "fondo": 5.68,
+    "alto": 5.6
+   },
+   "nodos": [
+    {
+     "nombre": "invernadero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 352
+    }
+   ],
+   "materiales": [
+    "liso",
+    "ventana"
+   ],
+   "triangulos": 352,
+   "kb": 11.1,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "lapidas": {
+   "archivo": "lapidas.glb",
+   "tamano": {
+    "ancho": 7.74,
+    "fondo": 2.94,
+    "alto": 1.98
+   },
+   "tabla": {
+    "ancho": 7.72,
+    "fondo": 2.88,
+    "alto": 1.92
+   },
+   "nodos": [
+    {
+     "nombre": "lapidas",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 740
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 740,
+   "kb": 18.2,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "lavadero": {
+   "archivo": "lavadero.glb",
+   "tamano": {
+    "ancho": 11.2,
+    "fondo": 6.0,
+    "alto": 6.08
+   },
+   "tabla": {
+    "ancho": 11.2,
+    "fondo": 6.0,
+    "alto": 6.0
+   },
+   "nodos": [
+    {
+     "nombre": "lavadero",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 268
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 268,
+   "kb": 8.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "mercado": {
+   "archivo": "mercado.glb",
+   "tamano": {
+    "ancho": 23.24,
+    "fondo": 11.32,
+    "alto": 8.95
+   },
+   "tabla": {
+    "ancho": 23.2,
+    "fondo": 10.8,
+    "alto": 8.8
+   },
+   "nodos": [
+    {
+     "nombre": "mercado",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 524
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "manta_raya",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 524,
+   "kb": 18.5,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "nave": {
+   "archivo": "nave.glb",
+   "tamano": {
+    "ancho": 16.8,
+    "fondo": 10.4,
+    "alto": 8.73
+   },
+   "tabla": {
+    "ancho": 16.8,
+    "fondo": 10.4,
+    "alto": 8.6
+   },
+   "nodos": [
+    {
+     "nombre": "nave",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 256
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 256,
+   "kb": 9.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "pisapistas": {
+   "archivo": "pisapistas.glb",
+   "tamano": {
+    "ancho": 7.8,
+    "fondo": 5.98,
+    "alto": 4.47
+   },
+   "tabla": {
+    "ancho": 7.8,
+    "fondo": 5.98,
+    "alto": 4.29
+   },
+   "nodos": [
+    {
+     "nombre": "pisapistas",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 280
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 280,
+   "kb": 10.1,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "puente": {
+   "archivo": "puente.glb",
+   "tamano": {
+    "ancho": 10.0,
+    "fondo": 3.24,
+    "alto": 1.3
+   },
+   "tabla": {
+    "ancho": 10.0,
+    "fondo": 3.2,
+    "alto": 1.22
+   },
+   "nodos": [
+    {
+     "nombre": "puente",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 288
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 288,
+   "kb": 8.8,
+   "nota": "origen donde lo pone valle.json; 10 m de largo (una de las tres copias mide 11.2: el juego puede estirarla en x)"
+  },
+  "queseria": {
+   "archivo": "queseria.glb",
+   "tamano": {
+    "ancho": 9.2,
+    "fondo": 7.8,
+    "alto": 6.38
+   },
+   "tabla": {
+    "ancho": 9.2,
+    "fondo": 7.8,
+    "alto": 5.84
+   },
+   "nodos": [
+    {
+     "nombre": "queseria",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 400
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 400,
+   "kb": 13.4,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "quiosco": {
+   "archivo": "quiosco.glb",
+   "tamano": {
+    "ancho": 8.0,
+    "fondo": 8.3,
+    "alto": 7.74
+   },
+   "tabla": {
+    "ancho": 8.0,
+    "fondo": 8.0,
+    "alto": 7.4
+   },
+   "nodos": [
+    {
+     "nombre": "quiosco",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 584
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 584,
+   "kb": 15.4,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "rellano": {
+   "archivo": "rellano.glb",
+   "tamano": {
+    "ancho": 11.0,
+    "fondo": 12.52,
+    "alto": 8.18
+   },
+   "tabla": {
+    "ancho": 11.0,
+    "fondo": 12.5,
+    "alto": 7.64
+   },
+   "nodos": [
+    {
+     "nombre": "rellano",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 488
+    }
+   ],
+   "materiales": [
+    "liso",
+    "ventana"
+   ],
+   "triangulos": 488,
+   "kb": 15.2,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "saltos": {
+   "archivo": "saltos.glb",
+   "tamano": {
+    "ancho": 18.28,
+    "fondo": 11.72,
+    "alto": 4.58
+   },
+   "tabla": {
+    "ancho": 18.32,
+    "fondo": 11.73,
+    "alto": 4.59
+   },
+   "nodos": [
+    {
+     "nombre": "saltos",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 356
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 356,
+   "kb": 10.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "sauna": {
+   "archivo": "sauna.glb",
+   "tamano": {
+    "ancho": 5.2,
+    "fondo": 6.25,
+    "alto": 5.92
+   },
+   "tabla": {
+    "ancho": 5.2,
+    "fondo": 6.2,
+    "alto": 5.44
+   },
+   "nodos": [
+    {
+     "nombre": "sauna",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 392
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana"
+   ],
+   "triangulos": 392,
+   "kb": 13.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "telar": {
+   "archivo": "telar.glb",
+   "tamano": {
+    "ancho": 26.36,
+    "fondo": 14.02,
+    "alto": 17.5
+   },
+   "tabla": {
+    "ancho": 26.21,
+    "fondo": 13.6,
+    "alto": 17.5
+   },
+   "nodos": [
+    {
+     "nombre": "telar",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 976
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 976,
+   "kb": 29.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "termometro": {
+   "archivo": "termometro.glb",
+   "tamano": {
+    "ancho": 0.72,
+    "fondo": 0.72,
+    "alto": 3.6
+   },
+   "tabla": {
+    "ancho": 0.7,
+    "fondo": null,
+    "alto": 3.6
+   },
+   "nodos": [
+    {
+     "nombre": "termometro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 464
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 464,
+   "kb": 22.8,
+   "aspecto": "a",
+   "nota": "origen al pie del poste, en el suelo (donde lo pone valle.json); el frente mira a +Z; mide 3,6 m: no hay que escalarlo"
+  },
+  "tren": {
+   "archivo": "tren.glb",
+   "tamano": {
+    "ancho": 39.35,
+    "fondo": 3.61,
+    "alto": 5.47
+   },
+   "tabla": {
+    "ancho": 38.6,
+    "fondo": 3.61,
+    "alto": 5.3
+   },
+   "nodos": [
+    {
+     "nombre": "tren",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 784
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 784,
+   "kb": 21.2,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "tunel": {
+   "archivo": "tunel.glb",
+   "tamano": {
+    "ancho": 12.48,
+    "fondo": 12.8,
+    "alto": 6.8
+   },
+   "tabla": {
+    "ancho": 12.48,
+    "fondo": 12.8,
+    "alto": 6.2
+   },
+   "nodos": [
+    {
+     "nombre": "tunel",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 412
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 412,
+   "kb": 11.0,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "valla_pista": {
+   "archivo": "valla_pista.glb",
+   "tamano": {
+    "ancho": 24.03,
+    "fondo": 13.23,
+    "alto": 0.92
+   },
+   "tabla": {
+    "ancho": 24.04,
+    "fondo": 13.23,
+    "alto": 0.92
+   },
+   "nodos": [
+    {
+     "nombre": "valla_pista",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1054
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 1054,
+   "kb": 24.8,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "venta": {
+   "archivo": "venta.glb",
+   "tamano": {
+    "ancho": 17.6,
+    "fondo": 8.6,
+    "alto": 7.77
+   },
+   "tabla": {
+    "ancho": 17.6,
+    "fondo": 8.6,
+    "alto": 7.64
+   },
+   "nodos": [
+    {
+     "nombre": "venta",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 564
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "ventana",
+    "vivo"
+   ],
+   "triangulos": 564,
+   "kb": 18.3,
+   "nota": "origen donde lo pone valle.json (el mismo punto que en mundo.py); el frente mira a +Z"
+  },
+  "poste_remonte": {
+   "archivo": "poste_remonte.glb",
+   "tamano": {
+    "ancho": 3.0,
+    "fondo": 1.0,
+    "alto": 7.45
+   },
+   "tabla": {
+    "ancho": 3.0,
+    "fondo": null,
+    "alto": 7.0
+   },
+   "nodos": [
+    {
+     "nombre": "poste_remonte",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 228
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 228,
+   "kb": 6.7,
+   "nota": "origen al pie del poste; el travesaño (3 m) va a lo ancho (x); los cables pasan por x = ±1.2 a 6.9 m de alto"
+  },
+  "cabina": {
+   "archivo": "cabina.glb",
+   "tamano": {
+    "ancho": 1.54,
+    "fondo": 1.55,
+    "alto": 2.9
+   },
+   "tabla": {
+    "ancho": 1.5,
+    "fondo": 1.5,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "cabina",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 188
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 188,
+   "kb": 7.4,
+   "nota": "origen en la pinza del cable: la cabina cuelga por debajo (hasta y = -2.86)"
+  },
+  "silla": {
+   "archivo": "silla.glb",
+   "tamano": {
+    "ancho": 1.99,
+    "fondo": 0.91,
+    "alto": 2.44
+   },
+   "tabla": {
+    "ancho": 1.9,
+    "fondo": null,
+    "alto": 2.4
+   },
+   "nodos": [
+    {
+     "nombre": "silla",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 560
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 560,
+   "kb": 27.4,
+   "aspecto": "a",
+   "nota": "origen en la pinza del cable: la silla cuelga por debajo; la cara de arriba del asiento queda a -2,30 m"
+  },
+  "toldo": {
+   "archivo": "toldo.glb",
+   "tamano": {
+    "ancho": 4.0,
+    "fondo": 1.12,
+    "alto": 0.8
+   },
+   "tabla": {
+    "ancho": 4.0,
+    "fondo": 1.1,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "toldo",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 184
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 184,
+   "kb": 7.7,
+   "nota": "origen en el borde de atrás, el que va pegado a la pared (a unos 2 m de alto); cae 14° hacia delante (+Z). El color va en «manta»"
+  },
+  "tronco": {
+   "archivo": "tronco.glb",
+   "tamano": {
+    "ancho": 0.9,
+    "fondo": 0.24,
+    "alto": 0.25
+   },
+   "tabla": {
+    "ancho": 0.9,
+    "fondo": 0.25,
+    "alto": 0.25
+   },
+   "nodos": [
+    {
+     "nombre": "tronco",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 148
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 148,
+   "kb": 4.6,
+   "nota": "tumbado a lo largo de x"
+  },
+  "lumbre": {
+   "archivo": "lumbre.glb",
+   "tamano": {
+    "ancho": 1.16,
+    "fondo": 1.17,
+    "alto": 0.6
+   },
+   "tabla": {
+    "ancho": 1.2,
+    "fondo": 1.2,
+    "alto": 0.6
+   },
+   "nodos": [
+    {
+     "nombre": "lumbre",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "lena",
+     "padre": "lumbre",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 536
+    },
+    {
+     "nombre": "llama",
+     "padre": "lumbre",
+     "giro": [
+      0.0,
+      0.12,
+      -0.0
+     ],
+     "triangulos": 62
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 598,
+   "kb": 16.3,
+   "nota": "la llama es el nodo «llama» (material propio), aparte de la leña: se esconde para apagarla"
+  },
+  "gorro": {
+   "archivo": "gorro.glb",
+   "tamano": {
+    "ancho": 0.35,
+    "fondo": 0.33,
+    "alto": 0.3
+   },
+   "tabla": {
+    "ancho": 0.35,
+    "fondo": 0.35,
+    "alto": 0.3
+   },
+   "nodos": [
+    {
+     "nombre": "gorro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 544
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 544,
+   "kb": 13.9,
+   "nota": "el mismo gorro del nodo «gorro» de la yeti, suelto: el rojo en «manta» y la vuelta y la borla en «manta_raya»"
+  },
+  "candela": {
+   "archivo": "candela.glb",
+   "tamano": {
+    "ancho": 0.37,
+    "fondo": 0.2,
+    "alto": 0.57
+   },
+   "tabla": {
+    "ancho": 0.4,
+    "fondo": 0.2,
+    "alto": 0.6
+   },
+   "nodos": [
+    {
+     "nombre": "candela",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "candela",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 428
+    },
+    {
+     "nombre": "brazo",
+     "padre": "cuerpo",
+     "giro": [
+      -0.12,
+      0.32,
+      -0.0
+     ],
+     "triangulos": 102
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 530,
+   "kb": 15.8,
+   "nota": "de medio cuerpo, el origen en la cintura; «brazo» (su derecha, -x) gira en el hombro, en (-0.12, 0.32, 0): se levanta girándolo en x"
+  },
+  "manta_cuadros": {
+   "archivo": "manta_cuadros.glb",
+   "tamano": {
+    "ancho": 1.1,
+    "fondo": 0.09,
+    "alto": 1.02
+   },
+   "tabla": {
+    "ancho": 1.1,
+    "fondo": 0.1,
+    "alto": 0.95
+   },
+   "nodos": [
+    {
+     "nombre": "manta_cuadros",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 560
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya",
+    "propio"
+   ],
+   "triangulos": 560,
+   "kb": 23.4,
+   "nota": "origen en la cuerda, como manta_tendida; cuadros verdes («manta») y crema («manta_raya»): se cuelga a 1.65 m en tendedero_sierra"
+  },
+  "perro": {
+   "archivo": "perro.glb",
+   "tamano": {
+    "ancho": 0.91,
+    "fondo": 0.31,
+    "alto": 0.61
+   },
+   "tabla": {
+    "ancho": 0.9,
+    "fondo": 0.35,
+    "alto": 0.6
+   },
+   "nodos": [
+    {
+     "nombre": "perro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "perro",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 456
+    },
+    {
+     "nombre": "cabeza",
+     "padre": "cuerpo",
+     "giro": [
+      0.25,
+      0.44,
+      -0.0
+     ],
+     "triangulos": 284
+    },
+    {
+     "nombre": "cola",
+     "padre": "cuerpo",
+     "giro": [
+      -0.3,
+      0.42,
+      -0.0
+     ],
+     "triangulos": 80
+    }
+   ],
+   "materiales": [
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 820,
+   "kb": 22.5,
+   "nota": "de lado: la cabeza mira a +x. «cabeza» gira en (0.25, 0.44, 0) y «cola» en (-0.3, 0.42, 0)"
+  },
+  "caseta_perro": {
+   "archivo": "caseta_perro.glb",
+   "tamano": {
+    "ancho": 1.23,
+    "fondo": 1.44,
+    "alto": 1.07
+   },
+   "tabla": {
+    "ancho": 1.2,
+    "fondo": 1.4,
+    "alto": 1.1
+   },
+   "nodos": [
+    {
+     "nombre": "caseta_perro",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 286
+    }
+   ],
+   "materiales": [
+    "liso",
+    "propio"
+   ],
+   "triangulos": 286,
+   "kb": 9.6,
+   "nota": "la boca al frente (+z en el juego); el farol (propio) está en (0.4, 0.62, 0.68)"
+  },
+  "estufa": {
+   "archivo": "estufa.glb",
+   "tamano": {
+    "ancho": 0.78,
+    "fondo": 0.69,
+    "alto": 1.3
+   },
+   "tabla": {
+    "ancho": 0.8,
+    "fondo": 0.7,
+    "alto": 1.3
+   },
+   "nodos": [
+    {
+     "nombre": "estufa",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 272
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 272,
+   "kb": 7.6,
+   "nota": "el tubo sube por detrás, a la derecha"
+  },
+  "tendedero_sierra": {
+   "archivo": "tendedero_sierra.glb",
+   "tamano": {
+    "ancho": 3.0,
+    "fondo": 0.3,
+    "alto": 1.85
+   },
+   "tabla": {
+    "ancho": 3,
+    "fondo": 0.3,
+    "alto": 1.9
+   },
+   "nodos": [
+    {
+     "nombre": "tendedero_sierra",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 308
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 308,
+   "kb": 8.3,
+   "nota": "postes en x = ±1.44; cuerda recta a 1.65 m"
+  },
+  "percha": {
+   "archivo": "percha.glb",
+   "tamano": {
+    "ancho": 0.6,
+    "fondo": 0.3,
+    "alto": 1.61
+   },
+   "tabla": {
+    "ancho": 0.6,
+    "fondo": 0.3,
+    "alto": 1.6
+   },
+   "nodos": [
+    {
+     "nombre": "percha",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 316
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 316,
+   "kb": 8.4,
+   "nota": "los dos ganchos, donde se cuelgan gafas_colgadas y plumon_colgado: (-0.18, 1.42, 0.11) y (0.18, 1.42, 0.11)"
+  },
+  "gafas_colgadas": {
+   "archivo": "gafas_colgadas.glb",
+   "tamano": {
+    "ancho": 0.27,
+    "fondo": 0.09,
+    "alto": 0.21
+   },
+   "tabla": {
+    "ancho": 0.3,
+    "fondo": 0.1,
+    "alto": 0.2
+   },
+   "nodos": [
+    {
+     "nombre": "gafas_colgadas",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 424
+    }
+   ],
+   "materiales": [
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 424,
+   "kb": 11.5,
+   "nota": "origen en el punto de colgar (arriba, en el centro): se pone en un gancho de la percha"
+  },
+  "plumon_colgado": {
+   "archivo": "plumon_colgado.glb",
+   "tamano": {
+    "ancho": 0.58,
+    "fondo": 0.24,
+    "alto": 0.8
+   },
+   "tabla": {
+    "ancho": 0.6,
+    "fondo": 0.25,
+    "alto": 0.8
+   },
+   "nodos": [
+    {
+     "nombre": "plumon_colgado",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 588
+    }
+   ],
+   "materiales": [
+    "manta",
+    "manta_raya"
+   ],
+   "triangulos": 588,
+   "kb": 15.3,
+   "nota": "origen en el punto de colgar (arriba, en el centro): se pone en un gancho de la percha. Turquesa en «manta», costuras en «manta_raya»"
+  },
+  "esquis": {
+   "archivo": "esquis.glb",
+   "tamano": {
+    "ancho": 0.32,
+    "fondo": 0.2,
+    "alto": 1.69
+   },
+   "tabla": {
+    "ancho": 0.3,
+    "fondo": 0.2,
+    "alto": 1.7
+   },
+   "nodos": [
+    {
+     "nombre": "esquis",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 388
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 388,
+   "kb": 11.1,
+   "nota": "apoyados en una pared que queda detrás (-z en el juego)"
+  },
+  "vecino": {
+   "archivo": "vecino.glb",
+   "tamano": {
+    "ancho": 0.47,
+    "fondo": 0.37,
+    "alto": 1.73
+   },
+   "tabla": {
+    "ancho": 0.5,
+    "fondo": 0.4,
+    "alto": 1.75
+   },
+   "nodos": [
+    {
+     "nombre": "vecino",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ]
+    },
+    {
+     "nombre": "cuerpo",
+     "padre": "vecino",
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 276
+    },
+    {
+     "nombre": "brazo_d",
+     "padre": "cuerpo",
+     "giro": [
+      -0.147,
+      1.241,
+      -0.0
+     ],
+     "triangulos": 86
+    },
+    {
+     "nombre": "brazo_i",
+     "padre": "cuerpo",
+     "giro": [
+      0.147,
+      1.241,
+      -0.0
+     ],
+     "triangulos": 86
+    },
+    {
+     "nombre": "cabeza",
+     "padre": "cuerpo",
+     "giro": [
+      0.0,
+      1.353,
+      -0.0
+     ],
+     "triangulos": 230
+    },
+    {
+     "nombre": "pierna_d",
+     "padre": "vecino",
+     "giro": [
+      -0.073,
+      0.879,
+      -0.0
+     ],
+     "triangulos": 102
+    },
+    {
+     "nombre": "pierna_i",
+     "padre": "vecino",
+     "giro": [
+      0.073,
+      0.879,
+      -0.0
+     ],
+     "triangulos": 102
+    }
+   ],
+   "materiales": [
+    "liso",
+    "manta",
+    "manta_raya",
+    "propio",
+    "vivo"
+   ],
+   "triangulos": 882,
+   "kb": 29.1,
+   "nota": "los mismos nodos que ramiro, a escala 0.86 (giros: cabeza 1.353, hombros ±0.147 a 1.241, caderas ±0.073 a 0.879); abrigo en «manta», bufanda y gorro en «manta_raya»"
+  },
+  "vaso": {
+   "archivo": "vaso.glb",
+   "tamano": {
+    "ancho": 0.12,
+    "fondo": 0.12,
+    "alto": 0.18
+   },
+   "tabla": {
+    "ancho": 0.12,
+    "fondo": 0.12,
+    "alto": 0.18
+   },
+   "nodos": [
+    {
+     "nombre": "vaso",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 222
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 222,
+   "kb": 6.2,
+   "nota": "la etiqueta lisa y clara, para el nombre, al frente (+z en el juego), a 0.13 m de alto"
+  },
+  "suelo_mata": {
+   "archivo": "suelo_mata.glb",
+   "tamano": {
+    "ancho": 0.45,
+    "fondo": 0.11,
+    "alto": 0.35
+   },
+   "tabla": {
+    "ancho": null,
+    "fondo": null,
+    "alto": 0.35
+   },
+   "nodos": [
+    {
+     "nombre": "suelo_mata",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 39
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 39,
+   "kb": 3.5,
+   "aspecto": "a",
+   "nota": "una sola malla, del color del suelo callado (0xe6eafb), clase liso (antes propio); la guía pide que su sombra sea 0xbdc9f6; el juego la repite de 0,7 a 1,3 veces"
+  },
+  "suelo_piedra": {
+   "archivo": "suelo_piedra.glb",
+   "tamano": {
+    "ancho": 0.36,
+    "fondo": 0.25,
+    "alto": 0.22
+   },
+   "tabla": {
+    "ancho": 0.36,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "suelo_piedra",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 35
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 35,
+   "kb": 2.4,
+   "aspecto": "a",
+   "nota": "una sola malla, 0xe6eafb con el gorro 0xffffff; mide 0,36 m: de 0,7 a 1,3 veces da los 0,25 a 0,45 m de la lista"
+  },
+  "suelo_pina": {
+   "archivo": "suelo_pina.glb",
+   "tamano": {
+    "ancho": 0.14,
+    "fondo": 0.07,
+    "alto": 0.09
+   },
+   "tabla": {
+    "ancho": 0.14,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "suelo_pina",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 24
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 24,
+   "kb": 1.7,
+   "aspecto": "a"
+  },
+  "suelo_ramita": {
+   "archivo": "suelo_ramita.glb",
+   "tamano": {
+    "ancho": 0.46,
+    "fondo": 0.19,
+    "alto": 0.04
+   },
+   "tabla": {
+    "ancho": 0.45,
+    "fondo": null,
+    "alto": null
+   },
+   "nodos": [
+    {
+     "nombre": "suelo_ramita",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 30
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 30,
+   "kb": 3.2,
+   "aspecto": "a"
+  },
+  "suelo_acebo": {
+   "archivo": "suelo_acebo.glb",
+   "tamano": {
+    "ancho": 0.87,
+    "fondo": 0.86,
+    "alto": 0.7
+   },
+   "tabla": {
+    "ancho": 0.9,
+    "fondo": 0.9,
+    "alto": 0.7
+   },
+   "nodos": [
+    {
+     "nombre": "suelo_acebo",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 148
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 148,
+   "kb": 6.9,
+   "aspecto": "a",
+   "nota": "una sola malla con dos clases: liso (mata y nieve) y vivo (las 8 bayas)"
+  },
+  "puesto_tarros": {
+   "archivo": "puesto_tarros.glb",
+   "tamano": {
+    "ancho": 2.8,
+    "fondo": 1.64,
+    "alto": 2.88
+   },
+   "tabla": {
+    "ancho": 2.7,
+    "fondo": null,
+    "alto": 2.75
+   },
+   "nodos": [
+    {
+     "nombre": "puesto_tarros",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1953
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 1953,
+   "kb": 77.6,
+   "aspecto": "a",
+   "nota": "toldo turquesa. origen en el centro del mostrador (2,4 × 0,75 × 0,95 m), en el suelo; el frente (género y cartel) mira a +Z; el toldo mide 2,7 m de ancho, va de 0,56 m por delante del centro a 0,95 por detrás, a 2,35 m de alto delante y 2,75 detrás; la nieve llega a 2,9 m"
+  },
+  "puesto_mantas": {
+   "archivo": "puesto_mantas.glb",
+   "tamano": {
+    "ancho": 2.8,
+    "fondo": 1.64,
+    "alto": 2.88
+   },
+   "tabla": {
+    "ancho": 2.7,
+    "fondo": null,
+    "alto": 2.75
+   },
+   "nodos": [
+    {
+     "nombre": "puesto_mantas",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1929
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 1929,
+   "kb": 83.5,
+   "aspecto": "a",
+   "nota": "toldo rojo. origen en el centro del mostrador (2,4 × 0,75 × 0,95 m), en el suelo; el frente (género y cartel) mira a +Z; el toldo mide 2,7 m de ancho, va de 0,56 m por delante del centro a 0,95 por detrás, a 2,35 m de alto delante y 2,75 detrás; la nieve llega a 2,9 m"
+  },
+  "puesto_quesos": {
+   "archivo": "puesto_quesos.glb",
+   "tamano": {
+    "ancho": 2.8,
+    "fondo": 1.64,
+    "alto": 2.88
+   },
+   "tabla": {
+    "ancho": 2.7,
+    "fondo": null,
+    "alto": 2.75
+   },
+   "nodos": [
+    {
+     "nombre": "puesto_quesos",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 1742
+    }
+   ],
+   "materiales": [
+    "liso",
+    "vivo"
+   ],
+   "triangulos": 1742,
+   "kb": 64.8,
+   "aspecto": "a",
+   "nota": "toldo mostaza. origen en el centro del mostrador (2,4 × 0,75 × 0,95 m), en el suelo; el frente (género y cartel) mira a +Z; el toldo mide 2,7 m de ancho, va de 0,56 m por delante del centro a 0,95 por detrás, a 2,35 m de alto delante y 2,75 detrás; la nieve llega a 2,9 m"
+  },
+  "pino_joven": {
+   "archivo": "pino_joven.glb",
+   "tamano": {
+    "ancho": 1.4,
+    "fondo": 1.4,
+    "alto": 2.28
+   },
+   "tabla": {
+    "ancho": 1.4,
+    "fondo": 1.4,
+    "alto": 2.3
+   },
+   "nodos": [
+    {
+     "nombre": "pino_joven",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 484
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 484,
+   "kb": 17.2,
+   "aspecto": "a",
+   "nota": "el que va delante de los caminos, para que no tape"
+  },
+  "banco": {
+   "archivo": "banco.glb",
+   "tamano": {
+    "ancho": 1.63,
+    "fondo": 0.54,
+    "alto": 0.84
+   },
+   "tabla": {
+    "ancho": 1.6,
+    "fondo": 0.5,
+    "alto": 0.85
+   },
+   "nodos": [
+    {
+     "nombre": "banco",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 584
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 584,
+   "kb": 24.7,
+   "aspecto": "a",
+   "nota": "el hueco sin nieve del asiento queda a la derecha (+X)"
+  },
+  "juncos": {
+   "archivo": "juncos.glb",
+   "tamano": {
+    "ancho": 0.49,
+    "fondo": 0.13,
+    "alto": 0.88
+   },
+   "tabla": {
+    "ancho": 0.5,
+    "fondo": null,
+    "alto": 0.9
+   },
+   "nodos": [
+    {
+     "nombre": "juncos",
+     "padre": null,
+     "giro": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "triangulos": 139
+    }
+   ],
+   "materiales": [
+    "liso"
+   ],
+   "triangulos": 139,
+   "kb": 7.1,
+   "aspecto": "a",
+   "nota": "una sola malla, del color del suelo callado (0xe6eafb, espiga 0xbdc9f6), clase liso; se doblan hacia +X"
+  }
+ },
+ "total": {
+  "triangulos": 78888,
+  "kb": 2501.2
+ }
+}

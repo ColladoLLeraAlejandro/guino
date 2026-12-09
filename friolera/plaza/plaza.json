@@ -1,0 +1,61 @@
+{
+ "ejes": "glTF: Y arriba, frente a +Z. Metros. Origen en el suelo y en el centro.",
+ "licencia": "Hechas para este juego (encargo 28). Sin paquetes de terceros.",
+ "color": "el color va en los vértices (COLOR_0), uno por parte, de la paleta de src/aspecto/paleta.ts",
+ "piezas": {
+  "barreno": {
+   "archivo": "barreno.glb",
+   "triangulos": 1520,
+   "bytes": 39892,
+   "mallas": [
+    "barreno"
+   ]
+  },
+  "manta_barreno": {
+   "archivo": "manta_barreno.glb",
+   "triangulos": 1188,
+   "bytes": 32176,
+   "mallas": [
+    "manta",
+    "raya"
+   ]
+  },
+  "letrero": {
+   "archivo": "letrero.glb",
+   "triangulos": 756,
+   "bytes": 22408,
+   "mallas": [
+    "letrero",
+    "pintado_letras"
+   ]
+  },
+  "castanas": {
+   "archivo": "castanas.glb",
+   "triangulos": 924,
+   "bytes": 26856,
+   "mallas": [
+    "sarten",
+    "castanas",
+    "cucurucho"
+   ]
+  },
+  "ropa_tendida": {
+   "archivo": "ropa_tendida.glb",
+   "triangulos": 1560,
+   "bytes": 58288,
+   "mallas": [
+    "ropa",
+    "raya_ropa"
+   ]
+  },
+  "banderines": {
+   "archivo": "banderines.glb",
+   "triangulos": 784,
+   "bytes": 54932,
+   "mallas": [
+    "cuerda_banderines",
+    "banderas"
+   ]
+  }
+ }
+}

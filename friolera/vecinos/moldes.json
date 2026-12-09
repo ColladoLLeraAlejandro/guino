@@ -1,0 +1,116 @@
+[
+ {
+  "id": "n_pequeno",
+  "rotulo": "Niño pequeño",
+  "grupo": "nino",
+  "edad": "nino"
+ },
+ {
+  "id": "n_gordito",
+  "rotulo": "Niño gordito",
+  "grupo": "nino",
+  "edad": "nino"
+ },
+ {
+  "id": "n_larguirucho",
+  "rotulo": "Niño mayor larguirucho",
+  "grupo": "nino",
+  "edad": "nino"
+ },
+ {
+  "id": "h_mediano",
+  "rotulo": "Hombre mediano",
+  "grupo": "hombre",
+  "edad": "mediana"
+ },
+ {
+  "id": "h_gordito",
+  "rotulo": "Hombre gordito",
+  "grupo": "hombre",
+  "edad": "mediana"
+ },
+ {
+  "id": "h_flaco",
+  "rotulo": "Hombre alto flaco",
+  "grupo": "hombre",
+  "edad": "mediana"
+ },
+ {
+  "id": "h_fuerte",
+  "rotulo": "Hombre fuerte",
+  "grupo": "hombre",
+  "edad": "mediana"
+ },
+ {
+  "id": "h_bajito",
+  "rotulo": "Hombre bajito ancho",
+  "grupo": "hombre",
+  "edad": "mediana"
+ },
+ {
+  "id": "hv_gordito",
+  "rotulo": "Viejo gordito",
+  "grupo": "hombre",
+  "edad": "viejo"
+ },
+ {
+  "id": "hv_flaco",
+  "rotulo": "Viejo flaco encorvado",
+  "grupo": "hombre",
+  "edad": "viejo"
+ },
+ {
+  "id": "hv_chiquito",
+  "rotulo": "Abuelito chiquito",
+  "grupo": "hombre",
+  "edad": "viejo"
+ },
+ {
+  "id": "m_mediana",
+  "rotulo": "Mujer mediana",
+  "grupo": "mujer",
+  "edad": "mediana"
+ },
+ {
+  "id": "m_gordita",
+  "rotulo": "Mujer gordita",
+  "grupo": "mujer",
+  "edad": "mediana"
+ },
+ {
+  "id": "m_flaca",
+  "rotulo": "Mujer alta flaca",
+  "grupo": "mujer",
+  "edad": "mediana"
+ },
+ {
+  "id": "m_fuerte",
+  "rotulo": "Mujer fuerte",
+  "grupo": "mujer",
+  "edad": "mediana"
+ },
+ {
+  "id": "m_bajita",
+  "rotulo": "Mujer bajita ancha",
+  "grupo": "mujer",
+  "edad": "mediana"
+ },
+ {
+  "id": "mv_gordita",
+  "rotulo": "Vieja gordita",
+  "grupo": "mujer",
+  "edad": "viejo"
+ },
+ {
+  "id": "mv_flaca",
+  "rotulo": "Vieja flaca encorvada",
+  "grupo": "mujer",
+  "edad": "viejo"
+ },
+ {
+  "id": "mv_chiquita",
+  "rotulo": "Abuelita chiquita",
+  "grupo": "mujer",
+  "edad": "viejo"
+ }
+]

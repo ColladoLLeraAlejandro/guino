@@ -1,0 +1,130 @@
+{
+ "triangulos": 732,
+ "bytes": 26120,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 29); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "ala_d",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "ala_d_m",
+   "padre": "ala_d",
+   "triangulos": 52,
+   "de": [
+    "ala",
+    "vientre"
+   ]
+  },
+  {
+   "nombre": "ala_i",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "ala_i_m",
+   "padre": "ala_i",
+   "triangulos": 52,
+   "de": [
+    "ala",
+    "vientre"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cabeza_m",
+   "padre": "cabeza",
+   "triangulos": 236,
+   "de": [
+    "plumas",
+    "capucha",
+    "vientre",
+    "pico"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cola",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cola_m",
+   "padre": "cola",
+   "triangulos": 24,
+   "de": [
+    "ala"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "vuelo"
+  },
+  {
+   "nombre": "cuerpo_m",
+   "padre": "cuerpo",
+   "triangulos": 200,
+   "de": [
+    "plumas",
+    "vientre",
+    "babero"
+   ]
+  },
+  {
+   "nombre": "gorrion",
+   "padre": null
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 72,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 32,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "pata_d",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_d_m",
+   "padre": "pata_d",
+   "triangulos": 32,
+   "de": [
+    "pata"
+   ]
+  },
+  {
+   "nombre": "pata_i",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_i_m",
+   "padre": "pata_i",
+   "triangulos": 32,
+   "de": [
+    "pata"
+   ]
+  },
+  {
+   "nombre": "vuelo",
+   "padre": "gorrion"
+  }
+ ],
+ "alto": 0.2
+}

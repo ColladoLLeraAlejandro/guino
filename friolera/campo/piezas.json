@@ -1,0 +1,2720 @@
+{
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo campo-piezas-1); sin piezas de terceros",
+ "grupos": [
+  {
+   "id": "granja",
+   "rotulo": "La granja"
+  },
+  {
+   "id": "corral",
+   "rotulo": "El corral"
+  },
+  {
+   "id": "cosas",
+   "rotulo": "Las cosas"
+  },
+  {
+   "id": "camino",
+   "rotulo": "El camino"
+  },
+  {
+   "id": "telar",
+   "rotulo": "El telar"
+  },
+  {
+   "id": "lago",
+   "rotulo": "El lago"
+  },
+  {
+   "id": "casetas",
+   "rotulo": "Las casetas"
+  },
+  {
+   "id": "lavadero",
+   "rotulo": "El lavadero"
+  },
+  {
+   "id": "rio",
+   "rotulo": "El río"
+  },
+  {
+   "id": "prado",
+   "rotulo": "El suelo y los árboles"
+  },
+  {
+   "id": "rincones",
+   "rotulo": "Rincones de sendero"
+  },
+  {
+   "id": "faenas",
+   "rotulo": "Lo que faltaba (esquileo, quesos, telar)"
+  },
+  {
+   "id": "apeadero",
+   "rotulo": "El apeadero"
+  },
+  {
+   "id": "maletas",
+   "rotulo": "Maletas y objetos perdidos"
+  }
+ ],
+ "piezas": {
+  "establo": {
+   "archivo": "establo.glb",
+   "grupo": "granja",
+   "rotulo": "Establo (4,6 × 3,6 m)",
+   "tamano": {
+    "ancho": 5.31,
+    "fondo": 4.42,
+    "alto": 3.78
+   },
+   "triangulos": 2092,
+   "bytes": 126184,
+   "mallas": [
+    "cuerpo",
+    "tejado",
+    "puerta_i",
+    "puerta_d",
+    "postigo"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.95,
+     "rotulo": "hoja izquierda del portón"
+    },
+    {
+     "nombre": "puerta_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.95,
+     "rotulo": "hoja derecha del portón"
+    },
+    {
+     "nombre": "postigo",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.5,
+     "rotulo": "postigo del cuarterón (asoma la vaca)"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "Portón de dos hojas que abren hacia fuera; a la derecha, cuarterón: media puerta fija y postigo. Dentro, paja y pesebre. El tejado es una parte suelta, para quitarlo cuando Mota entra."
+  },
+  "gallinero": {
+   "archivo": "gallinero.glb",
+   "grupo": "granja",
+   "rotulo": "Gallinero (1,8 × 1,4 m)",
+   "tamano": {
+    "ancho": 3.09,
+    "fondo": 2.67,
+    "alto": 1.92
+   },
+   "triangulos": 2012,
+   "bytes": 116812,
+   "mallas": [
+    "cuerpo",
+    "portezuela",
+    "tapa_nidal",
+    "huevo_1",
+    "huevo_2",
+    "huevo_3"
+   ],
+   "partes": [
+    {
+     "nombre": "portezuela",
+     "tipo": "sube",
+     "eje": "x",
+     "abre": -0.47,
+     "rotulo": "portezuela corredera"
+    },
+    {
+     "nombre": "tapa_nidal",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": 1.9,
+     "rotulo": "tapa del nidal"
+    },
+    {
+     "nombre": "huevo_1",
+     "tipo": "quita",
+     "rotulo": "huevo del nidal"
+    },
+    {
+     "nombre": "huevo_2",
+     "tipo": "quita",
+     "rotulo": "huevo del nidal"
+    },
+    {
+     "nombre": "huevo_3",
+     "tipo": "quita",
+     "rotulo": "huevo del nidal"
+    }
+   ],
+   "nota": "Sobre cuatro patas. La portezuela se corre a la izquierda; por la rampa bajan las gallinas. A la derecha, el nidal: al levantar la tapa se ven tres huevos, cada uno una parte que se quita."
+  },
+  "pajar": {
+   "archivo": "pajar.glb",
+   "grupo": "granja",
+   "rotulo": "Pajar (3,6 × 2,6 m)",
+   "tamano": {
+    "ancho": 4.26,
+    "fondo": 3.58,
+    "alto": 2.9
+   },
+   "triangulos": 1332,
+   "bytes": 58708,
+   "mallas": [
+    "cuerpo",
+    "heno"
+   ],
+   "partes": [
+    {
+     "nombre": "heno",
+     "tipo": "aplasta",
+     "abre": 0.72,
+     "rotulo": "el heno se hunde al saltar encima"
+    }
+   ],
+   "nota": "Cobertizo abierto por delante y por los lados; tejado a un agua, alto al frente para que se vea dentro. El heno es una parte que se aplasta."
+  },
+  "cerca_tramo": {
+   "archivo": "cerca_tramo.glb",
+   "grupo": "corral",
+   "rotulo": "Cerca, tramo de 2 m",
+   "tamano": {
+    "ancho": 2.13,
+    "fondo": 0.24,
+    "alto": 1.12
+   },
+   "triangulos": 228,
+   "bytes": 13264,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Se repite en fila: cada tramo trae su poste de la izquierda; la fila se cierra con «cerca_poste»."
+  },
+  "cerca_poste": {
+   "archivo": "cerca_poste.glb",
+   "grupo": "corral",
+   "rotulo": "Cerca, poste de cierre",
+   "tamano": {
+    "ancho": 0.22,
+    "fondo": 0.22,
+    "alto": 1.12
+   },
+   "triangulos": 92,
+   "bytes": 5484,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": []
+  },
+  "portillo": {
+   "archivo": "portillo.glb",
+   "grupo": "corral",
+   "rotulo": "Portillo (1,7 m)",
+   "tamano": {
+    "ancho": 1.85,
+    "fondo": 0.32,
+    "alto": 1.4
+   },
+   "triangulos": 632,
+   "bytes": 41172,
+   "mallas": [
+    "cuerpo",
+    "hoja",
+    "pestillo"
+   ],
+   "partes": [
+    {
+     "nombre": "hoja",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.7,
+     "rotulo": "la hoja del portillo"
+    },
+    {
+     "nombre": "pestillo",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": 0.95,
+     "rotulo": "el pestillo (cuelga de la hoja)"
+    }
+   ],
+   "nota": "La hoja gira en el poste de la izquierda; el pestillo es una parte suya que se levanta antes de abrir."
+  },
+  "abrevadero": {
+   "archivo": "abrevadero.glb",
+   "grupo": "corral",
+   "rotulo": "Abrevadero helado (2 × 0,6 m)",
+   "tamano": {
+    "ancho": 2.3,
+    "fondo": 0.96,
+    "alto": 0.61
+   },
+   "triangulos": 732,
+   "bytes": 47756,
+   "mallas": [
+    "cuerpo",
+    "hielo",
+    "trozos"
+   ],
+   "partes": [
+    {
+     "nombre": "hielo",
+     "tipo": "quita",
+     "rotulo": "la capa de hielo"
+    },
+    {
+     "nombre": "trozos",
+     "tipo": "pon",
+     "rotulo": "los trozos que quedan flotando"
+    }
+   ],
+   "nota": "Con carámbanos en el borde. La capa de hielo se quita y se ponen los trozos: debajo está el agua oscura."
+  },
+  "pesebre": {
+   "archivo": "pesebre.glb",
+   "grupo": "corral",
+   "rotulo": "Pesebre (1,6 m)",
+   "tamano": {
+    "ancho": 1.8,
+    "fondo": 0.94,
+    "alto": 1.04
+   },
+   "triangulos": 912,
+   "bytes": 48348,
+   "mallas": [
+    "cuerpo",
+    "heno"
+   ],
+   "partes": [
+    {
+     "nombre": "heno",
+     "tipo": "aplasta",
+     "abre": 0.2,
+     "rotulo": "el heno baja según se lo comen"
+    }
+   ],
+   "nota": "Cajón de listones: el heno se ve por las rendijas y a colmo por arriba; al comérselo baja y queda el fondo."
+  },
+  "heno_almiar": {
+   "archivo": "heno_almiar.glb",
+   "grupo": "corral",
+   "rotulo": "Almiar (1,9 m de ancho)",
+   "tamano": {
+    "ancho": 2.22,
+    "fondo": 2.24,
+    "alto": 1.95
+   },
+   "triangulos": 600,
+   "bytes": 23236,
+   "mallas": [
+    "monton",
+    "gorro",
+    "cuerpo"
+   ],
+   "partes": [
+    {
+     "nombre": "monton",
+     "tipo": "aplasta",
+     "abre": 0.8,
+     "rotulo": "el almiar se hunde y rebota"
+    },
+    {
+     "nombre": "gorro",
+     "tipo": "quita",
+     "rotulo": "el gorro de nieve se cae al sacudirlo"
+    }
+   ],
+   "nota": "Tapa a Mota entera (1,5 m). El gorro de nieve es una parte suelta: se cae cuando ella se mete o salta."
+  },
+  "heno_monton": {
+   "archivo": "heno_monton.glb",
+   "grupo": "corral",
+   "rotulo": "Montón de heno (1 m)",
+   "tamano": {
+    "ancho": 1.0,
+    "fondo": 1.0,
+    "alto": 0.45
+   },
+   "triangulos": 332,
+   "bytes": 12096,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": []
+  },
+  "heno_bala": {
+   "archivo": "heno_bala.glb",
+   "grupo": "corral",
+   "rotulo": "Bala de heno (0,9 m)",
+   "tamano": {
+    "ancho": 1.12,
+    "fondo": 0.52,
+    "alto": 0.48
+   },
+   "triangulos": 268,
+   "bytes": 16444,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Sin nieve: va a cubierto o recién sacada. Se apila."
+  },
+  "lechera": {
+   "archivo": "lechera.glb",
+   "grupo": "cosas",
+   "rotulo": "Lechera (0,7 m)",
+   "tamano": {
+    "ancho": 0.57,
+    "fondo": 0.46,
+    "alto": 0.81
+   },
+   "triangulos": 472,
+   "bytes": 16896,
+   "mallas": [
+    "cuerpo",
+    "tapa"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "sube",
+     "eje": "y",
+     "abre": 0.22,
+     "rotulo": "la tapa"
+    }
+   ],
+   "nota": "Se lleva a cuestas. La tapa es una parte: sube, o se quita para ver la leche."
+  },
+  "cubo": {
+   "archivo": "cubo.glb",
+   "grupo": "cosas",
+   "rotulo": "Cubo (0,36 m)",
+   "tamano": {
+    "ancho": 0.42,
+    "fondo": 0.37,
+    "alto": 0.49
+   },
+   "triangulos": 328,
+   "bytes": 14336,
+   "mallas": [
+    "cuerpo",
+    "asa",
+    "leche"
+   ],
+   "partes": [
+    {
+     "nombre": "asa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 1.0,
+     "rotulo": "el asa"
+    },
+    {
+     "nombre": "leche",
+     "tipo": "quita",
+     "rotulo": "la leche (sin ella, el cubo vacío)"
+    }
+   ]
+  },
+  "cesto_huevos": {
+   "archivo": "cesto_huevos.glb",
+   "grupo": "cosas",
+   "rotulo": "Cesto de huevos",
+   "tamano": {
+    "ancho": 0.6,
+    "fondo": 0.6,
+    "alto": 0.51
+   },
+   "triangulos": 740,
+   "bytes": 24016,
+   "mallas": [
+    "cuerpo",
+    "huevo_1",
+    "huevo_2",
+    "huevo_3",
+    "huevo_4",
+    "huevo_5",
+    "huevo_6"
+   ],
+   "partes": [
+    {
+     "nombre": "huevo_1",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    },
+    {
+     "nombre": "huevo_2",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    },
+    {
+     "nombre": "huevo_3",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    },
+    {
+     "nombre": "huevo_4",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    },
+    {
+     "nombre": "huevo_5",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    },
+    {
+     "nombre": "huevo_6",
+     "tipo": "quita",
+     "rotulo": "un huevo"
+    }
+   ],
+   "nota": "Cada huevo es una parte: el cesto enseña de cero a seis."
+  },
+  "huevo": {
+   "archivo": "huevo.glb",
+   "grupo": "cosas",
+   "rotulo": "Huevo (para llevar)",
+   "tamano": {
+    "ancho": 0.11,
+    "fondo": 0.11,
+    "alto": 0.15
+   },
+   "triangulos": 64,
+   "bytes": 2496,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Más grande que uno de verdad (0,15 m), para que se vea."
+  },
+  "taburete": {
+   "archivo": "taburete.glb",
+   "grupo": "cosas",
+   "rotulo": "Taburete de ordeñar",
+   "tamano": {
+    "ancho": 0.38,
+    "fondo": 0.42,
+    "alto": 0.36
+   },
+   "triangulos": 84,
+   "bytes": 5692,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": []
+  },
+  "horca": {
+   "archivo": "horca.glb",
+   "grupo": "cosas",
+   "rotulo": "Horca del heno",
+   "tamano": {
+    "ancho": 0.3,
+    "fondo": 0.05,
+    "alto": 1.5
+   },
+   "triangulos": 96,
+   "bytes": 7928,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "De pie, con los dientes hacia abajo: se clava inclinada en un montón de heno."
+  },
+  "carro": {
+   "archivo": "carro.glb",
+   "grupo": "cosas",
+   "rotulo": "Carro (3,4 m con las varas)",
+   "tamano": {
+    "ancho": 3.31,
+    "fondo": 1.72,
+    "alto": 1.43
+   },
+   "triangulos": 1496,
+   "bytes": 84000,
+   "mallas": [
+    "cuerpo",
+    "caja",
+    "carga",
+    "rueda_i",
+    "rueda_d"
+   ],
+   "partes": [
+    {
+     "nombre": "caja",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": -0.243,
+     "rotulo": "la caja bascula sobre el eje: descansa con las varas en el suelo y se pone a nivel al tirar"
+    },
+    {
+     "nombre": "rueda_i",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "rueda izquierda"
+    },
+    {
+     "nombre": "rueda_d",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "rueda derecha"
+    },
+    {
+     "nombre": "carga",
+     "tipo": "quita",
+     "rotulo": "la carga de heno (cuelga de la caja)"
+    }
+   ],
+   "nota": "De costado a la cámara, para que las ruedas se vean redondas. Las varas descansan en el suelo; al levantarlas la caja se pone a nivel."
+  },
+  "camino_rodadas": {
+   "archivo": "camino_rodadas.glb",
+   "grupo": "camino",
+   "rotulo": "Camino con rodadas (4 × 2 m)",
+   "tamano": {
+    "ancho": 4.6,
+    "fondo": 2.58,
+    "alto": 0.1
+   },
+   "triangulos": 312,
+   "bytes": 10836,
+   "mallas": [
+    "pintado_senda",
+    "pintado_rodadas",
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Se repite en fila. La senda y las rodadas van sin contorno; entre las rodadas, las pisadas de la vaca."
+  },
+  "tapia": {
+   "archivo": "tapia.glb",
+   "grupo": "camino",
+   "rotulo": "Tapia de piedra (2 m)",
+   "tamano": {
+    "ancho": 2.3,
+    "fondo": 0.76,
+    "alto": 0.94
+   },
+   "triangulos": 480,
+   "bytes": 30000,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Se repite en fila a los lados del camino. 0,95 m de alto: Mota asoma por encima."
+  },
+  "poyo_lecheras": {
+   "archivo": "poyo_lecheras.glb",
+   "grupo": "camino",
+   "rotulo": "Poyo de las lecheras (1,4 m)",
+   "tamano": {
+    "ancho": 1.78,
+    "fondo": 1.08,
+    "alto": 0.68
+   },
+   "triangulos": 444,
+   "bytes": 26476,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "A 0,6 m: encima caben dos lecheras. Media tarima con nieve, la otra media barrida."
+  },
+  "letrero_granja": {
+   "archivo": "letrero_granja.glb",
+   "grupo": "camino",
+   "rotulo": "Letrero de la granja",
+   "tamano": {
+    "ancho": 1.06,
+    "fondo": 0.48,
+    "alto": 1.68
+   },
+   "triangulos": 480,
+   "bytes": 22000,
+   "mallas": [
+    "cuerpo",
+    "pintado_dibujo"
+   ],
+   "partes": [],
+   "nota": "Una lechera y un huevo pintados en blanco sobre turquesa: dice «granja» sin letras."
+  },
+  "telar": {
+   "archivo": "telar.glb",
+   "grupo": "telar",
+   "rotulo": "Telar (2,1 × 2,8 m con su tarima)",
+   "tamano": {
+    "ancho": 2.7,
+    "fondo": 3.11,
+    "alto": 1.78
+   },
+   "triangulos": 1580,
+   "bytes": 107632,
+   "mallas": [
+    "cuerpo",
+    "batan",
+    "lanzadera",
+    "tela",
+    "pedal_i",
+    "pedal_d"
+   ],
+   "partes": [
+    {
+     "nombre": "batan",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": -0.3,
+     "rotulo": "el batán golpea la tela"
+    },
+    {
+     "nombre": "lanzadera",
+     "tipo": "sube",
+     "eje": "x",
+     "abre": 1.0,
+     "rotulo": "la lanzadera cruza"
+    },
+    {
+     "nombre": "tela",
+     "tipo": "estira",
+     "eje": "z",
+     "abre": 2.6,
+     "rotulo": "la tela crece"
+    },
+    {
+     "nombre": "pedal_i",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 0.1,
+     "rotulo": "pedal izquierdo"
+    },
+    {
+     "nombre": "pedal_d",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": 0.1,
+     "rotulo": "pedal derecho"
+    }
+   ],
+   "nota": "La tejedora se sienta en el banco, de espaldas a la cámara, o se gira la pieza. Sobre una tarima, para ir bajo un porche. La tela sale granate con rayas crema y turquesa: es la bufanda."
+  },
+  "rueca": {
+   "archivo": "rueca.glb",
+   "grupo": "telar",
+   "rotulo": "Rueca (1,3 m)",
+   "tamano": {
+    "ancho": 1.61,
+    "fondo": 0.64,
+    "alto": 1.68
+   },
+   "triangulos": 808,
+   "bytes": 43860,
+   "mallas": [
+    "cuerpo",
+    "rueda",
+    "pedal",
+    "copo"
+   ],
+   "partes": [
+    {
+     "nombre": "rueda",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda"
+    },
+    {
+     "nombre": "pedal",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": 0.22,
+     "rotulo": "el pedal"
+    },
+    {
+     "nombre": "copo",
+     "tipo": "quita",
+     "rotulo": "el copo de lana por hilar"
+    }
+   ],
+   "nota": "De costado a la cámara, para que la rueda se vea redonda. El copo de lana (atado con una cinta granate) es una parte: se gasta al hilar."
+  },
+  "cesto_ovillos": {
+   "archivo": "cesto_ovillos.glb",
+   "grupo": "telar",
+   "rotulo": "Cesto de ovillos (0,9 m)",
+   "tamano": {
+    "ancho": 1.12,
+    "fondo": 0.9,
+    "alto": 0.57
+   },
+   "triangulos": 1316,
+   "bytes": 47884,
+   "mallas": [
+    "cuerpo",
+    "ovillo_1",
+    "ovillo_2",
+    "ovillo_3",
+    "ovillo_4",
+    "ovillo_5"
+   ],
+   "partes": [
+    {
+     "nombre": "ovillo_1",
+     "tipo": "quita",
+     "rotulo": "un ovillo"
+    },
+    {
+     "nombre": "ovillo_2",
+     "tipo": "quita",
+     "rotulo": "un ovillo"
+    },
+    {
+     "nombre": "ovillo_3",
+     "tipo": "quita",
+     "rotulo": "un ovillo"
+    },
+    {
+     "nombre": "ovillo_4",
+     "tipo": "quita",
+     "rotulo": "un ovillo"
+    },
+    {
+     "nombre": "ovillo_5",
+     "tipo": "quita",
+     "rotulo": "un ovillo"
+    }
+   ],
+   "nota": "Cinco ovillos de colores, cada uno una parte: el cesto enseña de cero a cinco."
+  },
+  "ovillo": {
+   "archivo": "ovillo.glb",
+   "grupo": "telar",
+   "rotulo": "Ovillo de lana (para llevar)",
+   "tamano": {
+    "ancho": 0.57,
+    "fondo": 0.3,
+    "alto": 0.3
+   },
+   "triangulos": 224,
+   "bytes": 9220,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Lana recién hilada, con su cabo suelto. 0,3 m, más grande que uno de verdad."
+  },
+  "lago_hielo": {
+   "archivo": "lago_hielo.glb",
+   "grupo": "lago",
+   "rotulo": "El hielo del lago (16 × 9 m)",
+   "tamano": {
+    "ancho": 17.64,
+    "fondo": 10.84,
+    "alto": 0.22
+   },
+   "triangulos": 390,
+   "bytes": 14584,
+   "mallas": [
+    "pintado_hielo",
+    "pintado_marcas",
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "La lámina de hielo y sus marcas van sin contorno; la orilla es un cordón de nieve gorda. Los agujeros, las sombras de los peces y las casetas se ponen encima."
+  },
+  "agujero_pesca": {
+   "archivo": "agujero_pesca.glb",
+   "grupo": "lago",
+   "rotulo": "Agujero de pesca (1 m)",
+   "tamano": {
+    "ancho": 1.1,
+    "fondo": 1.09,
+    "alto": 0.16
+   },
+   "triangulos": 420,
+   "bytes": 29024,
+   "mallas": [
+    "cuerpo",
+    "hielo_fino",
+    "trozos"
+   ],
+   "partes": [
+    {
+     "nombre": "hielo_fino",
+     "tipo": "quita",
+     "rotulo": "la capa fina de hielo (se rompe)"
+    },
+    {
+     "nombre": "trozos",
+     "tipo": "pon",
+     "rotulo": "los trozos que quedan flotando"
+    }
+   ],
+   "nota": "Brocal de nieve y trozos de hielo sacados. La capa fina se quita (el agujero se ha vuelto a helar) y debajo está el agua oscura."
+  },
+  "sombra_pez": {
+   "archivo": "sombra_pez.glb",
+   "grupo": "lago",
+   "rotulo": "Sombra de pez (0,7 m)",
+   "tamano": {
+    "ancho": 0.72,
+    "fondo": 0.31,
+    "alto": 0.02
+   },
+   "triangulos": 24,
+   "bytes": 2888,
+   "mallas": [
+    "pintado_cuerpo",
+    "pintado_cola"
+   ],
+   "partes": [
+    {
+     "nombre": "pintado_cola",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.55,
+     "rotulo": "la cola colea"
+    }
+   ],
+   "nota": "Plana, bajo el hielo, sin contorno. Se pone a escala para hacer peces chicos y medianos; la cola es una parte que colea."
+  },
+  "sombra_pez_grande": {
+   "archivo": "sombra_pez_grande.glb",
+   "grupo": "lago",
+   "rotulo": "Sombra del pez grande (1,5 m)",
+   "tamano": {
+    "ancho": 1.54,
+    "fondo": 0.53,
+    "alto": 0.02
+   },
+   "triangulos": 24,
+   "bytes": 2892,
+   "mallas": [
+    "pintado_cuerpo",
+    "pintado_cola"
+   ],
+   "partes": [
+    {
+     "nombre": "pintado_cola",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.55,
+     "rotulo": "la cola colea"
+    }
+   ],
+   "nota": "El pez gordo del lago: más largo y con la cola más ancha."
+  },
+  "caseta_turquesa": {
+   "archivo": "caseta_turquesa.glb",
+   "grupo": "casetas",
+   "rotulo": "Caseta del lago: la turquesa, con chimenea",
+   "tamano": {
+    "ancho": 2.28,
+    "fondo": 2.53,
+    "alto": 2.94
+   },
+   "triangulos": 1540,
+   "bytes": 92912,
+   "mallas": [
+    "cuerpo",
+    "tejado",
+    "puerta"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.9,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "Sobre patines, para moverla por el hielo. Puerta y alero turquesa; chimenea de estufa. Dentro, el banco donde duerme el dueño y el agujero del suelo. El tejado se quita cuando Mota entra."
+  },
+  "caseta_amarilla": {
+   "archivo": "caseta_amarilla.glb",
+   "grupo": "casetas",
+   "rotulo": "Caseta del lago: la amarilla, con farol",
+   "tamano": {
+    "ancho": 2.28,
+    "fondo": 2.53,
+    "alto": 2.66
+   },
+   "triangulos": 1548,
+   "bytes": 96480,
+   "mallas": [
+    "cuerpo",
+    "tejado",
+    "puerta"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.9,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "Puerta y alero amarillos; un farol junto a la puerta."
+  },
+  "caseta_morada": {
+   "archivo": "caseta_morada.glb",
+   "grupo": "casetas",
+   "rotulo": "Caseta del lago: la morada, con banderín",
+   "tamano": {
+    "ancho": 2.28,
+    "fondo": 2.53,
+    "alto": 3.41
+   },
+   "triangulos": 1520,
+   "bytes": 93432,
+   "mallas": [
+    "cuerpo",
+    "tejado",
+    "puerta"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.9,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "Puerta y alero morados; banderín naranja en la cumbrera y una caña apoyada en la esquina."
+  },
+  "cana_pesca": {
+   "archivo": "cana_pesca.glb",
+   "grupo": "lago",
+   "rotulo": "Caña de pescar (2,2 m)",
+   "tamano": {
+    "ancho": 2.43,
+    "fondo": 0.48,
+    "alto": 1.46
+   },
+   "triangulos": 348,
+   "bytes": 14952,
+   "mallas": [
+    "cuerpo",
+    "cana"
+   ],
+   "partes": [
+    {
+     "nombre": "cana",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.13,
+     "rotulo": "la caña cabecea: han picado"
+    }
+   ],
+   "nota": "De costado a la cámara. La boya cae 1,3 m a la derecha de la horquilla: ahí va el agujero. La caña, el sedal y la boya son una parte que cabecea cuando pican."
+  },
+  "cubo_peces": {
+   "archivo": "cubo_peces.glb",
+   "grupo": "lago",
+   "rotulo": "Cubo de peces (0,5 m)",
+   "tamano": {
+    "ancho": 0.75,
+    "fondo": 0.62,
+    "alto": 0.75
+   },
+   "triangulos": 1024,
+   "bytes": 35556,
+   "mallas": [
+    "cuerpo",
+    "asa",
+    "pez_1",
+    "pez_2",
+    "pez_3"
+   ],
+   "partes": [
+    {
+     "nombre": "asa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.1,
+     "rotulo": "el asa"
+    },
+    {
+     "nombre": "pez_1",
+     "tipo": "quita",
+     "rotulo": "un pez"
+    },
+    {
+     "nombre": "pez_2",
+     "tipo": "quita",
+     "rotulo": "un pez"
+    },
+    {
+     "nombre": "pez_3",
+     "tipo": "quita",
+     "rotulo": "un pez"
+    }
+   ],
+   "nota": "De madera con aros. Tres peces de cola al aire, cada uno una parte: el cubo enseña de cero a tres."
+  },
+  "pez": {
+   "archivo": "pez.glb",
+   "grupo": "lago",
+   "rotulo": "Pez (para llevar)",
+   "tamano": {
+    "ancho": 0.54,
+    "fondo": 0.31,
+    "alto": 0.13
+   },
+   "triangulos": 204,
+   "bytes": 6732,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Tumbado de lado. Más grande que uno de verdad, para que se vea."
+  },
+  "trineo": {
+   "archivo": "trineo.glb",
+   "grupo": "lago",
+   "rotulo": "Trineo de carga (1,6 m)",
+   "tamano": {
+    "ancho": 2.15,
+    "fondo": 0.87,
+    "alto": 0.76
+   },
+   "triangulos": 1180,
+   "bytes": 64832,
+   "mallas": [
+    "cuerpo",
+    "cuerda",
+    "carga"
+   ],
+   "partes": [
+    {
+     "nombre": "cuerda",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": 0.75,
+     "rotulo": "la cuerda de tirar"
+    },
+    {
+     "nombre": "carga",
+     "tipo": "quita",
+     "rotulo": "la caja de pescado"
+    }
+   ],
+   "nota": "De costado a la cámara. Patines de madera con la punta vuelta y cinco tablas. Sin la caja, cabe Mota sentada."
+  },
+  "lavadero": {
+   "archivo": "lavadero.glb",
+   "grupo": "lavadero",
+   "rotulo": "Lavadero cubierto (4,4 × 3 m)",
+   "tamano": {
+    "ancho": 5.15,
+    "fondo": 3.71,
+    "alto": 3.23
+   },
+   "triangulos": 2168,
+   "bytes": 124896,
+   "mallas": [
+    "cuerpo",
+    "tejado",
+    "jabon",
+    "tabla_1",
+    "tabla_2",
+    "tabla_3"
+   ],
+   "partes": [
+    {
+     "nombre": "tabla_1",
+     "tipo": "bota",
+     "eje": "z",
+     "abre": -0.14,
+     "rotulo": "tabla de lavar (se frota)"
+    },
+    {
+     "nombre": "tabla_2",
+     "tipo": "bota",
+     "eje": "z",
+     "abre": -0.14,
+     "rotulo": "tabla de lavar (se frota)"
+    },
+    {
+     "nombre": "tabla_3",
+     "tipo": "bota",
+     "eje": "z",
+     "abre": -0.14,
+     "rotulo": "tabla de lavar (se frota)"
+    },
+    {
+     "nombre": "jabon",
+     "tipo": "quita",
+     "rotulo": "la pastilla de jabón"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "Abierto por delante, con la armadura a la vista; murete de piedra al fondo. La pila larga con agua, tres tablas de lavar (cada una, una parte que se frota), el jabón y el caño helado. Las lavanderas se ponen detrás de la pila, de cara a la cámara."
+  },
+  "cuerda_sabanas": {
+   "archivo": "cuerda_sabanas.glb",
+   "grupo": "lavadero",
+   "rotulo": "Cuerda de tender: la de las sábanas (4 m)",
+   "tamano": {
+    "ancho": 5.06,
+    "fondo": 0.44,
+    "alto": 2.0
+   },
+   "triangulos": 1068,
+   "bytes": 74248,
+   "mallas": [
+    "cuerpo",
+    "pinza_1",
+    "pinza_2",
+    "pinza_3",
+    "sabana",
+    "pinza_4",
+    "pinza_5",
+    "pano",
+    "pinza_6",
+    "calcetin_1",
+    "pinza_7",
+    "calcetin_2"
+   ],
+   "partes": [
+    {
+     "nombre": "pinza_1",
+     "tipo": "quita",
+     "rotulo": "pinza de la sábana"
+    },
+    {
+     "nombre": "pinza_2",
+     "tipo": "quita",
+     "rotulo": "pinza de la sábana"
+    },
+    {
+     "nombre": "pinza_3",
+     "tipo": "quita",
+     "rotulo": "pinza de la sábana"
+    },
+    {
+     "nombre": "sabana",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "la sábana",
+     "sujeta": [
+      "pinza_1",
+      "pinza_2",
+      "pinza_3"
+     ],
+     "cae": 1.617
+    },
+    {
+     "nombre": "pinza_4",
+     "tipo": "quita",
+     "rotulo": "pinza de el paño"
+    },
+    {
+     "nombre": "pinza_5",
+     "tipo": "quita",
+     "rotulo": "pinza de el paño"
+    },
+    {
+     "nombre": "pano",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "el paño",
+     "sujeta": [
+      "pinza_4",
+      "pinza_5"
+     ],
+     "cae": 1.597
+    },
+    {
+     "nombre": "pinza_6",
+     "tipo": "quita",
+     "rotulo": "pinza de un calcetín"
+    },
+    {
+     "nombre": "calcetin_1",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "un calcetín",
+     "sujeta": [
+      "pinza_6"
+     ],
+     "cae": 1.631
+    },
+    {
+     "nombre": "pinza_7",
+     "tipo": "quita",
+     "rotulo": "pinza de el otro calcetín"
+    },
+    {
+     "nombre": "calcetin_2",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "el otro calcetín",
+     "sujeta": [
+      "pinza_7"
+     ],
+     "cae": 1.666
+    }
+   ],
+   "nota": "Una sábana que tapa a Mota entera (1,5 × 1,1 m), un paño y dos calcetines. Cada prenda se mece al tocarla; cada pinza se quita; sin pinzas, la prenda cae a la nieve."
+  },
+  "cuerda_ropa": {
+   "archivo": "cuerda_ropa.glb",
+   "grupo": "lavadero",
+   "rotulo": "Cuerda de tender: la de la ropa (4 m)",
+   "tamano": {
+    "ancho": 5.06,
+    "fondo": 0.44,
+    "alto": 2.0
+   },
+   "triangulos": 1432,
+   "bytes": 82488,
+   "mallas": [
+    "cuerpo",
+    "pinza_1",
+    "pinza_2",
+    "calzones",
+    "pinza_3",
+    "pinza_4",
+    "camisa",
+    "pinza_5",
+    "bufanda"
+   ],
+   "partes": [
+    {
+     "nombre": "pinza_1",
+     "tipo": "quita",
+     "rotulo": "pinza de los calzones largos"
+    },
+    {
+     "nombre": "pinza_2",
+     "tipo": "quita",
+     "rotulo": "pinza de los calzones largos"
+    },
+    {
+     "nombre": "calzones",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "los calzones largos",
+     "sujeta": [
+      "pinza_1",
+      "pinza_2"
+     ],
+     "cae": 1.644
+    },
+    {
+     "nombre": "pinza_3",
+     "tipo": "quita",
+     "rotulo": "pinza de la camisa"
+    },
+    {
+     "nombre": "pinza_4",
+     "tipo": "quita",
+     "rotulo": "pinza de la camisa"
+    },
+    {
+     "nombre": "camisa",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "la camisa",
+     "sujeta": [
+      "pinza_3",
+      "pinza_4"
+     ],
+     "cae": 1.59
+    },
+    {
+     "nombre": "pinza_5",
+     "tipo": "quita",
+     "rotulo": "pinza de la bufanda"
+    },
+    {
+     "nombre": "bufanda",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "la bufanda",
+     "sujeta": [
+      "pinza_5"
+     ],
+     "cae": 1.644
+    }
+   ],
+   "nota": "Los calzones largos con su trampilla, una camisa y una bufanda echada por encima. Dos prendas de estas son la llave del pueblo."
+  },
+  "cuerda_mantas": {
+   "archivo": "cuerda_mantas.glb",
+   "grupo": "lavadero",
+   "rotulo": "Cuerda de tender: la de las mantas (4 m)",
+   "tamano": {
+    "ancho": 5.06,
+    "fondo": 0.44,
+    "alto": 2.0
+   },
+   "triangulos": 1180,
+   "bytes": 79308,
+   "mallas": [
+    "cuerpo",
+    "pinza_1",
+    "pinza_2",
+    "pinza_3",
+    "colcha",
+    "pinza_4",
+    "pinza_5",
+    "jersey",
+    "pinza_6",
+    "gorro"
+   ],
+   "partes": [
+    {
+     "nombre": "pinza_1",
+     "tipo": "quita",
+     "rotulo": "pinza de la colcha de cuadros"
+    },
+    {
+     "nombre": "pinza_2",
+     "tipo": "quita",
+     "rotulo": "pinza de la colcha de cuadros"
+    },
+    {
+     "nombre": "pinza_3",
+     "tipo": "quita",
+     "rotulo": "pinza de la colcha de cuadros"
+    },
+    {
+     "nombre": "colcha",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "la colcha de cuadros",
+     "sujeta": [
+      "pinza_1",
+      "pinza_2",
+      "pinza_3"
+     ],
+     "cae": 1.62
+    },
+    {
+     "nombre": "pinza_4",
+     "tipo": "quita",
+     "rotulo": "pinza de el jersey"
+    },
+    {
+     "nombre": "pinza_5",
+     "tipo": "quita",
+     "rotulo": "pinza de el jersey"
+    },
+    {
+     "nombre": "jersey",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "el jersey",
+     "sujeta": [
+      "pinza_4",
+      "pinza_5"
+     ],
+     "cae": 1.604
+    },
+    {
+     "nombre": "pinza_6",
+     "tipo": "quita",
+     "rotulo": "pinza de el gorro"
+    },
+    {
+     "nombre": "gorro",
+     "tipo": "mece",
+     "eje": "x",
+     "abre": 0.42,
+     "rotulo": "el gorro",
+     "sujeta": [
+      "pinza_6"
+     ],
+     "cae": 1.674
+    }
+   ],
+   "nota": "Una colcha de cuadros (1,3 × 1 m), un jersey y un gorro con pompón."
+  },
+  "cesto_ropa": {
+   "archivo": "cesto_ropa.glb",
+   "grupo": "lavadero",
+   "rotulo": "Cesto de la ropa (1 m)",
+   "tamano": {
+    "ancho": 1.28,
+    "fondo": 0.79,
+    "alto": 0.59
+   },
+   "triangulos": 596,
+   "bytes": 22336,
+   "mallas": [
+    "cuerpo",
+    "ropa"
+   ],
+   "partes": [
+    {
+     "nombre": "ropa",
+     "tipo": "quita",
+     "rotulo": "la colada (sin ella, el cesto vacío)"
+    }
+   ],
+   "nota": "De mimbre, con dos asas. La colada es una parte: con ella está lleno y sin ella vacío; cabe una prenda robada o una gallina."
+  },
+  "rio_tramo": {
+   "archivo": "rio_tramo.glb",
+   "grupo": "rio",
+   "rotulo": "Río helado, tramo (4 × 3,6 m)",
+   "tamano": {
+    "ancho": 4.6,
+    "fondo": 4.16,
+    "alto": 0.2
+   },
+   "triangulos": 426,
+   "bytes": 13604,
+   "mallas": [
+    "pintado_hielo",
+    "pintado_rayas",
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Se repite en fila (mejor uno sí y otro no dado la vuelta). El hielo y las rayas de patinar van sin contorno; las orillas son nieve gorda. 3 m de hielo para patinar."
+  },
+  "puente": {
+   "archivo": "puente.glb",
+   "grupo": "rio",
+   "rotulo": "Puente de tablas (4,8 × 1,7 m)",
+   "tamano": {
+    "ancho": 2.58,
+    "fondo": 5.68,
+    "alto": 1.63
+   },
+   "triangulos": 2064,
+   "bytes": 112208,
+   "mallas": [
+    "cuerpo",
+    "tabla_suelta"
+   ],
+   "partes": [
+    {
+     "nombre": "tabla_suelta",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.2,
+     "rotulo": "la tabla suelta (baila al pisarla)"
+    }
+   ],
+   "nota": "Se cruza de arriba abajo de la pantalla; por debajo pasa el río. Barandilla a los dos lados (0,95 m: Mota asoma). Una tabla está suelta y baila."
+  },
+  "juncos": {
+   "archivo": "juncos.glb",
+   "grupo": "rio",
+   "rotulo": "Juncos (1,4 m)",
+   "tamano": {
+    "ancho": 1.24,
+    "fondo": 1.0,
+    "alto": 1.59
+   },
+   "triangulos": 568,
+   "bytes": 29204,
+   "mallas": [
+    "cuerpo",
+    "mata"
+   ],
+   "partes": [
+    {
+     "nombre": "mata",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.22,
+     "rotulo": "la mata se mece"
+    }
+   ],
+   "nota": "Espadañas secas con escarcha. La mata es una parte que se mece cuando pasa Mota o sopla el viento."
+  },
+  "juncos_ralos": {
+   "archivo": "juncos_ralos.glb",
+   "grupo": "rio",
+   "rotulo": "Juncos ralos (1,2 m)",
+   "tamano": {
+    "ancho": 0.96,
+    "fondo": 0.68,
+    "alto": 1.59
+   },
+   "triangulos": 296,
+   "bytes": 16064,
+   "mallas": [
+    "cuerpo",
+    "mata"
+   ],
+   "partes": [
+    {
+     "nombre": "mata",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.22,
+     "rotulo": "la mata se mece"
+    }
+   ]
+  },
+  "piedras_rio": {
+   "archivo": "piedras_rio.glb",
+   "grupo": "rio",
+   "rotulo": "Piedras de la orilla (1,4 m)",
+   "tamano": {
+    "ancho": 1.57,
+    "fondo": 1.07,
+    "alto": 0.44
+   },
+   "triangulos": 440,
+   "bytes": 11220,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Cuatro cantos rodados, tres con su gorro de nieve."
+  },
+  "piedra_grande": {
+   "archivo": "piedra_grande.glb",
+   "grupo": "rio",
+   "rotulo": "Piedra grande (1,7 m)",
+   "tamano": {
+    "ancho": 2.1,
+    "fondo": 1.5,
+    "alto": 0.98
+   },
+   "triangulos": 364,
+   "bytes": 11868,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Tapa a Mota agachada (1 m de alto). Con carámbanos en la cara de delante."
+  },
+  "patines": {
+   "archivo": "patines.glb",
+   "grupo": "rio",
+   "rotulo": "Patines (0,5 m)",
+   "tamano": {
+    "ancho": 0.72,
+    "fondo": 0.64,
+    "alto": 0.57
+   },
+   "triangulos": 828,
+   "bytes": 46932,
+   "mallas": [
+    "cuerpo",
+    "patin_i",
+    "patin_d"
+   ],
+   "partes": [
+    {
+     "nombre": "patin_i",
+     "tipo": "quita",
+     "rotulo": "un patín"
+    },
+    {
+     "nombre": "patin_d",
+     "tipo": "quita",
+     "rotulo": "el otro patín"
+    }
+   ],
+   "nota": "Más grandes que unos de verdad, para que se vean. Bota granate, vuelta de lana y cuchilla azul. Cada patín es una parte."
+  },
+  "suelo_paja": {
+   "archivo": "suelo_paja.glb",
+   "grupo": "prado",
+   "rotulo": "Paja en el suelo (3,6 × 2,6 m)",
+   "tamano": {
+    "ancho": 4.03,
+    "fondo": 2.73,
+    "alto": 0.02
+   },
+   "triangulos": 39,
+   "bytes": 3280,
+   "mallas": [
+    "pintado_paja"
+   ],
+   "partes": [],
+   "nota": "Plana y sin contorno: el suelo del corral, del establo y de delante del pajar."
+  },
+  "suelo_surcos": {
+   "archivo": "suelo_surcos.glb",
+   "grupo": "prado",
+   "rotulo": "Bancal con surcos (4 × 3 m)",
+   "tamano": {
+    "ancho": 4.29,
+    "fondo": 3.38,
+    "alto": 0.2
+   },
+   "triangulos": 468,
+   "bytes": 18300,
+   "mallas": [
+    "cuerpo",
+    "pintado_tierra"
+   ],
+   "partes": [],
+   "nota": "Un huerto bajo la nieve: lomos blancos, tierra oscura entre ellos y cuatro cañas de rastrojo."
+  },
+  "hierba_mata": {
+   "archivo": "hierba_mata.glb",
+   "grupo": "prado",
+   "rotulo": "Mata de hierba seca (0,5 m)",
+   "tamano": {
+    "ancho": 0.52,
+    "fondo": 0.52,
+    "alto": 0.55
+   },
+   "triangulos": 156,
+   "bytes": 10528,
+   "mallas": [
+    "cuerpo",
+    "mata"
+   ],
+   "partes": [
+    {
+     "nombre": "mata",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.4,
+     "rotulo": "la mata (se mece)"
+    }
+   ],
+   "nota": "Amarilla, asomando de la nieve. Va suelta por el prado y al pie de las cercas."
+  },
+  "chopo": {
+   "archivo": "chopo.glb",
+   "grupo": "prado",
+   "rotulo": "Chopo (6 m)",
+   "tamano": {
+    "ancho": 0.99,
+    "fondo": 0.66,
+    "alto": 5.98
+   },
+   "triangulos": 740,
+   "bytes": 33136,
+   "mallas": [
+    "cuerpo",
+    "copa"
+   ],
+   "partes": [
+    {
+     "nombre": "copa",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.09,
+     "rotulo": "la copa (se cimbrea)"
+    }
+   ],
+   "nota": "El árbol de la ribera: una columna de ramas hacia arriba. Se pone en hilera a lo largo del río y del camino."
+  },
+  "sauce": {
+   "archivo": "sauce.glb",
+   "grupo": "prado",
+   "rotulo": "Sauce desmochado (3 m)",
+   "tamano": {
+    "ancho": 1.43,
+    "fondo": 1.61,
+    "alto": 3.05
+   },
+   "triangulos": 671,
+   "bytes": 28660,
+   "mallas": [
+    "cuerpo",
+    "varas"
+   ],
+   "partes": [
+    {
+     "nombre": "varas",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.22,
+     "rotulo": "las varas (se mecen)"
+    }
+   ],
+   "nota": "Tronco gordo y hueco (cabe alguien pequeño mirando), con las varas del año, naranjas, en abanico. Se pone junto al agua."
+  },
+  "manzano": {
+   "archivo": "manzano.glb",
+   "grupo": "prado",
+   "rotulo": "Manzano (3,2 m)",
+   "tamano": {
+    "ancho": 2.79,
+    "fondo": 1.74,
+    "alto": 2.76
+   },
+   "triangulos": 1246,
+   "bytes": 47448,
+   "mallas": [
+    "cuerpo",
+    "manzana_1",
+    "manzana_2",
+    "manzana_3",
+    "manzana_4",
+    "manzana_5"
+   ],
+   "partes": [
+    {
+     "nombre": "manzana_1",
+     "tipo": "quita",
+     "rotulo": "la manzana 1 (se coge)"
+    },
+    {
+     "nombre": "manzana_2",
+     "tipo": "quita",
+     "rotulo": "la manzana 2 (se coge)"
+    },
+    {
+     "nombre": "manzana_3",
+     "tipo": "quita",
+     "rotulo": "la manzana 3 (se coge)"
+    },
+    {
+     "nombre": "manzana_4",
+     "tipo": "quita",
+     "rotulo": "la manzana 4 (se coge)"
+    },
+    {
+     "nombre": "manzana_5",
+     "tipo": "quita",
+     "rotulo": "la manzana 5 (se coge)"
+    }
+   ],
+   "nota": "Pelado, con la copa ancha cargada de nieve y las últimas cinco manzanas: el rojo, en pequeño. Cada manzana se coge por separado."
+  },
+  "espantapajaros": {
+   "archivo": "espantapajaros.glb",
+   "grupo": "rincones",
+   "rotulo": "Espantapájaros (2,2 m)",
+   "tamano": {
+    "ancho": 2.06,
+    "fondo": 0.84,
+    "alto": 2.24
+   },
+   "triangulos": 724,
+   "bytes": 35360,
+   "mallas": [
+    "cuerpo",
+    "monigote",
+    "sombrero",
+    "cuervo"
+   ],
+   "partes": [
+    {
+     "nombre": "monigote",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.3,
+     "rotulo": "el monigote (se mece)"
+    },
+    {
+     "nombre": "sombrero",
+     "tipo": "quita",
+     "rotulo": "el sombrero de paja (se coge)"
+    },
+    {
+     "nombre": "cuervo",
+     "tipo": "quita",
+     "rotulo": "el cuervo (se va)"
+    }
+   ],
+   "nota": "Chaqueta granate remendada, cabeza de saco y sombrero de paja. De lejos parece una persona: vale para engañar la vista."
+  },
+  "colmenas": {
+   "archivo": "colmenas.glb",
+   "grupo": "rincones",
+   "rotulo": "Colmenas (2,4 m)",
+   "tamano": {
+    "ancho": 3.02,
+    "fondo": 0.74,
+    "alto": 1.1
+   },
+   "triangulos": 1080,
+   "bytes": 64532,
+   "mallas": [
+    "cuerpo",
+    "tapa_1",
+    "tapa_2",
+    "tapa_3"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa_1",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.2,
+     "rotulo": "la tapa de la colmena 1"
+    },
+    {
+     "nombre": "tapa_2",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.2,
+     "rotulo": "la tapa de la colmena 2"
+    },
+    {
+     "nombre": "tapa_3",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.2,
+     "rotulo": "la tapa de la colmena 3"
+    }
+   ],
+   "nota": "Amarilla, turquesa y crema. Cada tapa se levanta por detrás y debajo está el panal, naranja: meter la mano."
+  },
+  "pozo": {
+   "archivo": "pozo.glb",
+   "grupo": "rincones",
+   "rotulo": "Pozo (1,7 m)",
+   "tamano": {
+    "ancho": 2.05,
+    "fondo": 1.7,
+    "alto": 2.58
+   },
+   "triangulos": 876,
+   "bytes": 46308,
+   "mallas": [
+    "cuerpo",
+    "manivela",
+    "cubo"
+   ],
+   "partes": [
+    {
+     "nombre": "manivela",
+     "tipo": "rueda",
+     "eje": "x",
+     "abre": 1,
+     "rotulo": "la manivela (da vueltas)"
+    },
+    {
+     "nombre": "cubo",
+     "tipo": "sube",
+     "eje": "y",
+     "abre": -0.55,
+     "rotulo": "el cubo (baja al pozo)"
+    }
+   ],
+   "nota": "Como el de la plaza pero de labranza: brocal de piedra y tejadillo de alero rojo. El cubo cuelga lleno de hielo."
+  },
+  "poste_cruce": {
+   "archivo": "poste_cruce.glb",
+   "grupo": "rincones",
+   "rotulo": "Poste de cruce (2,5 m)",
+   "tamano": {
+    "ancho": 2.1,
+    "fondo": 0.6,
+    "alto": 2.49
+   },
+   "triangulos": 502,
+   "bytes": 28140,
+   "mallas": [
+    "cuerpo",
+    "flecha_1",
+    "flecha_2",
+    "flecha_3"
+   ],
+   "partes": [
+    {
+     "nombre": "flecha_1",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.5,
+     "rotulo": "la flecha 1 (baila)"
+    },
+    {
+     "nombre": "flecha_2",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.5,
+     "rotulo": "la flecha 2 (baila)"
+    },
+    {
+     "nombre": "flecha_3",
+     "tipo": "mece",
+     "eje": "y",
+     "abre": 0.5,
+     "rotulo": "la flecha 3 (baila)"
+    }
+   ],
+   "nota": "Una flecha por destino, cada una de un color y con su seña pintada (un punto y una raya: el juego pondrá el dibujo). Sin letras."
+  },
+  "muneco_nieve": {
+   "archivo": "muneco_nieve.glb",
+   "grupo": "rincones",
+   "rotulo": "Muñeco de nieve (2 m)",
+   "tamano": {
+    "ancho": 1.9,
+    "fondo": 1.0,
+    "alto": 2.18
+   },
+   "triangulos": 835,
+   "bytes": 34284,
+   "mallas": [
+    "cuerpo",
+    "zanahoria",
+    "sombrero",
+    "brazo_i",
+    "brazo_d"
+   ],
+   "partes": [
+    {
+     "nombre": "zanahoria",
+     "tipo": "quita",
+     "rotulo": "la zanahoria (se coge)"
+    },
+    {
+     "nombre": "sombrero",
+     "tipo": "quita",
+     "rotulo": "el cubo de sombrero (se coge)"
+    },
+    {
+     "nombre": "brazo_i",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "el brazo (saluda)"
+    },
+    {
+     "nombre": "brazo_d",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": 0.5,
+     "rotulo": "el otro brazo (saluda)"
+    }
+   ],
+   "nota": "Lo han hecho los niños en el camino. Más alto que Mota: detrás de él no se la ve."
+  },
+  "potro_esquilar": {
+   "archivo": "potro_esquilar.glb",
+   "grupo": "faenas",
+   "rotulo": "Potro de esquilar (1,5 m)",
+   "tamano": {
+    "ancho": 1.84,
+    "fondo": 0.87,
+    "alto": 0.68
+   },
+   "triangulos": 234,
+   "bytes": 13792,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "La mesa donde Paulino tumba a la oveja. Con un mechón de lana olvidado encima."
+  },
+  "tijeras_esquilar": {
+   "archivo": "tijeras_esquilar.glb",
+   "grupo": "faenas",
+   "rotulo": "Tijeras de esquilar (para llevar)",
+   "tamano": {
+    "ancho": 0.54,
+    "fondo": 0.15,
+    "alto": 0.08
+   },
+   "triangulos": 84,
+   "bytes": 5244,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "De muelle, de una pieza. Tumbadas en el suelo o en el potro."
+  },
+  "lana_vellon": {
+   "archivo": "lana_vellon.glb",
+   "grupo": "faenas",
+   "rotulo": "Vellón de lana (0,9 m)",
+   "tamano": {
+    "ancho": 1.0,
+    "fondo": 1.0,
+    "alto": 0.58
+   },
+   "triangulos": 450,
+   "bytes": 12308,
+   "mallas": [
+    "cuerpo",
+    "lana"
+   ],
+   "partes": [
+    {
+     "nombre": "lana",
+     "tipo": "aplasta",
+     "abre": 0.55,
+     "rotulo": "la lana (se hunde y rebota)"
+    }
+   ],
+   "nota": "Crema, no blanca: así no se confunde con la nieve ni con Mota. Es lo que sale de una oveja pelada."
+  },
+  "saco_lana": {
+   "archivo": "saco_lana.glb",
+   "grupo": "faenas",
+   "rotulo": "Saco de lana (1 m)",
+   "tamano": {
+    "ancho": 0.97,
+    "fondo": 0.76,
+    "alto": 1.11
+   },
+   "triangulos": 346,
+   "bytes": 12008,
+   "mallas": [
+    "cuerpo",
+    "lana"
+   ],
+   "partes": [
+    {
+     "nombre": "lana",
+     "tipo": "quita",
+     "rotulo": "la lana de la boca (se coge)"
+    }
+   ],
+   "nota": "De arpillera, con su remiendo. Es lo que se lleva al telar."
+  },
+  "caseta_perro": {
+   "archivo": "caseta_perro.glb",
+   "grupo": "faenas",
+   "rotulo": "La caseta de Chispa (1,3 m)",
+   "tamano": {
+    "ancho": 1.87,
+    "fondo": 1.78,
+    "alto": 1.32
+   },
+   "triangulos": 748,
+   "bytes": 33728,
+   "mallas": [
+    "cuerpo",
+    "cuenco"
+   ],
+   "partes": [
+    {
+     "nombre": "cuenco",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": 0.12,
+     "rotulo": "el cuenco (salta)"
+    }
+   ],
+   "nota": "Junto al corral. Chispa duerme delante; el cuenco tiene el agua helada."
+  },
+  "quesos": {
+   "archivo": "quesos.glb",
+   "grupo": "faenas",
+   "rotulo": "Tabla de quesos (1,3 m)",
+   "tamano": {
+    "ancho": 1.61,
+    "fondo": 0.59,
+    "alto": 0.62
+   },
+   "triangulos": 360,
+   "bytes": 20852,
+   "mallas": [
+    "cuerpo",
+    "queso_1",
+    "queso_2",
+    "queso_3"
+   ],
+   "partes": [
+    {
+     "nombre": "queso_1",
+     "tipo": "quita",
+     "rotulo": "el queso 1 (se coge)"
+    },
+    {
+     "nombre": "queso_2",
+     "tipo": "quita",
+     "rotulo": "el queso 2 (se coge)"
+    },
+    {
+     "nombre": "queso_3",
+     "tipo": "quita",
+     "rotulo": "el queso 3 (se coge)"
+    }
+   ],
+   "nota": "Lo que Paulino hace de noche: tres quesos puestos a curar al fresco. Cada uno se coge por separado."
+  },
+  "rueda_agua": {
+   "archivo": "rueda_agua.glb",
+   "grupo": "faenas",
+   "rotulo": "La rueda helada del río (2,8 m)",
+   "tamano": {
+    "ancho": 3.02,
+    "fondo": 1.74,
+    "alto": 3.01
+   },
+   "triangulos": 1152,
+   "bytes": 59196,
+   "mallas": [
+    "cuerpo",
+    "rueda"
+   ],
+   "partes": [
+    {
+     "nombre": "rueda",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda (gira al empujarla)"
+    }
+   ],
+   "nota": "La rueda del batán, parada por el hielo. Se pone a caballo de la orilla, con media rueda sobre el río. Al tocarla da un empujón y gira con sus carámbanos."
+  },
+  "casa_hilaria": {
+   "archivo": "casa_hilaria.glb",
+   "grupo": "faenas",
+   "rotulo": "La casa de Hilaria (4,7 × 3 m)",
+   "tamano": {
+    "ancho": 5.58,
+    "fondo": 3.33,
+    "alto": 3.93
+   },
+   "triangulos": 1881,
+   "bytes": 101852,
+   "mallas": [
+    "cuerpo",
+    "luz_ventana",
+    "puerta",
+    "postigo_i",
+    "postigo_d",
+    "madeja_1",
+    "madeja_2",
+    "madeja_3",
+    "madeja_4",
+    "madeja_5"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 1.7,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "postigo_i",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -2.6,
+     "rotulo": "el postigo izquierdo"
+    },
+    {
+     "nombre": "postigo_d",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 2.6,
+     "rotulo": "el otro postigo"
+    },
+    {
+     "nombre": "madeja_1",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la madeja 1 (se mece)"
+    },
+    {
+     "nombre": "madeja_2",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la madeja 2 (se mece)"
+    },
+    {
+     "nombre": "madeja_3",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la madeja 3 (se mece)"
+    },
+    {
+     "nombre": "madeja_4",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la madeja 4 (se mece)"
+    },
+    {
+     "nombre": "madeja_5",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.5,
+     "rotulo": "la madeja 5 (se mece)"
+    }
+   ],
+   "nota": "La tejedora: casa encalada con zócalo granate, alero y postigos turquesa. Con los postigos abiertos se ve la ventana encendida (va sin contorno). Las cinco madejas de colores cuelgan de una barra junto a la puerta; el telar se pone delante."
+  },
+  "brasero": {
+   "archivo": "brasero.glb",
+   "grupo": "faenas",
+   "rotulo": "El brasero de Hilaria (0,9 m)",
+   "tamano": {
+    "ancho": 1.07,
+    "fondo": 0.87,
+    "alto": 0.63
+   },
+   "triangulos": 414,
+   "bytes": 17636,
+   "mallas": [
+    "cuerpo",
+    "luz_brasas"
+   ],
+   "partes": [
+    {
+     "nombre": "luz_brasas",
+     "tipo": "bota",
+     "eje": "y",
+     "abre": 0.06,
+     "rotulo": "las brasas (se avivan)"
+    }
+   ],
+   "nota": "De hierro, con su badila. Las brasas («luz_brasas») van sin contorno. Es el calor de la parcela del telar."
+  },
+  "apeadero": {
+   "archivo": "apeadero.glb",
+   "grupo": "apeadero",
+   "rotulo": "La caseta del apeadero (4,3 × 3,2 m)",
+   "tamano": {
+    "ancho": 4.48,
+    "fondo": 3.35,
+    "alto": 3.62
+   },
+   "triangulos": 2166,
+   "bytes": 134920,
+   "mallas": [
+    "cuerpo",
+    "techo",
+    "puerta",
+    "ventanilla",
+    "aguja",
+    "campana"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": -1.8,
+     "rotulo": "la puerta"
+    },
+    {
+     "nombre": "ventanilla",
+     "tipo": "sube",
+     "eje": "y",
+     "abre": 0.62,
+     "rotulo": "la ventanilla (sube)"
+    },
+    {
+     "nombre": "aguja",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la aguja del reloj (da vueltas)"
+    },
+    {
+     "nombre": "campana",
+     "tipo": "mece",
+     "eje": "z",
+     "abre": -0.6,
+     "rotulo": "la campana (se balancea)"
+    }
+   ],
+   "nota": "Tabla clara con cantos y alero granate, el reloj en el hastial y una visera corta sobre la puerta y la ventanilla. La campana cuelga de un brazo en el canto derecho."
+  },
+  "anden": {
+   "archivo": "anden.glb",
+   "grupo": "apeadero",
+   "rotulo": "Andén (tramo de 4 × 2,4 m)",
+   "tamano": {
+    "ancho": 4.21,
+    "fondo": 2.56,
+    "alto": 0.23
+   },
+   "triangulos": 308,
+   "bytes": 16124,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Tarima baja (12 cm), para pisarla sin escalón. La raya amarilla va del lado de la vía."
+  },
+  "via_tramo": {
+   "archivo": "via_tramo.glb",
+   "grupo": "apeadero",
+   "rotulo": "Vía (tramo de 4 m)",
+   "tamano": {
+    "ancho": 4.16,
+    "fondo": 2.52,
+    "alto": 0.2
+   },
+   "triangulos": 684,
+   "bytes": 37764,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Se ponen uno tras otro. El vagón y el tope van encima."
+  },
+  "via_tope": {
+   "archivo": "via_tope.glb",
+   "grupo": "apeadero",
+   "rotulo": "Tope de la vía (1,8 m)",
+   "tamano": {
+    "ancho": 1.47,
+    "fondo": 2.13,
+    "alto": 1.2
+   },
+   "triangulos": 472,
+   "bytes": 24852,
+   "mallas": [
+    "cuerpo"
+   ],
+   "partes": [],
+   "nota": "Mira a -X: se pone al final de la vía, con el montón de nieve por detrás."
+  },
+  "vagon": {
+   "archivo": "vagon.glb",
+   "grupo": "apeadero",
+   "rotulo": "El vagón parado (4,9 × 2,3 m)",
+   "tamano": {
+    "ancho": 5.16,
+    "fondo": 2.52,
+    "alto": 3.6
+   },
+   "triangulos": 1664,
+   "bytes": 99536,
+   "mallas": [
+    "cuerpo",
+    "luz_brasa",
+    "tejado",
+    "puerta"
+   ],
+   "partes": [
+    {
+     "nombre": "puerta",
+     "tipo": "sube",
+     "eje": "x",
+     "abre": 1.35,
+     "rotulo": "la puerta corredera"
+    },
+    {
+     "nombre": "tejado",
+     "tipo": "quita",
+     "rotulo": "el tejado se levanta para ver dentro"
+    }
+   ],
+   "nota": "El tren que no sale: dentro hay una estufa encendida (calor) y un banco. Va sobre dos tramos de vía. La brasa («luz_brasa») va sin contorno."
+  },
+  "senal": {
+   "archivo": "senal.glb",
+   "grupo": "apeadero",
+   "rotulo": "Señal de brazo (3,6 m)",
+   "tamano": {
+    "ancho": 1.5,
+    "fondo": 0.6,
+    "alto": 3.66
+   },
+   "triangulos": 544,
+   "bytes": 35072,
+   "mallas": [
+    "cuerpo",
+    "brazo"
+   ],
+   "partes": [
+    {
+     "nombre": "brazo",
+     "tipo": "giro",
+     "eje": "z",
+     "abre": 0.75,
+     "rotulo": "el brazo (baja: vía libre)"
+    }
+   ],
+   "nota": "El brazo rojo es lo único rojo vivo del apeadero y es pequeño. Tumbado, alto; al tocarlo baja."
+  },
+  "carretilla": {
+   "archivo": "carretilla.glb",
+   "grupo": "apeadero",
+   "rotulo": "Carretilla de equipajes (1,9 m)",
+   "tamano": {
+    "ancho": 1.88,
+    "fondo": 1.02,
+    "alto": 1.18
+   },
+   "triangulos": 680,
+   "bytes": 39420,
+   "mallas": [
+    "cuerpo",
+    "rueda_i",
+    "rueda_d"
+   ],
+   "partes": [
+    {
+     "nombre": "rueda_i",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda de delante"
+    },
+    {
+     "nombre": "rueda_d",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda de detrás"
+    }
+   ],
+   "nota": "Las maletas se ponen encima (la plataforma está a 0,46 m)."
+  },
+  "moto": {
+   "archivo": "moto.glb",
+   "grupo": "apeadero",
+   "rotulo": "La moto de Tasio (1,9 m)",
+   "tamano": {
+    "ancho": 2.15,
+    "fondo": 0.72,
+    "alto": 1.05
+   },
+   "triangulos": 1060,
+   "bytes": 57552,
+   "mallas": [
+    "cuerpo",
+    "rueda_t",
+    "manillar",
+    "rueda_d"
+   ],
+   "partes": [
+    {
+     "nombre": "manillar",
+     "tipo": "giro",
+     "eje": "y",
+     "abre": 0.6,
+     "rotulo": "el manillar (gira con su rueda)"
+    },
+    {
+     "nombre": "rueda_d",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda de delante"
+    },
+    {
+     "nombre": "rueda_t",
+     "tipo": "rueda",
+     "eje": "z",
+     "abre": -1,
+     "rotulo": "la rueda de atrás"
+    }
+   ],
+   "nota": "Mira a +X. Está siempre a medio arreglar: Tasio la tiene sobre el caballete."
+  },
+  "caja_herramientas": {
+   "archivo": "caja_herramientas.glb",
+   "grupo": "apeadero",
+   "rotulo": "Caja de herramientas (0,6 m)",
+   "tamano": {
+    "ancho": 0.81,
+    "fondo": 0.71,
+    "alto": 0.4
+   },
+   "triangulos": 304,
+   "bytes": 20316,
+   "mallas": [
+    "cuerpo",
+    "tapa",
+    "llave"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.9,
+     "rotulo": "la tapa"
+    },
+    {
+     "nombre": "llave",
+     "tipo": "quita",
+     "rotulo": "la llave inglesa (se coge)"
+    }
+   ],
+   "nota": "La de Tasio, junto a la moto. La llave inglesa está fuera, en la nieve."
+  },
+  "maleta_grande": {
+   "archivo": "maleta_grande.glb",
+   "grupo": "maletas",
+   "rotulo": "Maleta grande (0,9 m)",
+   "tamano": {
+    "ancho": 1.2,
+    "fondo": 0.76,
+    "alto": 0.49
+   },
+   "triangulos": 564,
+   "bytes": 30148,
+   "mallas": [
+    "cuerpo",
+    "tapa",
+    "cosa"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.75,
+     "rotulo": "la tapa"
+    },
+    {
+     "nombre": "cosa",
+     "tipo": "quita",
+     "rotulo": "lo de dentro (se coge)"
+    }
+   ],
+   "nota": "De cuero, con dos correas. Dentro, una bufanda granate enrollada y una camisa."
+  },
+  "maleta_pequena": {
+   "archivo": "maleta_pequena.glb",
+   "grupo": "maletas",
+   "rotulo": "Maleta pequeña (0,6 m)",
+   "tamano": {
+    "ancho": 0.87,
+    "fondo": 0.61,
+    "alto": 0.41
+   },
+   "triangulos": 464,
+   "bytes": 24420,
+   "mallas": [
+    "cuerpo",
+    "tapa",
+    "cosa"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.75,
+     "rotulo": "la tapa"
+    },
+    {
+     "nombre": "cosa",
+     "tipo": "quita",
+     "rotulo": "lo de dentro (se coge)"
+    }
+   ],
+   "nota": "Turquesa, con cantoneras claras y un solo cierre. Dentro, dos membrillos."
+  },
+  "baul": {
+   "archivo": "baul.glb",
+   "grupo": "maletas",
+   "rotulo": "Baúl (1,1 m)",
+   "tamano": {
+    "ancho": 1.42,
+    "fondo": 0.9,
+    "alto": 0.73
+   },
+   "triangulos": 488,
+   "bytes": 30712,
+   "mallas": [
+    "cuerpo",
+    "tapa",
+    "cosa"
+   ],
+   "partes": [
+    {
+     "nombre": "tapa",
+     "tipo": "giro",
+     "eje": "x",
+     "abre": -1.75,
+     "rotulo": "la tapa"
+    },
+    {
+     "nombre": "cosa",
+     "tipo": "quita",
+     "rotulo": "lo de dentro (se coge)"
+    }
+   ],
+   "nota": "El baúl azul con cantoneras doradas. Dentro, una manta de viaje morada doblada y una sombrerera."
+  },
+  "estante_perdidos": {
+   "archivo": "estante_perdidos.glb",
+   "grupo": "maletas",
+   "rotulo": "Estante de objetos perdidos (1,7 m)",
+   "tamano": {
+    "ancho": 1.96,
+    "fondo": 0.62,
+    "alto": 1.79
+   },
+   "triangulos": 1224,
+   "bytes": 59732,
+   "mallas": [
+    "cuerpo",
+    "paraguas",
+    "gorro",
+    "bota",
+    "osito",
+    "farol"
+   ],
+   "partes": [
+    {
+     "nombre": "paraguas",
+     "tipo": "quita",
+     "rotulo": "el paraguas"
+    },
+    {
+     "nombre": "gorro",
+     "tipo": "quita",
+     "rotulo": "el gorro amarillo"
+    },
+    {
+     "nombre": "bota",
+     "tipo": "quita",
+     "rotulo": "la bota suelta"
+    },
+    {
+     "nombre": "osito",
+     "tipo": "quita",
+     "rotulo": "el osito"
+    },
+    {
+     "nombre": "farol",
+     "tipo": "quita",
+     "rotulo": "el farol"
+    }
+   ],
+   "nota": "Lo que la gente se dejó en el tren. Cada cosa se coge por separado; las cajas son parte del mueble."
+  }
+ }
+}

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1e26">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guiño">
+<link rel="manifest" href="guino.webmanifest">
+<link rel="icon" href="iconos/guino-192.png">
+<link rel="apple-touch-icon" href="iconos/guino-180.png">
+<title>Guiño</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05090b; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #escena { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer; outline: none; }
+  #juego { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #05090b; }
+  #sonda { position: fixed; visibility: hidden; pointer-events: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+</style>
+</head>
+<body>
+<canvas id="escena" role="application" tabindex="0" aria-label="Guiño. Toca para encender."></canvas>
+<div id="sonda"></div>
+<script src="fechas.js"></script>
+<script src="juegos.js"></script>
+<script src="dentro.js"></script>
+<script src="guino.js"></script>
+<script src="reparto.js"></script>
+<script src="turno.js"></script>
+<script src="menu.js"></script>
+<script>
+// Guiño: la consola. Enciende con el encendido que toque (reparto.js) y pasa sin corte al menú (menu.js).
+// En la dirección, para enseñar o probar:
+//   ?encendido=despierta|pillina|nana|lazo|navidad   ver ese encendido a propósito (no deja huella)
+//   ?encendido=no                                     ir derecho al menú
+//   ?portada=pillada (o =noche,vecinos, o =casa)      ver esas portadas a propósito (no deja huella); los nombres, en juegos.js
+//   ?dia=2026-12-25  ?hora=22                         hacer como que es ese día o esa hora (sirve también para las portadas)
+//   ?olvida                                           borrar lo que esta tablet recuerda: vuelve a ser la primera vez
+//   ?prueba (o ?prueba=diario)                        no guardar nada; «diario» hace como que ya lleva días encendiéndose
+(function () {
+  'use strict';
+  const G = window.Guino, M = window.Menu, R = window.Reparto, TU = window.Turno, CAT = window.GuinoJuegos, FECHAS = window.GuinoFechas || [];
+  const q = new URLSearchParams(location.search), GRABAR = q.has('grabar'), PRUEBA = GRABAR || q.has('prueba');
+  const cv = document.getElementById('escena'), ctx = cv.getContext('2d'), sonda = document.getElementById('sonda');
+  const CLAVE = 'guino.recuerdo', CLAVE_TURNO = 'guino.portadas', SALIDA = 'guino.salida', PAUSA = .45, MEDIA_HORA = 30 * 60e3;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+  // ---------- el reloj: el de verdad, o el que marca quien graba ----------
+  let tGrabado = 0;
+  const ahora = () => (GRABAR ? tGrabado : performance.now() / 1000);
+  function momento() {
+    const mo = R.momento(new Date()), pd = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(q.get('dia') || '');
+    if (pd) { mo.a = +pd[1]; mo.m = +pd[2]; mo.d = +pd[3]; }
+    if (q.get('hora') && !isNaN(+q.get('hora'))) mo.h = +q.get('hora');
+    return mo;
+  }
+
+  // ---------- lo que la tablet recuerda ----------
+  let enMemoria = null;
+  if (q.get('prueba') === 'diario') enMemoria = JSON.stringify({ ...R.nuevo(), encendidos: 5, primerDia: R.numDia(momento()) - 2, desdeSorpresa: 2,
+    anunciados: CAT.juegos.filter(j => j.url).map(j => j.id), estrenados: CAT.juegos.filter(j => j.url).map(j => j.id) });
+  if (q.has('olvida')) try { localStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE_TURNO); sessionStorage.removeItem(SALIDA); } catch (e) {}
+  function leeRecuerdo() { if (PRUEBA) return enMemoria; try { return localStorage.getItem(CLAVE); } catch (e) { return enMemoria; } }
+  function guarda() { enMemoria = JSON.stringify(recuerdo); if (!PRUEBA) try { localStorage.setItem(CLAVE, enMemoria); } catch (e) {} }
+  let recuerdo = R.lee(leeRecuerdo());
+
+  // ¿Vuelve de un juego? (se ha ido hace menos de 3 horas): entonces no se enciende otra vez y las portadas son las de antes.
+  let salioHace = Infinity;
+  try { const s = +sessionStorage.getItem(SALIDA); if (s) { salioHace = Date.now() - s; sessionStorage.removeItem(SALIDA); } } catch (e) {}
+  const vuelveDeJuego = !GRABAR && salioHace < 3 * 3600e3;
+
+  // ---------- las portadas: cuál toca de cada juego (turno.js) ----------
+  // Se decide al abrir y no cambia con el menú abierto. Su recuerdo va en su propio cajón, junto al del encendido.
+  let memTurno = null;
+  function leeTurno() { if (PRUEBA) return memTurno; try { return localStorage.getItem(CLAVE_TURNO); } catch (e) { return memTurno; } }
+  function turno(vuelve) {
+    const t = TU.elige({ ahora: momento(), recuerdo: TU.lee(leeTurno()), juegos: CAT.juegos, pedido: q.get('portada'), vuelve });
+    memTurno = JSON.stringify(t.recuerdo); if (!PRUEBA) try { localStorage.setItem(CLAVE_TURNO, memTurno); } catch (e) {}
+    return t.ver;
+  }
+  let portadas = turno(vuelveDeJuego);
+
+  // ---------- los juegos ----------
+  // De cada juego se carga solo la portada que toca. Si cambia (al dormirse y despertar otro día), la nueva entra cuando ha cargado.
+  const items = CAT.juegos.map(j => ({ id: j.id, nombre: j.nombre || '', url: j.url || null, luz: j.luz || '46,196,182', suyo: !!j.yaLoTiene, vuelta: !!j.vuelta,
+    dentro: j.dentro && (window.GuinoDentro || []).includes(j.id) ? j.dentro : null, ojo: j.ojo || null, linea: '', img: null, src: null, tipo: 'dormido' }));
+  // La línea de «dónde os quedasteis» que deja el juego (ojo: en juegos.js). Se lee cada vez que se enseña el menú.
+  function leeLineas() {
+    for (const it of items) {
+      if (!it.ojo) continue; let v = null;
+      try { v = JSON.parse(localStorage.getItem(it.ojo) || 'null'); } catch (e) { try { v = localStorage.getItem(it.ojo); } catch (er) {} }
+      const txt = typeof v === 'string' ? v : v && typeof v.texto === 'string' ? v.texto : '';
+      it.linea = txt.replace(/\s+/g, ' ').trim().slice(0, 48);
+    }
+  }
+  let cargas = [];
+  function cargaPortadas() {
+    cargas = items.map(it => {
+      const src = portadas[it.id] && portadas[it.id].portada;
+      if (!src || src === it.src) return null;
+      it.src = src;
+      return new Promise(si => { const im = new Image(); im.onload = () => { if (it.src === src) it.img = im; si(true); }; im.onerror = () => si(false); im.src = src; });
+    });
+  }
+  cargaPortadas();
+  // 'dormido': aún no ha llegado. 'regalo': envuelto, por desenvolver. 'juego': abierto (lo que ya era suyo lo está desde el primer día).
+  function ponTipos() { for (const it of items) it.tipo = !it.url ? 'dormido' : it.suyo || CAT.llegaEnvuelto === false || recuerdo.estrenados.includes(it.id) ? 'juego' : 'regalo'; }
+
+  // ---------- el estado ----------
+  // fase: 'dormida' (espera el toque) → 'encendido' → 'menu' → 'fuera' (se ha ido a un juego)
+  const E = { items, sel: 0, pos: { de: 0, a: 0, t0: -9 }, arrastre: null, tLlegada: -9, llegada: null, tTope: null, dirTope: 0, tNo: null, tEntra: null,
+    tVuelta: null, tGuino: null, tAbre: {}, mando: false, hora: 12, navidad: false, saludo: '', margen: {} };
+  let fase = 'dormida', eleccion = null, tOcio = 0, tToque = 0, ocToque = 0, retardo = 0, tFuera = 0, destino = null;
+  let W = 1, H = 1, dpr = 1, capa = null;
+  const nav = () => !!eleccion && eleccion.disfraz === 'navidad';
+  function reparte() { eleccion = R.elige({ ahora: momento(), recuerdo, fechas: FECHAS, juegos: CAT.juegos, forzado: q.get('encendido') }); }
+  function dormir() { reparte(); portadas = turno(false); cargaPortadas(); fase = 'dormida'; tOcio = ahora(); etiqueta(); }
+
+  // ---------- el sonido ----------
+  let ac = null, salida = null, kit = null; const registro = [];
+  function despiertaAudio() {
+    if (GRABAR) return;
+    try {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); salida = ac.createGain(); salida.connect(ac.destination); }
+      if (ac.state !== 'running') ac.resume();
+    } catch (e) { console.warn('sin sonido: ' + e); }
+  }
+  function suena(nombre, datos) {
+    if (GRABAR) { registro.push({ t: ahora(), nombre, datos }); return; }
+    if (!ac || ac.state !== 'running') return;
+    try { if (!kit) kit = M.kit(ac, salida); M.suena(kit, ac.currentTime + .012, nombre, datos); } catch (e) { console.warn('sin sonido: ' + e); }
+  }
+
+  // Vuelve de un juego cargándose otra vez (no desde la memoria del navegador, donde el sonido sigue encendido): se intenta
+  // encender el sonido sin esperar un toque. Si el navegador lo deja, suena la vuelta; si no, se enciende al primer toque.
+  function suenaVuelta() {
+    despiertaAudio(); if (!ac || ac.state === 'running') return;   // (encendido ya: la vuelta la hace sonar alMenu)
+    const t0 = Date.now(), una = () => { ac.removeEventListener('statechange', una); if (ac.state === 'running' && Date.now() - t0 < 1500) suena('vuelta'); };
+    ac.addEventListener('statechange', una);
+  }
+
+  // ---------- encender ----------
+  function encender() {
+    if (fase !== 'dormida') return;
+    despiertaAudio(); retardo = 0;
+    if (GRABAR) registro.push({ t: ahora(), enc: [eleccion.cand, nav()] });
+    else if (ac) try { G.sonido(ac, salida, ac.currentTime + .08, eleccion.cand, nav()); retardo = .08 + (ac.outputLatency || ac.baseLatency || 0); } catch (e) { console.warn('sin sonido: ' + e); }
+    ocToque = ahora() - tOcio; tToque = ahora(); fase = 'encendido';
+    recuerdo = R.apunta(recuerdo, eleccion, momento(), CAT.juegos); guarda();
+  }
+  function saludo(mo, fecha) {
+    const hola = fecha && fecha.saludo ? fecha.saludo : mo.h >= 21 || mo.h < 6 ? 'Buenas noches' : mo.h < 13 ? 'Buenos días' : 'Buenas tardes';
+    return CAT.para ? `${hola}, ${CAT.para}` : hola;
+  }
+  // Al menú: con la llegada desde el encendido, o de vuelta (de un juego, o derecho por la dirección).
+  function alMenu(deVuelta, callado) {
+    const mo = momento(), fecha = R.senalada(FECHAS, mo), t = ahora(); ponTipos(); leeLineas();
+    E.hora = mo.h; E.navidad = nav() || (!!fecha && fecha.disfraz === 'navidad'); E.saludo = saludo(mo, fecha);
+    if (fase !== 'fuera') {
+      const regalo = items.findIndex(it => it.tipo === 'regalo'), ultimo = items.findIndex(it => it.id === recuerdo.ultimo);
+      E.sel = regalo >= 0 ? regalo : ultimo >= 0 ? ultimo : 0; E.pos = { de: E.sel, a: E.sel, t0: -9 };
+    }
+    E.tEntra = null; E.arrastre = null; pt = null; fase = 'menu'; tOculta = null;
+    if (deVuelta) { E.llegada = null; E.tLlegada = t - 9; if (!callado) { E.tVuelta = t; suena('vuelta'); } }
+    else { E.tLlegada = t; E.llegada = { cand: eleccion.cand, nav: nav(), t: G.CAND[eleccion.cand].dur + PAUSA, oc: ocToque }; suena('llegada', { n: items.length, sel: E.sel }); }
+    etiqueta();
+  }
+  function etiqueta() {
+    const it = items[E.sel];
+    cv.setAttribute('aria-label', fase === 'dormida' ? 'Guiño. Toca para encender.' : it.tipo === 'juego' ? `${it.nombre}.${it.linea ? ' ' + it.linea + '.' : ''} Pulsa para jugar.` : it.tipo === 'regalo' ? 'Un regalo. Pulsa para abrirlo.' : 'Un juego por abrir. Aún no ha llegado.');
+  }
+
+  // ---------- lo que se puede hacer en el menú ----------
+  function mover(dir) {
+    if (fase !== 'menu' || !M.acepta(E, ahora())) return;
+    const n = E.sel + dir, t = ahora();
+    if (n < 0 || n >= items.length) { E.tTope = t; E.dirTope = dir; suena('tope'); return; }
+    M.ir(E, t, n); suena('mueve', { i: n }); etiqueta();
+  }
+  function elegir() {
+    if (fase !== 'menu' || !M.acepta(E, ahora())) return;
+    const it = items[E.sel], t = ahora();
+    if (E.tAbre[it.id] != null && t - E.tAbre[it.id] < M.DUR.abre) return;
+    if (it.tipo === 'dormido' || (it.tipo === 'juego' && navigator.onLine === false && !GRABAR)) { E.tNo = t; suena('no'); return; }   // aún no ha llegado, o no hay wifi
+    if (it.tipo === 'regalo') { E.tAbre[it.id] = t; it.tipo = 'juego'; recuerdo = R.estrena(recuerdo, it.id); guarda(); suena('abre'); etiqueta(); return; }
+    E.tEntra = t; suena('entra'); recuerdo = R.entra(recuerdo, it.id); guarda();
+  }
+  function salir() {
+    fase = 'fuera'; tFuera = ahora(); destino = items[E.sel].dentro || items[E.sel].url;
+    if (GRABAR || q.has('quieta')) return;
+    if (items[E.sel].dentro) { abreDentro(items[E.sel]); return; }
+    try { sessionStorage.setItem(SALIDA, String(Date.now())); } catch (e) {}
+    location.href = items[E.sel].vuelta ? conVuelta(destino) : destino;
+  }
+  // Un juego que sabe volver (vuelta: true en juegos.js) se abre con «#guino=<esta dirección>»: así enseña «Volver a Guiño»
+  // en su pausa y sabe adónde volver, aunque Guiño cambie de dirección. Lo de después de # no sale de la tablet.
+  function conVuelta(url) { return url + (url.includes('#') ? '&' : '#') + 'guino=' + encodeURIComponent(location.href.split('#')[0]); }
+  function vuelve(callado) { if (fase === 'fuera' || E.tEntra != null) alMenu(true, callado); }
+
+  // ---------- los juegos de dentro ----------
+  // Un juego servido en la misma dirección que Guiño (dentro: en juegos.js, y montado: dentro.js) se carga en un marco
+  // encima del menú, sin cambiar de página: así no se pierde la pantalla completa ni sale la barra del navegador, y su
+  // partida se guarda en la misma tablet que siempre. Volver: «Volver a Guiño» en su pausa (manda un mensaje) o el
+  // «atrás» de la tablet. Al cerrarlo se le dice que guarde (como al cerrar una pestaña), se suelta su pantalla completa
+  // si la ha pedido y se quita. Mientras está abierto, Guiño no pinta ni lee el mando.
+  let juego = null;
+  function abreDentro(it) {
+    const f = document.createElement('iframe');
+    f.id = 'juego'; f.title = it.nombre; f.allow = 'fullscreen; autoplay; gamepad; screen-wake-lock'; f.setAttribute('allowfullscreen', '');
+    f.src = conVuelta(new URL(it.dentro, location.href).href);
+    f.addEventListener('load', () => { puente(f); try { f.contentWindow.focus(); } catch (e) {} });
+    document.body.appendChild(f); juego = f;
+    try { history.pushState({ guinoJuego: it.id }, ''); } catch (e) {}
+  }
+  // El mando dentro del marco: si el juego no ve ninguno, se le pasan los que ve Guiño.
+  function puente(f) {
+    try {
+      const nv = f.contentWindow.navigator; if (!nv || nv.__guino) return;
+      const suyo = typeof nv.getGamepads === 'function' ? nv.getGamepads.bind(nv) : () => [];
+      Object.defineProperty(nv, 'getGamepads', { configurable: true, value: () => {
+        let a = []; try { a = [...suyo()]; } catch (e) {}
+        if (a.some(p => p && p.connected)) return a;
+        try { return navigator.getGamepads ? [...navigator.getGamepads()] : a; } catch (e) { return a; }
+      } });
+      nv.__guino = true;
+    } catch (e) {}
+  }
+  function cierraJuego() {
+    if (!juego) return;
+    if (history.state && history.state.guinoJuego) {
+      history.back();                                                    // quita la entrada que puso al abrir; lo cierra popstate
+      setTimeout(() => { if (juego) quitaJuego(); }, 700);                // por si «atrás» no llega
+    } else quitaJuego();
+  }
+  function quitaJuego() {
+    const f = juego; if (!f) return; juego = null;
+    try {
+      const w = f.contentWindow, d = w.document;
+      try { w.dispatchEvent(new w.PageTransitionEvent('pagehide', { persisted: false })); } catch (e) { w.dispatchEvent(new w.Event('pagehide')); }
+      if (d.fullscreenElement && d.exitFullscreen) d.exitFullscreen().catch(() => {}).finally(() => f.remove());
+      else f.remove();
+    } catch (e) { f.remove(); }
+    try { cv.focus({ preventScroll: true }); } catch (e) {}
+    pad.ok = true; pad.dx = leeMando().dx; pad.rep = Infinity;           // el botón con que se ha vuelto no cuenta hasta soltarlo
+    vuelve();
+  }
+  addEventListener('message', e => {
+    if (juego && e.source === juego.contentWindow && e.origin === location.origin && e.data && e.data.guino === 'vuelve') cierraJuego();
+  });
+  addEventListener('popstate', () => { if (juego) quitaJuego(); });
+
+  // En una pestaña del navegador (no instalada en la pantalla de inicio), un toque de dedo pide la pantalla completa.
+  // Como los juegos se abren dentro, se conserva al jugar y al volver.
+  const instalada = () => { try { return matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches; } catch (e) { return false; } };
+  function pideCompleta() {
+    const de = document.documentElement;
+    if (GRABAR || document.fullscreenElement || !de.requestFullscreen || instalada()) return;
+    try { de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); } catch (e) {}
+  }
+
+  // ---------- el dedo ----------
+  let pt = null;
+  function alBajar(x, y) {
+    E.mando = false;
+    if (fase !== 'menu' || !M.acepta(E, ahora())) return;
+    pt = { x0: x, pos0: M.posEn(E, ahora()), movido: false };
+  }
+  function alMover(x) {
+    if (!pt) return; const dx = x - pt.x0;
+    if (!pt.movido && Math.abs(dx) > 10) pt.movido = true;
+    if (pt.movido) E.arrastre = clamp(pt.pos0 - dx / M.disp(W, H, E.margen).D1, -.3, items.length - .7);
+  }
+  function alSubir(x, y) {
+    if (!pt) return; const p = pt, t = ahora(); pt = null;
+    if (!p.movido) {
+      const d = M.donde(W, H, E, x, y);
+      if (d === 'elegido') elegir(); else if (d === 'izquierda') mover(-1); else if (d === 'derecha') mover(1); else if (d === 'logo') { E.tGuino = t; suena('guino'); }
+      return;
+    }
+    const dx = x - p.x0, pos = E.arrastre; let n = Math.round(pos);
+    if (n === E.sel && Math.abs(dx) > 28) n = E.sel - Math.sign(dx);
+    const fuera = n < 0 || n >= items.length; n = clamp(n, 0, items.length - 1);
+    E.arrastre = null; E.pos = { de: pos, a: n, t0: t };
+    if (n !== E.sel) { E.sel = n; suena('mueve', { i: n }); etiqueta(); } else if (fuera) suena('tope');
+  }
+  const xy = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { despiertaAudio(); const [x, y] = xy(e); alBajar(x, y); if (pt) { pt.id = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (er) {} } });
+  cv.addEventListener('pointermove', e => { if (pt && pt.id === e.pointerId) alMover(xy(e)[0]); });
+  cv.addEventListener('pointerup', e => { despiertaAudio(); if (e.pointerType === 'touch') pideCompleta(); if (pt && pt.id === e.pointerId) { const [x, y] = xy(e); alSubir(x, y); } });
+  cv.addEventListener('pointercancel', () => { if (pt) { const p = pt; pt = null; if (p.movido) { E.pos = { de: E.arrastre, a: E.sel, t0: ahora() }; E.arrastre = null; } } });
+  cv.addEventListener('click', () => { despiertaAudio(); if (fase === 'dormida') encender(); });
+  addEventListener('touchend', despiertaAudio, { passive: true });
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+
+  // ---------- el teclado ----------
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || juego) return;
+    const k = e.key, ok = k === 'Enter' || k === ' ', izq = k === 'ArrowLeft' || k === 'a', der = k === 'ArrowRight' || k === 'd';
+    if (!ok && !izq && !der) return; e.preventDefault(); if (e.repeat && ok) return;
+    despiertaAudio(); E.mando = false;
+    if (fase === 'dormida') { if (ok) encender(); } else if (ok) elegir(); else mover(izq ? -1 : 1);
+  });
+
+  // ---------- el mando ----------
+  // Cruceta o palanca izquierda para moverse; cualquiera de los cuatro botones, o Start, para entrar.
+  let mandoFalso = null; const pad = { dx: 0, rep: 0, ok: false };
+  function leeMando() {
+    let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) {}
+    if (mandoFalso) pads = [mandoFalso];
+    let dx = 0, ok = false;
+    for (const p of pads) {
+      const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > .5)), ax = p.axes || [];
+      if (p.mapping === 'standard' || p.buttons.length >= 16) { if (b(14)) dx = -1; if (b(15)) dx = 1; }
+      if (Math.abs(ax[0] || 0) > .6) dx = Math.sign(ax[0]);
+      if (p.mapping !== 'standard') {                                     // en algunos mandos la cruceta llega como un eje
+        if (ax.length > 6 && Math.abs(ax[6]) > .6 && Math.abs(ax[6]) <= 1) dx = Math.sign(ax[6]);
+        if (ax.length > 9) { if (Math.abs(ax[9] - .714) < .08) dx = -1; if (Math.abs(ax[9] + .428) < .08) dx = 1; }
+      }
+      if (b(0) || b(1) || b(2) || b(3) || b(9)) ok = true;
+    }
+    return { dx, ok };
+  }
+  function mandoPaso(t) {
+    const m = leeMando();
+    if (m.dx !== pad.dx) { pad.dx = m.dx; if (m.dx) { E.mando = true; mover(m.dx); pad.rep = t + .42; } }
+    else if (m.dx && t >= pad.rep) { mover(m.dx); pad.rep = t + .2; }
+    if (m.ok && !pad.ok) { E.mando = true; if (fase === 'dormida') encender(); else elegir(); }
+    pad.ok = m.ok;
+  }
+
+  // ---------- irse y volver ----------
+  let tOculta = null;
+  document.addEventListener('visibilitychange', () => {
+    if (juego) return;                                                    // con un juego dentro, lo que pase es del juego
+    if (document.hidden) { tOculta = Date.now(); return; }
+    const rato = tOculta ? Date.now() - tOculta : 0; tOculta = null;
+    if (fase === 'fuera') vuelve(); else if (fase === 'menu' && rato > MEDIA_HORA) dormir();   // tras media hora sin mirarla, se duerme
+  });
+  addEventListener('pageshow', e => { if (e.persisted) vuelve(); });
+
+  // ---------- pintar ----------
+  function medir() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2); W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    const s = getComputedStyle(sonda); E.margen = { sup: parseFloat(s.paddingTop) || 0, der: parseFloat(s.paddingRight) || 0, inf: parseFloat(s.paddingBottom) || 0, izq: parseFloat(s.paddingLeft) || 0 };
+  }
+  addEventListener('resize', medir); medir();
+  function paso() {
+    if (juego) { puente(juego); return; }                                  // (el juego puede recargarse: el mando, otra vez)
+    const t = ahora(); mandoPaso(t);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (fase === 'dormida') G.pinta(ctx, W, H, eleccion.cand, -1, t - tOcio, nav());
+    else if (fase === 'encendido') {
+      const te = t - tToque - retardo; G.pinta(ctx, W, H, eleccion.cand, te < 0 ? -1 : te, ocToque, nav());
+      if (te >= G.CAND[eleccion.cand].dur + PAUSA) alMenu(false);
+    } else {
+      M.pinta(ctx, W, H, E, t);
+      if (fase === 'menu' && E.tEntra != null && t - E.tEntra >= M.DUR.entra) salir();
+      else if (fase === 'fuera' && !GRABAR && t - tFuera > 8) vuelve(true);   // si a los 8 s sigue aquí, es que no se ha ido: vuelve al menú, callada
+    }
+    if (capa) pintaCapa();
+  }
+
+  // ---------- solo para grabar: el dedo y el mando que se ven en los clips ----------
+  function pintaCapa() {
+    const u = Math.min(W, H), d = capa.dedo, m = capa.mando;
+    if (d && d.a > 0) {
+      ctx.save(); ctx.globalAlpha = d.a; ctx.beginPath(); ctx.arc(d.x, d.y, u * .042 * (d.baja ? .8 : 1), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(160,160,160,.4)'; ctx.fill(); ctx.lineWidth = u * .006; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.stroke(); ctx.restore();
+    }
+    if (m && m.a > 0) {
+      const an = u * .2, al = an * .5, x = W - an - u * .04, y = H - al - u * .04, P = G.piezas;
+      ctx.save(); ctx.globalAlpha = m.a * .95; ctx.fillStyle = 'rgba(246,236,217,.94)'; P.redondo(ctx, x, y, an, al, al * .42); ctx.fill();
+      const cxp = x + an * .28, cyp = y + al * .5, br = al * .1;
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [0, 0]]) {
+        ctx.fillStyle = dx && dx === m.dx ? G.COL.turq : '#5b4636'; P.redondo(ctx, cxp + dx * br * 2 - br, cyp + dy * br * 2 - br, br * 2, br * 2, br * .4); ctx.fill();
+      }
+      for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+        ctx.beginPath(); ctx.arc(x + an * .72 + dx * br * 1.9, cyp + dy * br * 1.9, br * .95, 0, Math.PI * 2); ctx.fillStyle = m.ok && dy === 1 ? G.COL.turq : '#5b4636'; ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // ---------- arrancar ----------
+  reparte(); tOcio = ahora();
+  if (vuelveDeJuego) suenaVuelta();
+  if (q.get('encendido') === 'no' || vuelveDeJuego) alMenu(true, q.get('encendido') === 'no');   // vuelve de un juego: no se enciende otra vez
+  const estado = () => ({ fase, cand: eleccion.cand, disfraz: eleccion.disfraz, motivo: eleccion.motivo, sel: E.sel, id: items[E.sel].id, tipo: items[E.sel].tipo, tipos: items.map(i => i.tipo),
+    mando: E.mando, audio: ac ? ac.state : 'sin crear', destino, recuerdo, portadas: Object.fromEntries(items.filter(it => portadas[it.id]).map(it => [it.id, portadas[it.id].id])),
+    cargadas: items.map(it => it.img ? it.img.src.split('/').pop() : null), lineas: Object.fromEntries(items.filter(it => it.linea).map(it => [it.id, it.linea])), turno: JSON.parse(memTurno || 'null'), ancho: document.documentElement.scrollWidth, vista: window.innerWidth });
+  window.__guino = { estado };
+  if (GRABAR) {
+    Object.assign(window.__guino, {
+      listo: () => Promise.all(cargas), disp: () => M.disp(W, H, E.margen), registro,
+      cuadro(t, c) { tGrabado = t; capa = c || null; paso(); },
+      baja(x, y) { if (fase === 'dormida') encender(); else alBajar(x, y); }, mueve(x) { alMover(x); }, sube(x, y) { alSubir(x, y); },
+      mando(m) { mandoFalso = !m ? null : { mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: (i === 14 && m.dx < 0) || (i === 15 && m.dx > 0) || (i === 0 && !!m.ok), value: 0 })) }; },
+      // el sonido de toda la sesión, calculado sin altavoz con el mismo código que suena en la página
+      async wav(segundos) {
+        const sr = 48000, oac = new OfflineAudioContext(2, Math.ceil(sr * segundos), sr), k = M.kit(oac, oac.destination);
+        for (const r of registro) { if (r.enc) G.sonido(oac, oac.destination, r.t, r.enc[0], r.enc[1]); else M.suena(k, r.t, r.nombre, r.datos); }
+        return G.piezas.wav64(await oac.startRendering());
+      },
+      // un sonido suelto, para medirlo
+      async suelto(nombre, datos, segundos) {
+        const sr = 48000, oac = new OfflineAudioContext(1, Math.ceil(sr * segundos), sr); M.suena(M.kit(oac, oac.destination), .02, nombre, datos);
+        return Array.from((await oac.startRendering()).getChannelData(0));
+      },
+    });
+  } else (function bucle() { paso(); requestAnimationFrame(bucle); })();
+})();
+</script>
+</body>
+</html>

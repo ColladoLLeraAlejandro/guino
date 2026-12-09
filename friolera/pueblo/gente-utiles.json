@@ -1,0 +1,24 @@
+{
+ "licencia": "Hecho en el estudio (encargo pueblo-piezas-2); sin piezas de terceros",
+ "bytes": 111028,
+ "triangulos": {
+  "bandeja": 156,
+  "trapo": 54,
+  "bando": 120,
+  "pala_horno": 108,
+  "hogaza": 84,
+  "baston_esqui": 52,
+  "picadora": 100,
+  "camara": 196,
+  "fogonazo": 84,
+  "campanilla": 56,
+  "libro": 132,
+  "carta": 36,
+  "gorra": 192,
+  "paleta": 56,
+  "cucurucho": 43,
+  "escoba": 72,
+  "mapa": 72,
+  "esquis": 220
+ }
+}

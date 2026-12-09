@@ -1,0 +1,413 @@
+{
+ "triangulos": 5896,
+ "bytes": 142636,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 29); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "antebrazo_d",
+   "padre": "codo_d",
+   "triangulos": 112,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "antebrazo_i",
+   "padre": "codo_i",
+   "triangulos": 112,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "bigote",
+   "padre": "cara",
+   "triangulos": 200,
+   "de": [
+    "bigote"
+   ]
+  },
+  {
+   "nombre": "boca_grito",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "ojo",
+    "lengua"
+   ]
+  },
+  {
+   "nombre": "boca_o",
+   "padre": "cara",
+   "triangulos": 60,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boca_raya",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boina",
+   "padre": "cuelga_boina",
+   "triangulos": 200,
+   "de": [
+    "boina"
+   ]
+  },
+  {
+   "nombre": "bola",
+   "padre": "cabeza",
+   "triangulos": 324,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "brazo_d",
+   "padre": "hombro_d",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "brazo_i",
+   "padre": "hombro_i",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "cadera",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "calzon",
+   "padre": "cadera",
+   "triangulos": 224,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "canilla_d_m",
+   "padre": "rodilla_d",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "canilla_i_m",
+   "padre": "rodilla_i",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cara_nariz",
+   "padre": "cara",
+   "triangulos": 100,
+   "de": [
+    "nariz"
+   ]
+  },
+  {
+   "nombre": "codo_d",
+   "padre": "hombro_d"
+  },
+  {
+   "nombre": "codo_i",
+   "padre": "hombro_i"
+  },
+  {
+   "nombre": "cuelga_boina",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cuelga_trapo",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "cadera",
+   "triangulos": 324,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "hombro_d",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "hombro_i",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "mano_d",
+   "padre": "muneca_d",
+   "triangulos": 148,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "mano_i",
+   "padre": "muneca_i",
+   "triangulos": 148,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "muneca_d",
+   "padre": "codo_d"
+  },
+  {
+   "nombre": "muneca_i",
+   "padre": "codo_i"
+  },
+  {
+   "nombre": "muslo_d",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "muslo_d_m",
+   "padre": "muslo_d",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "muslo_i",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "muslo_i_m",
+   "padre": "muslo_i",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "bigote"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 216,
+   "de": [
+    "ojo",
+    "bigote"
+   ]
+  },
+  {
+   "nombre": "ojos_enfado",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "bigote"
+   ]
+  },
+  {
+   "nombre": "ojos_susto",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "bigote"
+   ]
+  },
+  {
+   "nombre": "pelo",
+   "padre": "cabeza",
+   "triangulos": 224,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pie_d",
+   "padre": "tobillo_d",
+   "triangulos": 144,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "pie_i",
+   "padre": "tobillo_i",
+   "triangulos": 144,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "prop_barreno",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "prop_barreno_m",
+   "padre": "prop_barreno",
+   "triangulos": 592,
+   "de": [
+    "madera",
+    "barreno",
+    "agua",
+    "manta",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "prop_cuerda",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "prop_cuerda_m",
+   "padre": "prop_cuerda",
+   "triangulos": 68,
+   "de": [
+    "madera",
+    "cuerda"
+   ]
+  },
+  {
+   "nombre": "prop_escoba",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_escoba_m",
+   "padre": "prop_escoba",
+   "triangulos": 56,
+   "de": [
+    "madera",
+    "paja"
+   ]
+  },
+  {
+   "nombre": "prop_gotas",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_gotas_m",
+   "padre": "prop_gotas",
+   "triangulos": 144,
+   "de": [
+    "agua"
+   ]
+  },
+  {
+   "nombre": "prop_manta_abierta",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_manta_abierta_m",
+   "padre": "prop_manta_abierta",
+   "triangulos": 24,
+   "de": [
+    "manta",
+    "lana"
+   ]
+  },
+  {
+   "nombre": "prop_manta_frota",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_manta_frota_m",
+   "padre": "prop_manta_frota",
+   "triangulos": 200,
+   "de": [
+    "manta"
+   ]
+  },
+  {
+   "nombre": "prop_manta_rollo",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_manta_rollo_m",
+   "padre": "prop_manta_rollo",
+   "triangulos": 248,
+   "de": [
+    "manta"
+   ]
+  },
+  {
+   "nombre": "prop_manta_tendida",
+   "padre": "ramiro_a"
+  },
+  {
+   "nombre": "prop_manta_tendida_m",
+   "padre": "prop_manta_tendida",
+   "triangulos": 60,
+   "de": [
+    "manta",
+    "lana",
+    "tabla"
+   ]
+  },
+  {
+   "nombre": "ramiro_a",
+   "padre": null
+  },
+  {
+   "nombre": "rodilla_d",
+   "padre": "muslo_d"
+  },
+  {
+   "nombre": "rodilla_i",
+   "padre": "muslo_i"
+  },
+  {
+   "nombre": "tobillo_d",
+   "padre": "rodilla_d"
+  },
+  {
+   "nombre": "tobillo_i",
+   "padre": "rodilla_i"
+  },
+  {
+   "nombre": "trapo",
+   "padre": "cuelga_trapo",
+   "triangulos": 24,
+   "de": [
+    "trapo"
+   ]
+  }
+ ],
+ "L": 0.6,
+ "R": 0.26
+}

@@ -1,0 +1,180 @@
+{
+ "triangulos": 1814,
+ "bytes": 52836,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 33); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "bocadillo_m",
+   "padre": "u_bocadillo",
+   "triangulos": 192,
+   "de": [
+    "tabla",
+    "granate"
+   ]
+  },
+  {
+   "nombre": "cartel_m",
+   "padre": "u_cartel",
+   "triangulos": 60,
+   "de": [
+    "crema",
+    "granate",
+    "tinta"
+   ]
+  },
+  {
+   "nombre": "cucurucho_m",
+   "padre": "u_cucurucho",
+   "triangulos": 148,
+   "de": [
+    "crema",
+    "tronco"
+   ]
+  },
+  {
+   "nombre": "cuenco_m",
+   "padre": "u_cuenco",
+   "triangulos": 212,
+   "de": [
+    "granate",
+    "tronco"
+   ]
+  },
+  {
+   "nombre": "dibujo_m",
+   "padre": "u_dibujo",
+   "triangulos": 120,
+   "de": [
+    "crema",
+    "turquesa",
+    "granate"
+   ]
+  },
+  {
+   "nombre": "fardo_m",
+   "padre": "u_fardo",
+   "triangulos": 168,
+   "de": [
+    "granate",
+    "amarillo"
+   ]
+  },
+  {
+   "nombre": "haz_m",
+   "padre": "u_haz",
+   "triangulos": 30,
+   "de": [
+    "luz"
+   ]
+  },
+  {
+   "nombre": "linterna_m",
+   "padre": "u_linterna",
+   "triangulos": 148,
+   "de": [
+    "hierro",
+    "amarillo",
+    "tinta"
+   ]
+  },
+  {
+   "nombre": "pina_m",
+   "padre": "u_pina",
+   "triangulos": 388,
+   "de": [
+    "tronco",
+    "madera"
+   ]
+  },
+  {
+   "nombre": "ronzal_m",
+   "padre": "u_ronzal",
+   "triangulos": 40,
+   "de": [
+    "cuerda"
+   ]
+  },
+  {
+   "nombre": "taburete_m",
+   "padre": "u_taburete",
+   "triangulos": 92,
+   "de": [
+    "tabla",
+    "madera"
+   ]
+  },
+  {
+   "nombre": "tarro_m",
+   "padre": "u_tarro",
+   "triangulos": 96,
+   "de": [
+    "verdeTarro",
+    "madera"
+   ]
+  },
+  {
+   "nombre": "tronco_m",
+   "padre": "u_tronco",
+   "triangulos": 120,
+   "de": [
+    "tronco",
+    "tabla"
+   ]
+  },
+  {
+   "nombre": "u_bocadillo",
+   "padre": null
+  },
+  {
+   "nombre": "u_cartel",
+   "padre": null
+  },
+  {
+   "nombre": "u_cucurucho",
+   "padre": null
+  },
+  {
+   "nombre": "u_cuenco",
+   "padre": null
+  },
+  {
+   "nombre": "u_dibujo",
+   "padre": null
+  },
+  {
+   "nombre": "u_fardo",
+   "padre": null
+  },
+  {
+   "nombre": "u_haz",
+   "padre": null
+  },
+  {
+   "nombre": "u_linterna",
+   "padre": null
+  },
+  {
+   "nombre": "u_pina",
+   "padre": null
+  },
+  {
+   "nombre": "u_ronzal",
+   "padre": null
+  },
+  {
+   "nombre": "u_taburete",
+   "padre": null
+  },
+  {
+   "nombre": "u_tarro",
+   "padre": null
+  },
+  {
+   "nombre": "u_tronco",
+   "padre": null
+  }
+ ]
+}

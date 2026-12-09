@@ -1,0 +1,370 @@
+{
+ "triangulos": 5796,
+ "bytes": 143972,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (encargo 31); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "cabeza",
+   "padre": "cuello"
+  },
+  {
+   "nombre": "cabeza_m",
+   "padre": "cabeza",
+   "triangulos": 564,
+   "de": [
+    "pelo",
+    "claro",
+    "tinta",
+    "crin",
+    "cabezada"
+   ]
+  },
+  {
+   "nombre": "cana_dd",
+   "padre": "rodilla_dd",
+   "triangulos": 144,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "cana_di",
+   "padre": "rodilla_di",
+   "triangulos": 144,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "cana_td",
+   "padre": "rodilla_td",
+   "triangulos": 144,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "cana_ti",
+   "padre": "rodilla_ti",
+   "triangulos": 144,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "casco_dd",
+   "padre": "rodilla_dd"
+  },
+  {
+   "nombre": "casco_dd_m",
+   "padre": "casco_dd",
+   "triangulos": 40,
+   "de": [
+    "casco"
+   ]
+  },
+  {
+   "nombre": "casco_di",
+   "padre": "rodilla_di"
+  },
+  {
+   "nombre": "casco_di_m",
+   "padre": "casco_di",
+   "triangulos": 40,
+   "de": [
+    "casco"
+   ]
+  },
+  {
+   "nombre": "casco_td",
+   "padre": "rodilla_td"
+  },
+  {
+   "nombre": "casco_td_m",
+   "padre": "casco_td",
+   "triangulos": 40,
+   "de": [
+    "casco"
+   ]
+  },
+  {
+   "nombre": "casco_ti",
+   "padre": "rodilla_ti"
+  },
+  {
+   "nombre": "casco_ti_m",
+   "padre": "casco_ti",
+   "triangulos": 40,
+   "de": [
+    "casco"
+   ]
+  },
+  {
+   "nombre": "cola",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cola_m",
+   "padre": "cola",
+   "triangulos": 112,
+   "de": [
+    "pelo",
+    "crin"
+   ]
+  },
+  {
+   "nombre": "crin",
+   "padre": "cuello",
+   "triangulos": 288,
+   "de": [
+    "crin"
+   ]
+  },
+  {
+   "nombre": "cuello",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "cuello_m",
+   "padre": "cuello",
+   "triangulos": 148,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "cuerda",
+   "padre": "prop_tronco",
+   "triangulos": 88,
+   "de": [
+    "cuerda"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "petra"
+  },
+  {
+   "nombre": "dientes",
+   "padre": "cabeza",
+   "triangulos": 32,
+   "de": [
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "mandibula",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "mandibula_m",
+   "padre": "mandibula",
+   "triangulos": 128,
+   "de": [
+    "claro",
+    "lengua"
+   ]
+  },
+  {
+   "nombre": "manta",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "manta_m",
+   "padre": "manta",
+   "triangulos": 700,
+   "de": [
+    "manta",
+    "cuadro"
+   ]
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 288,
+   "de": [
+    "ojo",
+    "blanco",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 256,
+   "de": [
+    "ojo",
+    "blanco",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "ojos_medio",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "ojos_susto",
+   "padre": "cara",
+   "triangulos": 224,
+   "de": [
+    "ojo",
+    "blanco"
+   ]
+  },
+  {
+   "nombre": "oreja_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_d_m",
+   "padre": "oreja_d",
+   "triangulos": 220,
+   "de": [
+    "pelo",
+    "claro",
+    "crin"
+   ]
+  },
+  {
+   "nombre": "oreja_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "oreja_i_m",
+   "padre": "oreja_i",
+   "triangulos": 220,
+   "de": [
+    "pelo",
+    "claro",
+    "crin"
+   ]
+  },
+  {
+   "nombre": "pata_dd",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_dd_m",
+   "padre": "pata_dd",
+   "triangulos": 140,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_di",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_di_m",
+   "padre": "pata_di",
+   "triangulos": 140,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_td",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_td_m",
+   "padre": "pata_td",
+   "triangulos": 140,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pata_ti",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "pata_ti_m",
+   "padre": "pata_ti",
+   "triangulos": 140,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "petra",
+   "padre": null
+  },
+  {
+   "nombre": "prop_tronco",
+   "padre": "petra"
+  },
+  {
+   "nombre": "prop_zanahoria",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "rodilla_dd",
+   "padre": "pata_dd"
+  },
+  {
+   "nombre": "rodilla_di",
+   "padre": "pata_di"
+  },
+  {
+   "nombre": "rodilla_td",
+   "padre": "pata_td"
+  },
+  {
+   "nombre": "rodilla_ti",
+   "padre": "pata_ti"
+  },
+  {
+   "nombre": "tronco",
+   "padre": "cuerpo"
+  },
+  {
+   "nombre": "tronco_arrastre",
+   "padre": "prop_tronco",
+   "triangulos": 168,
+   "de": [
+    "troncoMadera",
+    "corte"
+   ]
+  },
+  {
+   "nombre": "tronco_m",
+   "padre": "tronco",
+   "triangulos": 664,
+   "de": [
+    "pelo",
+    "claro"
+   ]
+  },
+  {
+   "nombre": "zanahoria",
+   "padre": "prop_zanahoria",
+   "triangulos": 80,
+   "de": [
+    "zanahoria",
+    "hoja"
+   ]
+  }
+ ],
+ "cruz": 1.15,
+ "S1": 0.42,
+ "S2": 0.36
+}

@@ -1,0 +1,1007 @@
+{
+ "triangulos": 19308,
+ "bytes": 428596,
+ "unidad": "metro",
+ "frente": "+Z",
+ "arriba": "+Y",
+ "licencia": "Hecho en el estudio (vecinos, encargo V1); sin piezas de terceros",
+ "piezas": [
+  {
+   "nombre": "abrigo_botones",
+   "padre": "ropa_abrigo~botones",
+   "triangulos": 144,
+   "de": [
+    "acento"
+   ]
+  },
+  {
+   "nombre": "abrigo_m",
+   "padre": "ropa_abrigo",
+   "triangulos": 784,
+   "de": [
+    "abrigo",
+    "abrigo"
+   ]
+  },
+  {
+   "nombre": "antebrazo_d",
+   "padre": "codo_d",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "antebrazo_i",
+   "padre": "codo_i",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "barba_boca",
+   "padre": "ropa_barba",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "barba_m",
+   "padre": "ropa_barba",
+   "triangulos": 596,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "baston_m",
+   "padre": "ropa_baston",
+   "triangulos": 108,
+   "de": [
+    "madera",
+    "tinta"
+   ]
+  },
+  {
+   "nombre": "bigote_m",
+   "padre": "ropa_bigote",
+   "triangulos": 200,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "boca_grito",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "ojo",
+    "lengua"
+   ]
+  },
+  {
+   "nombre": "boca_o",
+   "padre": "cara",
+   "triangulos": 60,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boca_raya",
+   "padre": "cara",
+   "triangulos": 48,
+   "de": [
+    "ojo"
+   ]
+  },
+  {
+   "nombre": "boina_m",
+   "padre": "ropa_boina",
+   "triangulos": 200,
+   "de": [
+    "gorro"
+   ]
+  },
+  {
+   "nombre": "bola",
+   "padre": "cabeza",
+   "triangulos": 324,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "brazo_d",
+   "padre": "hombro_d",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "brazo_i",
+   "padre": "hombro_i",
+   "triangulos": 112,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "bufanda_cuelga_1",
+   "padre": "ropa_bufanda~cuelga_1",
+   "triangulos": 48,
+   "de": [
+    "bufanda",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "bufanda_larga_cuelga_1",
+   "padre": "ropa_bufanda_larga~cuelga_1",
+   "triangulos": 48,
+   "de": [
+    "bufanda",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "bufanda_larga_cuelga_2",
+   "padre": "ropa_bufanda_larga~cuelga_2",
+   "triangulos": 48,
+   "de": [
+    "bufanda",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "bufanda_larga_m",
+   "padre": "ropa_bufanda_larga",
+   "triangulos": 160,
+   "de": [
+    "bufanda"
+   ]
+  },
+  {
+   "nombre": "bufanda_m",
+   "padre": "ropa_bufanda",
+   "triangulos": 160,
+   "de": [
+    "bufanda"
+   ]
+  },
+  {
+   "nombre": "cabeza",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "cadera",
+   "padre": "n_pequeno"
+  },
+  {
+   "nombre": "calzon",
+   "padre": "cadera",
+   "triangulos": 432,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "canilla_d_m",
+   "padre": "rodilla_d",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "canilla_i_m",
+   "padre": "rodilla_i",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "cara",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "cara_mejillas",
+   "padre": "cara",
+   "triangulos": 120,
+   "de": [
+    "mejilla"
+   ]
+  },
+  {
+   "nombre": "cara_nariz",
+   "padre": "cara",
+   "triangulos": 100,
+   "de": [
+    "nariz"
+   ]
+  },
+  {
+   "nombre": "cesta_m",
+   "padre": "ropa_cesta",
+   "triangulos": 416,
+   "de": [
+    "tabla",
+    "madera",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "chaleco_m",
+   "padre": "ropa_chaleco",
+   "triangulos": 620,
+   "de": [
+    "chaleco",
+    "chaleco"
+   ]
+  },
+  {
+   "nombre": "chaqueta_botones",
+   "padre": "ropa_chaqueta~botones",
+   "triangulos": 108,
+   "de": [
+    "acento"
+   ]
+  },
+  {
+   "nombre": "chaqueta_m",
+   "padre": "ropa_chaqueta",
+   "triangulos": 784,
+   "de": [
+    "abrigo",
+    "abrigo"
+   ]
+  },
+  {
+   "nombre": "codo_d",
+   "padre": "hombro_d"
+  },
+  {
+   "nombre": "codo_i",
+   "padre": "hombro_i"
+  },
+  {
+   "nombre": "cuello",
+   "padre": "cadera",
+   "triangulos": 128,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "cuerpo",
+   "padre": "cadera",
+   "triangulos": 1124,
+   "de": [
+    "jersey"
+   ]
+  },
+  {
+   "nombre": "delantal_m",
+   "padre": "ropa_delantal~cuelga",
+   "triangulos": 176,
+   "de": [
+    "delantal"
+   ]
+  },
+  {
+   "nombre": "falda_corta_m",
+   "padre": "ropa_falda_corta",
+   "triangulos": 240,
+   "de": [
+    "falda"
+   ]
+  },
+  {
+   "nombre": "falda_larga_m",
+   "padre": "ropa_falda_larga",
+   "triangulos": 240,
+   "de": [
+    "falda"
+   ]
+  },
+  {
+   "nombre": "farol_m",
+   "padre": "ropa_farol",
+   "triangulos": 156,
+   "de": [
+    "luz",
+    "hierro"
+   ]
+  },
+  {
+   "nombre": "gafas_esqui_m",
+   "padre": "ropa_gafas_esqui",
+   "triangulos": 472,
+   "de": [
+    "tinta",
+    "naranja",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "gafas_m",
+   "padre": "ropa_gafas",
+   "triangulos": 356,
+   "de": [
+    "montura"
+   ]
+  },
+  {
+   "nombre": "gafas_serrar_m",
+   "padre": "ropa_gafas_serrar",
+   "triangulos": 692,
+   "de": [
+    "tinta",
+    "hielo"
+   ]
+  },
+  {
+   "nombre": "gorro_borla_b",
+   "padre": "ropa_gorro_borla~cuelga",
+   "triangulos": 100,
+   "de": [
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "gorro_borla_m",
+   "padre": "ropa_gorro_borla",
+   "triangulos": 384,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "gorro_lana_m",
+   "padre": "ropa_gorro_lana",
+   "triangulos": 448,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "gorro_orejeras_m",
+   "padre": "ropa_gorro_orejeras",
+   "triangulos": 320,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "hombro_d",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "hombro_i",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "katiuska_d",
+   "padre": "ropa_katiuskas~d",
+   "triangulos": 100,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "katiuska_i",
+   "padre": "ropa_katiuskas~i",
+   "triangulos": 100,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "lena_m",
+   "padre": "ropa_lena",
+   "triangulos": 288,
+   "de": [
+    "tronco",
+    "tabla"
+   ]
+  },
+  {
+   "nombre": "mano_d",
+   "padre": "muneca_d",
+   "triangulos": 148,
+   "de": [
+    "manopla"
+   ]
+  },
+  {
+   "nombre": "mano_i",
+   "padre": "muneca_i",
+   "triangulos": 148,
+   "de": [
+    "manopla"
+   ]
+  },
+  {
+   "nombre": "mochila_m",
+   "padre": "ropa_mochila",
+   "triangulos": 344,
+   "de": [
+    "acento",
+    "tronco",
+    "tinta"
+   ]
+  },
+  {
+   "nombre": "muneca_d",
+   "padre": "codo_d"
+  },
+  {
+   "nombre": "muneca_i",
+   "padre": "codo_i"
+  },
+  {
+   "nombre": "muslo_d",
+   "padre": "n_pequeno"
+  },
+  {
+   "nombre": "muslo_d_m",
+   "padre": "muslo_d",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "muslo_i",
+   "padre": "n_pequeno"
+  },
+  {
+   "nombre": "muslo_i_m",
+   "padre": "muslo_i",
+   "triangulos": 112,
+   "de": [
+    "pantalon"
+   ]
+  },
+  {
+   "nombre": "n_pequeno",
+   "padre": null
+  },
+  {
+   "nombre": "ojos_abiertos",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "ojos_cerrados",
+   "padre": "cara",
+   "triangulos": 216,
+   "de": [
+    "ojo",
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "ojos_enfado",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "ojos_susto",
+   "padre": "cara",
+   "triangulos": 320,
+   "de": [
+    "ojo",
+    "blanco",
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "orejas",
+   "padre": "cabeza",
+   "triangulos": 160,
+   "de": [
+    "carne"
+   ]
+  },
+  {
+   "nombre": "orejera_d",
+   "padre": "ropa_gorro_orejeras~cuelga_d",
+   "triangulos": 156,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "orejera_i",
+   "padre": "ropa_gorro_orejeras~cuelga_i",
+   "triangulos": 156,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "orejeras_m",
+   "padre": "ropa_orejeras",
+   "triangulos": 576,
+   "de": [
+    "vuelta",
+    "gorro"
+   ]
+  },
+  {
+   "nombre": "pala_m",
+   "padre": "ropa_pala",
+   "triangulos": 56,
+   "de": [
+    "madera",
+    "hierro"
+   ]
+  },
+  {
+   "nombre": "panuelo_m",
+   "padre": "ropa_panuelo",
+   "triangulos": 288,
+   "de": [
+    "gorro"
+   ]
+  },
+  {
+   "nombre": "panuelo_pico",
+   "padre": "ropa_panuelo~cuelga",
+   "triangulos": 24,
+   "de": [
+    "gorro"
+   ]
+  },
+  {
+   "nombre": "pelo_calvo_m",
+   "padre": "ropa_pelo_calvo",
+   "triangulos": 224,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_corto_f",
+   "padre": "ropa_pelo_corto",
+   "triangulos": 200,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_corto_m",
+   "padre": "ropa_pelo_corto",
+   "triangulos": 224,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_melena_f",
+   "padre": "ropa_pelo_melena",
+   "triangulos": 100,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_melena_m",
+   "padre": "ropa_pelo_melena",
+   "triangulos": 524,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_mono_b_m",
+   "padre": "ropa_pelo_mono~b",
+   "triangulos": 120,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_mono_f",
+   "padre": "ropa_pelo_mono",
+   "triangulos": 200,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_mono_m",
+   "padre": "ropa_pelo_mono",
+   "triangulos": 224,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_trenzas_f",
+   "padre": "ropa_pelo_trenzas",
+   "triangulos": 200,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pelo_trenzas_m",
+   "padre": "ropa_pelo_trenzas",
+   "triangulos": 224,
+   "de": [
+    "pelo"
+   ]
+  },
+  {
+   "nombre": "pie_d",
+   "padre": "tobillo_d",
+   "triangulos": 144,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "pie_i",
+   "padre": "tobillo_i",
+   "triangulos": 144,
+   "de": [
+    "bota"
+   ]
+  },
+  {
+   "nombre": "prop_banco",
+   "padre": "n_pequeno"
+  },
+  {
+   "nombre": "prop_banco_m",
+   "padre": "prop_banco",
+   "triangulos": 72,
+   "de": [
+    "tabla",
+    "hierro"
+   ]
+  },
+  {
+   "nombre": "prop_bola",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "prop_bola_m",
+   "padre": "prop_bola",
+   "triangulos": 100,
+   "de": [
+    "lana"
+   ]
+  },
+  {
+   "nombre": "rodilla_d",
+   "padre": "muslo_d"
+  },
+  {
+   "nombre": "rodilla_i",
+   "padre": "muslo_i"
+  },
+  {
+   "nombre": "ropa_abrigo",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_abrigo~botones",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_barba",
+   "padre": "cara"
+  },
+  {
+   "nombre": "ropa_baston",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "ropa_bigote",
+   "padre": "cara"
+  },
+  {
+   "nombre": "ropa_boina",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_bufanda",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_bufanda_larga",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_bufanda_larga~cuelga_1",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_bufanda_larga~cuelga_2",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_bufanda~cuelga_1",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_cesta",
+   "padre": "muneca_i"
+  },
+  {
+   "nombre": "ropa_chaleco",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_chaqueta",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_chaqueta~botones",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_delantal~cuelga",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_falda_corta",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_falda_larga",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_farol",
+   "padre": "muneca_i"
+  },
+  {
+   "nombre": "ropa_gafas",
+   "padre": "cara"
+  },
+  {
+   "nombre": "ropa_gafas_esqui",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gafas_serrar",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_borla",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_borla~cuelga",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_lana",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_orejeras",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_orejeras~cuelga_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_gorro_orejeras~cuelga_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_katiuskas~d",
+   "padre": "rodilla_d"
+  },
+  {
+   "nombre": "ropa_katiuskas~i",
+   "padre": "rodilla_i"
+  },
+  {
+   "nombre": "ropa_lena",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_mochila",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_orejeras",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pala",
+   "padre": "muneca_d"
+  },
+  {
+   "nombre": "ropa_panuelo",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_panuelo~cuelga",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_calvo",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_corto",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_melena",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_mono",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_mono~b",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_trenzas",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_trenzas~cuelga_d",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_pelo_trenzas~cuelga_i",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_sombrero",
+   "padre": "cabeza"
+  },
+  {
+   "nombre": "ropa_toquilla",
+   "padre": "cadera"
+  },
+  {
+   "nombre": "ropa_trineo",
+   "padre": "n_pequeno"
+  },
+  {
+   "nombre": "sombrero_m",
+   "padre": "ropa_sombrero",
+   "triangulos": 452,
+   "de": [
+    "gorro",
+    "vuelta"
+   ]
+  },
+  {
+   "nombre": "tobillo_d",
+   "padre": "rodilla_d"
+  },
+  {
+   "nombre": "tobillo_i",
+   "padre": "rodilla_i"
+  },
+  {
+   "nombre": "toquilla_m",
+   "padre": "ropa_toquilla",
+   "triangulos": 248,
+   "de": [
+    "toquilla"
+   ]
+  },
+  {
+   "nombre": "trenza_d",
+   "padre": "ropa_pelo_trenzas~cuelga_d",
+   "triangulos": 304,
+   "de": [
+    "pelo",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "trenza_i",
+   "padre": "ropa_pelo_trenzas~cuelga_i",
+   "triangulos": 304,
+   "de": [
+    "pelo",
+    "acento"
+   ]
+  },
+  {
+   "nombre": "trineo_m",
+   "padre": "ropa_trineo",
+   "triangulos": 172,
+   "de": [
+    "acento",
+    "hierro",
+    "cuerda"
+   ]
+  }
+ ],
+ "rotulo": "Niño pequeño",
+ "grupo": "nino",
+ "edad": "nino",
+ "alto": 1.002,
+ "cabeza": 43.9,
+ "L": 0.3,
+ "R": 0.22,
+ "medidas": {
+  "L": 0.3,
+  "T": 0.28,
+  "A": 0.135,
+  "F": 0.12,
+  "B": 0.25,
+  "H": 0.135,
+  "R": 0.22,
+  "brazo": 0.27,
+  "rp": 0.04,
+  "rb": 0.034,
+  "pie": 0.72,
+  "mano": 0.78,
+  "cuello": 0.015
+ },
+ "pecho": 0,
+ "partes": {
+  "cuerpo": 122644,
+  "barba": 13848,
+  "bigote": 4836,
+  "gafas": 7596,
+  "boina": 4876,
+  "gafas_esqui": 11316,
+  "gafas_serrar": 14564,
+  "gorro_borla": 11616,
+  "gorro_lana": 10164,
+  "gorro_orejeras": 16560,
+  "orejeras": 13100,
+  "panuelo": 7740,
+  "pelo_calvo": 5276,
+  "pelo_corto": 9632,
+  "pelo_melena": 13332,
+  "pelo_mono": 12608,
+  "pelo_trenzas": 21992,
+  "sombrero": 10232,
+  "baston": 4108,
+  "pala": 3100,
+  "cesta": 10444,
+  "farol": 4888,
+  "abrigo": 19692,
+  "bufanda": 6616,
+  "bufanda_larga": 8220,
+  "chaleco": 12408,
+  "chaqueta": 19008,
+  "delantal": 4412,
+  "falda_corta": 5528,
+  "falda_larga": 5528,
+  "lena": 7576,
+  "mochila": 9252,
+  "toquilla": 5708,
+  "katiuskas": 4952,
+  "trineo": 6296
+ }
+}
