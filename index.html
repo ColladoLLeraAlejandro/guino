@@ -32,6 +32,8 @@
 <script src="reparto.js"></script>
 <script src="turno.js"></script>
 <script src="menu.js"></script>
+<script src="perfil.js"></script>
+<script src="pantallas.js"></script>
 <script>
 // Guiño: la consola. Enciende con el encendido que toque (reparto.js) y pasa sin corte al menú (menu.js).
 // En la dirección, para enseñar o probar:
@@ -41,9 +43,12 @@
 //   ?dia=2026-12-25  ?hora=22                         hacer como que es ese día o esa hora (sirve también para las portadas)
 //   ?olvida                                           borrar lo que esta tablet recuerda: vuelve a ser la primera vez
 //   ?prueba (o ?prueba=diario)                        no guardar nada; «diario» hace como que ya lleva días encendiéndose
+//   ?para=Nombre                                      dejar puesto el nombre (y no preguntarlo); se quita de la dirección al
+//                                                     momento. ?para= (vacío): saluda sin nombre y no pregunta.
+// El nombre y los ajustes van en el perfil (perfil.js); la pregunta del nombre y los ajustes, en pantallas.js.
 (function () {
   'use strict';
-  const G = window.Guino, M = window.Menu, R = window.Reparto, TU = window.Turno, CAT = window.GuinoJuegos, FECHAS = window.GuinoFechas || [];
+  const G = window.Guino, M = window.Menu, PF = window.GuinoPerfil, PA = window.GuinoPantallas, R = window.Reparto, TU = window.Turno, CAT = window.GuinoJuegos, FECHAS = window.GuinoFechas || [];
   const q = new URLSearchParams(location.search), GRABAR = q.has('grabar'), PRUEBA = GRABAR || q.has('prueba');
   const cv = document.getElementById('escena'), ctx = cv.getContext('2d'), sonda = document.getElementById('sonda');
   const CLAVE = 'guino.recuerdo', CLAVE_TURNO = 'guino.portadas', SALIDA = 'guino.salida', PAUSA = .45, MEDIA_HORA = 30 * 60e3;
@@ -67,6 +72,18 @@
   function leeRecuerdo() { if (PRUEBA) return enMemoria; try { return localStorage.getItem(CLAVE); } catch (e) { return enMemoria; } }
   function guarda() { enMemoria = JSON.stringify(recuerdo); if (!PRUEBA) try { localStorage.setItem(CLAVE, enMemoria); } catch (e) {} }
   let recuerdo = R.lee(leeRecuerdo());
+
+  // ---------- quien juega: el perfil de este aparato (perfil.js) ----------
+  // Sin nombre guardado, se pregunta al encender (se puede saltar). Con ?prueba no se pregunta ni se guarda nada.
+  let perfiles = PRUEBA ? PF.nuevo() : PF.carga();
+  if (q.has('olvida')) { PF.olvida(); perfiles = PF.nuevo(); }
+  if (q.has('para')) {
+    perfiles = PF.cambia(perfiles, { nombre: q.get('para'), preguntado: true }); guardaPerfil();
+    try { const u = new URL(location.href); u.searchParams.delete('para'); history.replaceState(history.state, '', u.href); } catch (e) {}
+  }
+  function guardaPerfil() { if (!PRUEBA) PF.guarda(perfiles); }
+  const yo = () => PF.activo(perfiles), aj = () => yo().ajustes;
+  const faltaNombre = () => !PRUEBA && !yo().preguntado;
 
   // ¿Vuelve de un juego? (se ha ido hace menos de 3 horas): entonces no se enciende otra vez y las portadas son las de antes.
   let salioHace = Infinity;
@@ -117,7 +134,11 @@
   let fase = 'dormida', eleccion = null, tOcio = 0, tToque = 0, ocToque = 0, retardo = 0, tFuera = 0, destino = null;
   let W = 1, H = 1, dpr = 1, capa = null;
   const nav = () => !!eleccion && eleccion.disfraz === 'navidad';
-  function reparte() { eleccion = R.elige({ ahora: momento(), recuerdo, fechas: FECHAS, juegos: CAT.juegos, forzado: q.get('encendido') }); }
+  function reparte() {
+    eleccion = R.elige({ ahora: momento(), recuerdo, fechas: FECHAS, juegos: CAT.juegos, forzado: q.get('encendido') });
+    // ajuste «Siempre Despierta» (o «Directo al menú»): sin sorpresas. Lazo, cuando llega un juego, y los disfraces, sí.
+    if (aj().encendido !== 'sorpresas' && eleccion.motivo === 'sorpresa') eleccion = { ...eleccion, cand: 'despierta', motivo: 'de diario (ajuste: sin sorpresas)' };
+  }
   function dormir() { reparte(); portadas = turno(false); cargaPortadas(); fase = 'dormida'; tOcio = ahora(); etiqueta(); }
 
   // ---------- el sonido ----------
@@ -125,10 +146,11 @@
   function despiertaAudio() {
     if (GRABAR) return;
     try {
-      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); salida = ac.createGain(); salida.connect(ac.destination); }
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); salida = ac.createGain(); salida.connect(ac.destination); ponVolumen(); }
       if (ac.state !== 'running') ac.resume();
     } catch (e) { console.warn('sin sonido: ' + e); }
   }
+  function ponVolumen() { if (salida) salida.gain.value = PF.AJUSTES.sonido[aj().sonido] ?? 1; }   // ajuste «Sonido»
   function suena(nombre, datos) {
     if (GRABAR) { registro.push({ t: ahora(), nombre, datos }); return; }
     if (!ac || ac.state !== 'running') return;
@@ -147,6 +169,11 @@
   function encender() {
     if (fase !== 'dormida') return;
     despiertaAudio(); retardo = 0;
+    // ajuste «Directo al menú»: el encendido se salta (salvo Lazo, que trae un juego nuevo) y el logotipo va derecho a su esquina
+    if (aj().encendido === 'no' && eleccion.cand !== 'lazo' && !q.get('encendido') && !GRABAR) {
+      ocToque = ahora() - tOcio; tToque = ahora() - G.CAND[eleccion.cand].dur; fase = 'encendido';
+      recuerdo = R.apunta(recuerdo, eleccion, momento(), CAT.juegos); guarda(); return;
+    }
     if (GRABAR) registro.push({ t: ahora(), enc: [eleccion.cand, nav()] });
     else if (ac) try { G.sonido(ac, salida, ac.currentTime + .08, eleccion.cand, nav()); retardo = .08 + (ac.outputLatency || ac.baseLatency || 0); } catch (e) { console.warn('sin sonido: ' + e); }
     ocToque = ahora() - tOcio; tToque = ahora(); fase = 'encendido';
@@ -154,7 +181,7 @@
   }
   function saludo(mo, fecha) {
     const hola = fecha && fecha.saludo ? fecha.saludo : mo.h >= 21 || mo.h < 6 ? 'Buenas noches' : mo.h < 13 ? 'Buenos días' : 'Buenas tardes';
-    return CAT.para ? `${hola}, ${CAT.para}` : hola;
+    const n = yo().nombre; return n ? `${hola}, ${n}` : hola;
   }
   // Al menú: con la llegada desde el encendido, o de vuelta (de un juego, o derecho por la dirección).
   function alMenu(deVuelta, callado) {
@@ -168,7 +195,32 @@
     if (deVuelta) { E.llegada = null; E.tLlegada = t - 9; if (!callado) { E.tVuelta = t; suena('vuelta'); } }
     else { E.tLlegada = t; E.llegada = { cand: eleccion.cand, nav: nav(), t: G.CAND[eleccion.cand].dur + PAUSA, oc: ocToque }; suena('llegada', { n: items.length, sel: E.sel }); }
     etiqueta();
+    if (faltaNombre() && !PA.abierta()) pideNombre(false, () => {});   // al menú sin pasar por el encendido: se pregunta aquí
   }
+
+  // ---------- el nombre y los ajustes (pantallas.js) ----------
+  function pideNombre(desdeAjustes, luego) {
+    PA.nombre({ nombre: yo().nombre, desdeAjustes, suena, alAcabar(v) {
+      if (v === null) { if (!desdeAjustes) perfiles = PF.cambia(perfiles, { preguntado: true }); }
+      else perfiles = PF.cambia(perfiles, { nombre: v, preguntado: true });
+      guardaPerfil(); const mo = momento(); E.saludo = saludo(mo, R.senalada(FECHAS, mo));
+      suena(v === null ? 'vuelta' : 'abre'); pad.ok = true; pad.sel = true; luego();
+    } });
+  }
+  function abreAjustes() {
+    if (fase !== 'menu' || PA.abierta() || juego || E.tEntra != null) return;
+    suena('abre');
+    PA.ajustes({ perfil: yo, suena,
+      alCambiar(a) { perfiles = PF.cambia(perfiles, { ajustes: a }); guardaPerfil(); ponVolumen(); suena('mueve', { i: 1 }); },
+      alNombre() { pideNombre(true, abreAjustes); },
+      alCerrar() { suena('vuelta'); pad.ok = true; pad.sel = true; try { cv.focus({ preventScroll: true }); } catch (e) {} },
+      alOlvidar() {   // empezar de cero en este aparato: solo lo de Guiño; las partidas de los juegos se quedan
+        PF.olvida(); try { localStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE_TURNO); } catch (e) {}
+        location.reload();
+      } });
+  }
+  const ajustesBoton = PA.botonAjustes(abreAjustes);
+
   function etiqueta() {
     const it = items[E.sel];
     cv.setAttribute('aria-label', fase === 'dormida' ? 'Guiño. Toca para encender.' : it.tipo === 'juego' ? `${it.nombre}.${it.linea ? ' ' + it.linea + '.' : ''} Pulsa para jugar.` : it.tipo === 'regalo' ? 'Un regalo. Pulsa para abrirlo.' : 'Un juego por abrir. Aún no ha llegado.');
@@ -298,7 +350,9 @@
 
   // ---------- el teclado ----------
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || juego) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || juego || PA.abierta()) return;
+    if (e.target && e.target.id === 'pg-abre') return;                  // Tab hasta el botón de Ajustes e Intro: lo abre
+    if ((e.key === 'Escape' || e.key === 'o' || e.key === 'O') && fase === 'menu') { e.preventDefault(); abreAjustes(); return; }   // O (o Escape, fuera de pantalla completa): los ajustes
     const k = e.key, ok = k === 'Enter' || k === ' ', izq = k === 'ArrowLeft' || k === 'a', der = k === 'ArrowRight' || k === 'd';
     if (!ok && !izq && !der) return; e.preventDefault(); if (e.repeat && ok) return;
     despiertaAudio(); E.mando = false;
@@ -307,25 +361,35 @@
 
   // ---------- el mando ----------
   // Cruceta o palanca izquierda para moverse; cualquiera de los cuatro botones, o Start, para entrar.
-  let mandoFalso = null; const pad = { dx: 0, rep: 0, ok: false };
+  // En el menú, Select (o «−») abre los ajustes. Con una pantalla abierta (nombre, ajustes), el mando es suyo: cruceta, A y B.
+  let mandoFalso = null; const pad = { dx: 0, rep: 0, ok: false, dy: 0, a: false, b: false, sel: false };
   function leeMando() {
     let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) {}
     if (mandoFalso) pads = [mandoFalso];
-    let dx = 0, ok = false;
+    let dx = 0, dy = 0, ok = false, a = false, bb = false, sel = false;
     for (const p of pads) {
       const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > .5)), ax = p.axes || [];
-      if (p.mapping === 'standard' || p.buttons.length >= 16) { if (b(14)) dx = -1; if (b(15)) dx = 1; }
+      if (p.mapping === 'standard' || p.buttons.length >= 16) { if (b(14)) dx = -1; if (b(15)) dx = 1; if (b(12)) dy = -1; if (b(13)) dy = 1; }
       if (Math.abs(ax[0] || 0) > .6) dx = Math.sign(ax[0]);
+      if (Math.abs(ax[1] || 0) > .6) dy = Math.sign(ax[1]);
       if (p.mapping !== 'standard') {                                     // en algunos mandos la cruceta llega como un eje
         if (ax.length > 6 && Math.abs(ax[6]) > .6 && Math.abs(ax[6]) <= 1) dx = Math.sign(ax[6]);
         if (ax.length > 9) { if (Math.abs(ax[9] - .714) < .08) dx = -1; if (Math.abs(ax[9] + .428) < .08) dx = 1; }
       }
       if (b(0) || b(1) || b(2) || b(3) || b(9)) ok = true;
+      if (b(0) || b(9)) a = true; if (b(1)) bb = true; if (b(8)) sel = true;
     }
-    return { dx, ok };
+    return { dx, dy, ok, a, b: bb, sel };
   }
   function mandoPaso(t) {
     const m = leeMando();
+    if (PA.abierta()) {                                                    // una pantalla encima: flancos para ella
+      const f = { dx: m.dx !== pad.dx ? m.dx : 0, dy: m.dy !== pad.dy ? m.dy : 0, ok: m.a && !pad.a, atras: m.b && !pad.b };
+      if (f.dx || f.dy || f.ok || f.atras) { E.mando = true; PA.mando(f); }
+      Object.assign(pad, { dx: m.dx, dy: m.dy, a: m.a, b: m.b, ok: m.ok, sel: m.sel, rep: Infinity }); return;
+    }
+    if (m.sel && !pad.sel && fase === 'menu') { E.mando = true; abreAjustes(); }
+    pad.sel = m.sel; pad.dy = m.dy; pad.a = m.a; pad.b = m.b;
     if (m.dx !== pad.dx) { pad.dx = m.dx; if (m.dx) { E.mando = true; mover(m.dx); pad.rep = t + .42; } }
     else if (m.dx && t >= pad.rep) { mover(m.dx); pad.rep = t + .2; }
     if (m.ok && !pad.ok) { E.mando = true; if (fase === 'dormida') encender(); else elegir(); }
@@ -350,13 +414,19 @@
   }
   addEventListener('resize', medir); medir();
   function paso() {
+    ajustesBoton.ve(!juego && fase === 'menu' && !PA.abierta() && E.tEntra == null, E.mando);
     if (juego) { puente(juego); return; }                                  // (el juego puede recargarse: el mando, otra vez)
     const t = ahora(); mandoPaso(t);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (fase === 'dormida') G.pinta(ctx, W, H, eleccion.cand, -1, t - tOcio, nav());
     else if (fase === 'encendido') {
       const te = t - tToque - retardo; G.pinta(ctx, W, H, eleccion.cand, te < 0 ? -1 : te, ocToque, nav());
-      if (te >= G.CAND[eleccion.cand].dur + PAUSA) alMenu(false);
+      if (te >= G.CAND[eleccion.cand].dur + PAUSA) {
+        if (faltaNombre()) { fase = 'nombre'; pideNombre(false, () => { fase = 'encendido'; tToque = ahora() - G.CAND[eleccion.cand].dur - PAUSA - retardo; }); }
+        else alMenu(false);
+      }
+    } else if (fase === 'nombre') {                                        // la pregunta del nombre, sobre el final del encendido
+      G.pinta(ctx, W, H, eleccion.cand, G.CAND[eleccion.cand].dur + PAUSA, ocToque, nav());
     } else {
       M.pinta(ctx, W, H, E, t);
       if (fase === 'menu' && E.tEntra != null && t - E.tEntra >= M.DUR.entra) salir();
@@ -391,7 +461,8 @@
   if (vuelveDeJuego) suenaVuelta();
   if (q.get('encendido') === 'no' || vuelveDeJuego) alMenu(true, q.get('encendido') === 'no');   // vuelve de un juego: no se enciende otra vez
   const estado = () => ({ fase, cand: eleccion.cand, disfraz: eleccion.disfraz, motivo: eleccion.motivo, sel: E.sel, id: items[E.sel].id, tipo: items[E.sel].tipo, tipos: items.map(i => i.tipo),
-    mando: E.mando, audio: ac ? ac.state : 'sin crear', destino, recuerdo, portadas: Object.fromEntries(items.filter(it => portadas[it.id]).map(it => [it.id, portadas[it.id].id])),
+    mando: E.mando, audio: ac ? ac.state : 'sin crear', volumen: salida ? salida.gain.value : null, destino, recuerdo,
+    perfil: yo(), saludo: E.saludo, pantalla: (document.getElementById('pg') || {}).dataset?.pantalla || null, ajustes: document.getElementById('pg-abre')?.classList.contains('pg-ve') || false, portadas: Object.fromEntries(items.filter(it => portadas[it.id]).map(it => [it.id, portadas[it.id].id])),
     cargadas: items.map(it => it.img ? it.img.src.split('/').pop() : null), lineas: Object.fromEntries(items.filter(it => it.linea).map(it => [it.id, it.linea])), turno: JSON.parse(memTurno || 'null'), ancho: document.documentElement.scrollWidth, vista: window.innerWidth });
   window.__guino = { estado };
   if (GRABAR) {

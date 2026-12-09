@@ -28,7 +28,6 @@
 // Para añadir una al turno: sacarla con su guion de portadas/hacer y añadirla a `turno` aquí. Nada más.
 (function (global) {
   global.GuinoJuegos = {
-    para: 'Andrea',            // a quién saluda el menú; vacío, saluda sin nombre
     llegaEnvuelto: true,
     juegos: [
       // Marea Mansa va la primera: es su isla y ya juega en ella. Su dirección, tal cual, para que la partida siga donde está.
@@ -46,7 +45,7 @@
           { id: 'nieve', portada: 'portadas/friolera-nieve.jpg' },
           { id: 'tiritando', portada: 'portadas/friolera-tiritando.jpg', cuando: 'frio' },
         ] },
-      // Comisaría: el caso para dos (Andrea y Alejandro), con su portada «Flexo». Va siempre dentro de Guiño: montar.sh lo
+      // Comisaría: el caso para dos, con su portada «Flexo». Va siempre dentro de Guiño: montar.sh lo
       // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
       { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
         dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [] },

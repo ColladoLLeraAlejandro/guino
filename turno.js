@@ -3,7 +3,7 @@
 // Las portadas de cada juego se apuntan en juegos.js (`portada`, la de casa; `turno`, las otras). Aquí solo está la regla.
 //
 // La regla:
-//   1. Cada juego tiene su portada DE CASA, la que sale casi siempre: Andrea reconoce el juego de un vistazo.
+//   1. Cada juego tiene su portada DE CASA, la que sale casi siempre: se reconoce el juego de un vistazo.
 //      Los primeros días (REGLAS.primerosDias) solo sale la de casa.
 //   2. De vez en cuando un juego recibe una VISITA: otra de sus portadas, sin avisar, que se queda unos días
 //      (REGLAS.visitaDias). Entre dos visitas del mismo juego pasan por lo menos REGLAS.casaMin días con la de casa;
