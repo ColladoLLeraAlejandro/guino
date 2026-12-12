@@ -3,7 +3,8 @@
 // Qué guarda: TODO lo que hay en la memoria del navegador para esta dirección (localStorage): el perfil (guino.perfiles), lo que
 // recuerda Guiño (guino.recuerdo, guino.portadas, las cartas leídas…) y las partidas de los juegos que van dentro (terrible.*,
 // friolera-*, comisaria*…), también las de juegos que se añadan mañana, sin tocar este archivo.
-// Marea Mansa juega en su propia dirección (isla-umber.vercel.app): su partida no está aquí, ni se copia ni se toca.
+// Marea Mansa: si va dentro (montar.sh), su copia en la tablet (marea-mansa-*) también entra; su partida de verdad vive en su
+// nube, y al recuperar una copia vieja la isla ve que la nube es más nueva y se la baja. Si va fuera, no está aquí.
 //
 // Cómo sale:
 //   - un archivo, guino-copia-AAAA-MM-DD.json (JSON legible: { formato: 'guino-copia', v: 1, fecha, datos: { clave: texto } });

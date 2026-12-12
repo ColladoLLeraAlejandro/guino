@@ -38,8 +38,10 @@
   global.GuinoJuegos = {
     llegaEnvuelto: true,
     todos: [
-      // Marea Mansa va la primera: es su isla y ya juega en ella. Su dirección, tal cual, para que la partida siga donde está.
+      // Marea Mansa va la primera: es su isla y ya juega en ella. Su partida vive en su nube (isla-umber.vercel.app): dentro
+      // o fuera, es la misma. Montada (montar.sh, MAREA_MANSA=dentro) va en marea-mansa/ y se abre dentro; si no, su dirección.
       { id: 'marea-mansa', nombre: 'Marea Mansa', url: 'https://isla-umber.vercel.app', portada: 'portadas/marea-mansa.jpg', luz: '120,214,232', yaLoTiene: true,
+        vuelta: true, dentro: 'marea-mansa/index.html',
         deCasa: 'isla', turno: [
           { id: 'vecinos', portada: 'portadas/marea-mansa-vecinos.jpg' },
           { id: 'noche', portada: 'portadas/marea-mansa-noche.jpg', cuando: 'noche' },

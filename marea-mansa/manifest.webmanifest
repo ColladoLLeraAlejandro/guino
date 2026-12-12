@@ -1,0 +1,17 @@
+{
+  "name": "Marea Mansa",
+  "short_name": "Marea Mansa",
+  "description": "Una isla tranquila: pesca, bichos, vecinos, decoración y la hora de verdad.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#7cc6ef",
+  "theme_color": "#7cc6ef",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

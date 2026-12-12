@@ -1,0 +1,1 @@
+export{a as abrirPanel}from"./nube-CZacC6bJ.js";
