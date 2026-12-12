@@ -34,6 +34,16 @@
 <script src="menu.js"></script>
 <script src="perfil.js"></script>
 <script src="pantallas.js"></script>
+<script src="nucleo/qrcode.js"></script>
+<script src="nucleo/copia.js"></script>
+<script src="nucleo/llegadas.js"></script>
+<script src="nucleo/cartas.js"></script>
+<script src="nucleo/sinred.js"></script>
+<script src="cromos.js"></script>
+<script src="cromos-lista.js"></script>
+<script src="album.js"></script>
+<script src="noches-datos.js"></script>
+<script src="noches.js"></script>
 <script>
 // Guiño: la consola. Enciende con el encendido que toque (reparto.js) y pasa sin corte al menú (menu.js).
 // En la dirección, para enseñar o probar:
@@ -43,12 +53,15 @@
 //   ?dia=2026-12-25  ?hora=22                         hacer como que es ese día o esa hora (sirve también para las portadas)
 //   ?olvida                                           borrar lo que esta tablet recuerda: vuelve a ser la primera vez
 //   ?prueba (o ?prueba=diario)                        no guardar nada; «diario» hace como que ya lleva días encendiéndose
+//   ?noche=<id>  ?cielo=todas  ?noches             Buenas noches (noches.js): esa constelación, el cielo lleno, o abrirla al llegar al menú
 //   ?para=Nombre                                      dejar puesto el nombre (y no preguntarlo); se quita de la dirección al
 //                                                     momento. ?para= (vacío): saluda sin nombre y no pregunta.
 // El nombre y los ajustes van en el perfil (perfil.js); la pregunta del nombre y los ajustes, en pantallas.js.
 (function () {
   'use strict';
-  const G = window.Guino, M = window.Menu, PF = window.GuinoPerfil, PA = window.GuinoPantallas, R = window.Reparto, TU = window.Turno, CAT = window.GuinoJuegos, FECHAS = window.GuinoFechas || [];
+  const G = window.Guino, M = window.Menu, PF = window.GuinoPerfil, PA = window.GuinoPantallas, NO = window.GuinoNoches, R = window.Reparto, TU = window.Turno,
+    CAT = window.GuinoLlegadas ? window.GuinoLlegadas.aplica(window.GuinoJuegos) : window.GuinoJuegos,   // lo que aún no ha llegado (llega:), como caja cerrada
+    FECHAS = window.GuinoFechas || [];
   const q = new URLSearchParams(location.search), GRABAR = q.has('grabar'), PRUEBA = GRABAR || q.has('prueba');
   const cv = document.getElementById('escena'), ctx = cv.getContext('2d'), sonda = document.getElementById('sonda');
   const CLAVE = 'guino.recuerdo', CLAVE_TURNO = 'guino.portadas', SALIDA = 'guino.salida', PAUSA = .45, MEDIA_HORA = 30 * 60e3;
@@ -104,7 +117,7 @@
   // ---------- los juegos ----------
   // De cada juego se carga solo la portada que toca. Si cambia (al dormirse y despertar otro día), la nueva entra cuando ha cargado.
   const items = CAT.juegos.map(j => ({ id: j.id, nombre: j.nombre || '', url: j.url || null, luz: j.luz || '46,196,182', suyo: !!j.yaLoTiene, vuelta: !!j.vuelta,
-    dentro: j.dentro && (window.GuinoDentro || []).includes(j.id) ? j.dentro : null, ojo: j.ojo || null, linea: '', img: null, src: null, tipo: 'dormido' }));
+    dentro: j.dentro && (window.GuinoDentro || []).includes(j.id) ? j.dentro : null, ojo: j.ojo || null, linea: '', cartel: j.cartel || '', faltan: j.faltan || '', img: null, src: null, tipo: 'dormido' }));
   // La línea de «dónde os quedasteis» que deja el juego (ojo: en juegos.js). Se lee cada vez que se enseña el menú.
   function leeLineas() {
     for (const it of items) {
@@ -139,7 +152,8 @@
     // ajuste «Siempre Despierta» (o «Directo al menú»): sin sorpresas. Lazo, cuando llega un juego, y los disfraces, sí.
     if (aj().encendido !== 'sorpresas' && eleccion.motivo === 'sorpresa') eleccion = { ...eleccion, cand: 'despierta', motivo: 'de diario (ajuste: sin sorpresas)' };
   }
-  function dormir() { reparte(); portadas = turno(false); cargaPortadas(); fase = 'dormida'; tOcio = ahora(); etiqueta(); }
+  function dormir() { reparte(); portadas = turno(false); cargaPortadas(); fase = 'dormida'; tOcio = ahora(); etiqueta();
+    if (window.GuinoSinRed) window.GuinoSinRed.alDormir(); }   // dormida: buen momento para poner una versión nueva ya guardada (nucleo/sinred.js)
 
   // ---------- el sonido ----------
   let ac = null, salida = null, kit = null; const registro = [];
@@ -196,6 +210,8 @@
     else { E.tLlegada = t; E.llegada = { cand: eleccion.cand, nav: nav(), t: G.CAND[eleccion.cand].dur + PAUSA, oc: ocToque }; suena('llegada', { n: items.length, sel: E.sel }); }
     etiqueta();
     if (faltaNombre() && !PA.abierta()) pideNombre(false, () => {});   // al menú sin pasar por el encendido: se pregunta aquí
+    else if (q.has('noches')) setTimeout(abreNoches, deVuelta ? 400 : 1500);
+    album.alMenu(deVuelta);                                              // cromos nuevos: se celebran en cuanto el menú esté quieto
   }
 
   // ---------- el nombre y los ajustes (pantallas.js) ----------
@@ -220,10 +236,24 @@
       } });
   }
   const ajustesBoton = PA.botonAjustes(abreAjustes);
+  // El álbum de cromos (album.js): botón abajo a la izquierda; flecha abajo o C; cruceta abajo del mando.
+  const album = window.GuinoAlbum.monta({ suena, libre: () => fase === 'menu' && !PA.abierta() && !NO.abierta() && !juego && E.tEntra == null,
+    alCerrar() { suena('vuelta'); pad.ok = true; pad.sel = true; pad.dy = 1; try { cv.focus({ preventScroll: true }); } catch (e) {} } });
+
+  // ---------- Buenas noches (noches.js): la luna del menú, solo de noche ----------
+  const deNoche = () => NO.deNoche(momento().h);
+  function abreNoches() {
+    if (fase !== 'menu' || PA.abierta() || NO.abierta() || juego || E.tEntra != null || !deNoche()) return;
+    suena('abre');
+    NO.abre({ momento, fechas: FECHAS, nieve: E.navidad, guardar: !PRUEBA, forzada: q.get('noche'), cielo: q.get('cielo'), mando: E.mando,
+      audio: () => (ac && ac.state === 'running' ? { ac, salida } : null),
+      alCerrar() { pad.ok = true; pad.dy = leeMando().dy; try { cv.focus({ preventScroll: true }); } catch (e) {} } });
+  }
+  const lunaBoton = NO.boton(() => { despiertaAudio(); abreNoches(); });
 
   function etiqueta() {
     const it = items[E.sel];
-    cv.setAttribute('aria-label', fase === 'dormida' ? 'Guiño. Toca para encender.' : it.tipo === 'juego' ? `${it.nombre}.${it.linea ? ' ' + it.linea + '.' : ''} Pulsa para jugar.` : it.tipo === 'regalo' ? 'Un regalo. Pulsa para abrirlo.' : 'Un juego por abrir. Aún no ha llegado.');
+    cv.setAttribute('aria-label', fase === 'dormida' ? 'Guiño. Toca para encender.' : it.tipo === 'juego' ? `${it.nombre}.${it.linea ? ' ' + it.linea + '.' : ''} Pulsa para jugar.` : it.tipo === 'regalo' ? 'Un regalo. Pulsa para abrirlo.' : 'Un juego por abrir. ' + (it.cartel ? `${it.cartel} (${it.faltan}).` : 'Aún no ha llegado.'));
   }
 
   // ---------- lo que se puede hacer en el menú ----------
@@ -350,9 +380,11 @@
 
   // ---------- el teclado ----------
   addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey || juego || PA.abierta()) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || juego || PA.abierta() || NO.abierta()) return;
     if (e.target && e.target.id === 'pg-abre') return;                  // Tab hasta el botón de Ajustes e Intro: lo abre
     if ((e.key === 'Escape' || e.key === 'o' || e.key === 'O') && fase === 'menu') { e.preventDefault(); abreAjustes(); return; }   // O (o Escape, fuera de pantalla completa): los ajustes
+    if ((e.key === 'ArrowDown' || e.key === 'c' || e.key === 'C') && fase === 'menu') { e.preventDefault(); E.mando = false; album.abre(); return; }   // el álbum de cromos
+    if ((e.key === 'ArrowUp' || e.key === 'n' || e.key === 'N') && fase === 'menu' && deNoche()) { e.preventDefault(); despiertaAudio(); E.mando = false; abreNoches(); return; }   // flecha arriba o N: Buenas noches
     const k = e.key, ok = k === 'Enter' || k === ' ', izq = k === 'ArrowLeft' || k === 'a', der = k === 'ArrowRight' || k === 'd';
     if (!ok && !izq && !der) return; e.preventDefault(); if (e.repeat && ok) return;
     despiertaAudio(); E.mando = false;
@@ -383,12 +415,14 @@
   }
   function mandoPaso(t) {
     const m = leeMando();
-    if (PA.abierta()) {                                                    // una pantalla encima: flancos para ella
+    if (PA.abierta() || NO.abierta()) {                                    // una pantalla encima: flancos para ella
       const f = { dx: m.dx !== pad.dx ? m.dx : 0, dy: m.dy !== pad.dy ? m.dy : 0, ok: m.a && !pad.a, atras: m.b && !pad.b };
-      if (f.dx || f.dy || f.ok || f.atras) { E.mando = true; PA.mando(f); }
+      if (f.dx || f.dy || f.ok || f.atras) { E.mando = true; (NO.abierta() ? NO : PA).mando(f); }
       Object.assign(pad, { dx: m.dx, dy: m.dy, a: m.a, b: m.b, ok: m.ok, sel: m.sel, rep: Infinity }); return;
     }
     if (m.sel && !pad.sel && fase === 'menu') { E.mando = true; abreAjustes(); }
+    if (m.dy > 0 && pad.dy <= 0 && fase === 'menu') { E.mando = true; album.abre(true); }   // cruceta abajo: el álbum de cromos
+    if (m.dy < 0 && pad.dy >= 0 && fase === 'menu' && deNoche()) { E.mando = true; pad.dy = m.dy; abreNoches(); return; }   // cruceta arriba: Buenas noches
     pad.sel = m.sel; pad.dy = m.dy; pad.a = m.a; pad.b = m.b;
     if (m.dx !== pad.dx) { pad.dx = m.dx; if (m.dx) { E.mando = true; mover(m.dx); pad.rep = t + .42; } }
     else if (m.dx && t >= pad.rep) { mover(m.dx); pad.rep = t + .2; }
@@ -414,9 +448,13 @@
   }
   addEventListener('resize', medir); medir();
   function paso() {
-    ajustesBoton.ve(!juego && fase === 'menu' && !PA.abierta() && E.tEntra == null, E.mando);
+    ajustesBoton.ve(!juego && fase === 'menu' && !PA.abierta() && !NO.abierta() && E.tEntra == null, E.mando);
+    album.ve(!juego && fase === 'menu' && !PA.abierta() && !NO.abierta() && E.tEntra == null, E.mando);
+    const mo = momento(); lunaBoton.ve(!juego && fase === 'menu' && !PA.abierta() && !NO.abierta() && E.tEntra == null && NO.deNoche(mo.h) && ahora() - E.tLlegada > 1.3,
+      E.mando, NO.pendiente(mo, FECHAS, !PRUEBA), new Date(mo.a, mo.m - 1, mo.d, 22));
     if (juego) { puente(juego); return; }                                  // (el juego puede recargarse: el mando, otra vez)
     const t = ahora(); mandoPaso(t);
+    if (NO.abierta()) return;                                              // Buenas noches tapa el menú: no se pinta
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (fase === 'dormida') G.pinta(ctx, W, H, eleccion.cand, -1, t - tOcio, nav());
     else if (fase === 'encendido') {
@@ -464,7 +502,7 @@
     mando: E.mando, audio: ac ? ac.state : 'sin crear', volumen: salida ? salida.gain.value : null, destino, recuerdo,
     perfil: yo(), saludo: E.saludo, pantalla: (document.getElementById('pg') || {}).dataset?.pantalla || null, ajustes: document.getElementById('pg-abre')?.classList.contains('pg-ve') || false, portadas: Object.fromEntries(items.filter(it => portadas[it.id]).map(it => [it.id, portadas[it.id].id])),
     cargadas: items.map(it => it.img ? it.img.src.split('/').pop() : null), lineas: Object.fromEntries(items.filter(it => it.linea).map(it => [it.id, it.linea])), turno: JSON.parse(memTurno || 'null'), ancho: document.documentElement.scrollWidth, vista: window.innerWidth });
-  window.__guino = { estado };
+  window.__guino = { estado, noches: () => NO.estado(), abreNoches };
   if (GRABAR) {
     Object.assign(window.__guino, {
       listo: () => Promise.all(cargas), disp: () => M.disp(W, H, E.margen), registro,

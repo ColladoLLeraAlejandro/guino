@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#05090b">
+<!-- Nada sale de esta dirección: el emulador no pide nada fuera (ni comprobar versiones ni núcleos de otro sitio). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' data: blob:; font-src 'self' data:">
+<title>Guiño · DS</title>
+<link rel="stylesheet" href="jugar.css">
+</head>
+<body>
+<div id="pantallas"><div id="juego"></div></div>
+<div id="mandos">
+  <div class="lado izq">
+    <button class="hombro" data-b="10">L</button>
+    <div class="cruz">
+      <button data-b="4" class="ar"></button><button data-b="6" class="iz"></button><span class="centro"></span><button data-b="7" class="de"></button><button data-b="5" class="ab"></button>
+    </div>
+  </div>
+  <div class="medio">
+    <button id="volver" aria-label="Volver a la estantería"><span></span><span></span></button>
+    <div><button class="pastilla" data-b="2">Select</button><button class="pastilla" data-b="3">Start</button></div>
+  </div>
+  <div class="lado der">
+    <button class="hombro" data-b="11">R</button>
+    <div class="caras">
+      <button data-b="9" class="ar">X</button><button data-b="1" class="iz">Y</button><button data-b="8" class="de">A</button><button data-b="0" class="ab">B</button>
+    </div>
+  </div>
+</div>
+<div id="pausa" hidden>
+  <div class="caja">
+    <p>¿Qué hacemos?</p>
+    <button id="seguir">Seguir jugando</button>
+    <button id="salir">Volver a la estantería</button>
+  </div>
+</div>
+<div id="carga"><div class="aros"><i></i><i></i></div><p id="cargaTxt">Abriendo el juego…</p></div>
+<script src="biblio.js"></script>
+<script src="jugar.js"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@
 (function (global) {
   'use strict';
   const CLAVE = 'guino.perfiles';
-  const OLVIDABLES = { local: ['guino.perfiles', 'guino.recuerdo', 'guino.portadas'], sesion: ['guino.salida'] };
+  const OLVIDABLES = { local: ['guino.perfiles', 'guino.recuerdo', 'guino.portadas', 'guino.cartas'], sesion: ['guino.salida'] };
   const AJUSTES = {
     sonido: { alto: 1, bajo: .4, no: 0 },
     encendido: ['sorpresas', 'tranquilo', 'no'],

@@ -1,0 +1,62 @@
+/* Guiño DS: la pantalla de juego. Las dos pantallas de la DS arriba y los botones debajo, con los colores de Guiño.
+   En horizontal, las pantallas una al lado de la otra; en vertical, una encima de otra (lo cambia jugar.js). */
+:root { --turq: #2ec4b6; --turqOsc: #1e9f93; --crema: #f6ecd9; --noche: #0a1e26; --alto: 60vh; --t: min(11vmin, 92px, 9.6vw); }
+html, body { margin: 0; height: 100%; background: #05090b; overflow: hidden; overscroll-behavior: none; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif; color: var(--crema);
+  background: radial-gradient(ellipse at 50% 110%, #12333f, #05090b 70%); }
+#pantallas { position: fixed; left: env(safe-area-inset-left); right: env(safe-area-inset-right); top: env(safe-area-inset-top); height: var(--alto); }
+#juego { width: 100%; height: 100%; }
+/* lo que EmulatorJS pone encima y aquí no hace falta: su barra, su botón de empezar, sus mandos en pantalla */
+.ejs_menu_bar, .ejs_virtualGamepad_parent, .ejs_start_button, .ejs_menu_button { display: none !important; }
+#juego .ejs_parent, #juego .ejs_canvas_parent { background: transparent !important; }
+
+#mandos { position: fixed; left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom);
+  top: calc(var(--alto) + env(safe-area-inset-top)); display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vmin 2vmin; box-sizing: border-box; pointer-events: none; min-height: calc(var(--t) * 3.3); }
+#mandos button { pointer-events: auto; touch-action: none; font: inherit; font-weight: 800; color: var(--crema); cursor: pointer;
+  background: rgba(246, 236, 217, .08); border: max(3px, .5vmin) solid var(--turq); border-radius: 50%; padding: 0;
+  box-shadow: 0 .6vmin 1.6vmin rgba(0, 0, 0, .45); transition: background .06s, transform .06s; }
+#mandos button.pulsado { background: var(--turq); color: var(--noche); transform: scale(.94); }
+.lado { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.6vmin; }
+.hombro { width: calc(var(--t) * 1.7); height: calc(var(--t) * .7); border-radius: 999px !important; font-size: calc(var(--t) * .34); }
+.cruz, .caras { position: relative; width: calc(var(--t) * 2.9); height: calc(var(--t) * 2.9); }
+.cruz button, .caras button, .cruz .centro { position: absolute; width: var(--t); height: var(--t); font-size: calc(var(--t) * .42); }
+.cruz button { border-radius: 26% !important; }
+.cruz .centro { left: calc(var(--t) * .95); top: calc(var(--t) * .95); background: rgba(46, 196, 182, .18); border-radius: 20%; }
+.ar { left: calc(var(--t) * .95); top: 0; } .ab { left: calc(var(--t) * .95); bottom: 0; }
+.iz { left: 0; top: calc(var(--t) * .95); } .de { right: 0; top: calc(var(--t) * .95); }
+.cruz .ar::after, .cruz .ab::after, .cruz .iz::after, .cruz .de::after { content: ''; position: absolute; inset: 0; margin: auto; width: 0; height: 0;
+  border: calc(var(--t) * .16) solid transparent; }
+.cruz .ar::after { border-bottom-color: var(--crema); border-top-width: 0; } .cruz .ab::after { border-top-color: var(--crema); border-bottom-width: 0; }
+.cruz .iz::after { border-right-color: var(--crema); border-left-width: 0; } .cruz .de::after { border-left-color: var(--crema); border-right-width: 0; }
+.medio { display: flex; flex-direction: column; align-items: center; gap: 2.4vmin; }
+.medio > div { display: flex; gap: 2vmin; }
+.pastilla { width: calc(var(--t) * 1.45); height: calc(var(--t) * .52); border-radius: 999px !important; font-size: calc(var(--t) * .24); }
+/* Volver: los dos aros de Guiño */
+#volver { width: calc(var(--t) * 1.45); height: calc(var(--t) * .78); border-radius: 999px !important; display: flex; align-items: center; justify-content: center; gap: 12%;
+  background: rgba(10, 30, 38, .7) !important; }
+#volver span { width: 30%; aspect-ratio: 1; border: max(3px, .55vmin) solid var(--crema); border-radius: 50%; box-sizing: border-box; }
+
+/* Sin sitio debajo (un móvil en horizontal): los botones van encima de las pantallas, a los lados y más transparentes */
+body.encima #mandos { top: auto; height: 100%; align-items: flex-end; }
+body.encima #mandos button { background: rgba(10, 30, 38, .25); opacity: .7; }
+body.encima #mandos button.pulsado { background: var(--turq); opacity: .9; }
+
+#pausa { position: fixed; inset: 0; background: rgba(5, 12, 16, .72); display: flex; align-items: center; justify-content: center; z-index: 30; }
+#pausa[hidden] { display: none; }
+#pausa .caja { background: var(--crema); color: #0f3540; border-radius: 4vmin; padding: 4vmin 5vmin; display: flex; flex-direction: column; gap: 2.2vmin; min-width: min(70vw, 420px);
+  box-shadow: 0 2vmin 6vmin rgba(0, 0, 0, .5); }
+#pausa p { margin: 0 0 1vmin; font-size: clamp(20px, 4vmin, 34px); font-weight: 800; text-align: center; }
+#pausa button { font: inherit; font-weight: 800; font-size: clamp(17px, 3vmin, 26px); padding: .7em 1em; border-radius: 999px; border: .5vmin solid var(--turqOsc);
+  background: transparent; color: #0f3540; cursor: pointer; }
+#pausa button.foco, #pausa button:focus-visible { background: var(--turq); border-color: var(--turq); outline: none; }
+
+#carga { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; background: #05090b; z-index: 20;
+  transition: opacity .4s; }
+#carga.fuera { opacity: 0; pointer-events: none; }
+#carga p { margin: 0; font-weight: 700; font-size: clamp(16px, 3vmin, 26px); opacity: .8; text-align: center; padding: 0 6vw; }
+#carga .aros { display: flex; gap: 2.2vmin; }
+#carga .aros i { width: 4.5vmin; height: 4.5vmin; border: 1.1vmin solid var(--turq); border-radius: 50%; animation: parpadeo 1.2s infinite ease-in-out; }
+#carga .aros i + i { animation-delay: .4s; }
+@keyframes parpadeo { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.15); } }

@@ -31,7 +31,8 @@
     const rl = clamp(u * .026, 9.5, 19);                              // radio de los aros del logotipo en su esquina
     const logo = v ? { x: cx, y: sup + rl * 1.3 } : { x: izq + rl * 2.6, y: sup + rl * 1.3 };
     const sal = clamp(u * .034, 13, 24);
-    const saludo = v ? { x: cx, y: logo.y + rl * 2.85 + sal * 1.7, al: 'center' } : { x: w - der, y: logo.y + rl * .3, al: 'right' };
+    const saludo = v ? { x: cx, y: logo.y + rl * 1.3 + sal * 1.5, al: 'center' }   // (sin la palabra bajo los aros: el saludo sube a su sitio)
+      : { x: w - der, y: logo.y + rl * .3, al: 'right' };
     return { v, u, R, cx, cy, D1: v ? R * 1.5 : R * 1.78, D2: R * .95, rl, logo, sal, saludo, letra: R * .3, yNombre: cy + R * 1.4, yPuntos: h - inf - u * .03 };
   }
 
@@ -243,6 +244,16 @@
       const yN = it.linea ? lineaEn(L).nombre : L.yNombre;
       texto(ctx, it.nombre, L.cx + (i - pos) * L.R * .6 + topeX, yN, L.letra, al);
       if (it.linea) texto(ctx, it.linea, L.cx + (i - pos) * L.R * .6 + topeX, lineaEn(L).linea, L.letra * .4, al * .78, { peso: 600, sombra: .45 });
+    });
+
+    // Lo próximo que llega (llega: en juegos.js): debajo de la caja cerrada, la fecha y cuánto falta.
+    E.items.forEach((it, i) => {
+      if (it.tipo !== 'dormido' || !it.cartel) return;
+      let al = clamp(1 - Math.abs(i - pos) * 2.4) * tramo(ll, .95, 1.3); if (te >= 0) al *= sale;
+      if (al <= 0) return;
+      const x = L.cx + (i - pos) * L.R * .6 + topeX;
+      texto(ctx, it.cartel, x, lineaEn(L).nombre, L.letra * .62, al * .92);
+      if (it.faltan) texto(ctx, it.faltan, x, lineaEn(L).linea, L.letra * .4, al * .7, { peso: 600, sombra: .45 });
     });
 
     // Los puntos: cuántos hay y por cuál vas. Hueco, el que aún no ha llegado.

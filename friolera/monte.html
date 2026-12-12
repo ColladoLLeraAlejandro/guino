@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#e4ecee" />
     <title>Friolera</title>
-    <script type="module" crossorigin src="./assets/pagina-Jaa6VYix.js"></script>
+    <script type="module" crossorigin src="./assets/pagina-BnNCDyiH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/mundo-sonido-CTzuqwE2.js">
-    <link rel="stylesheet" crossorigin href="./assets/pagina-D4mkxGSR.css">
+    <link rel="stylesheet" crossorigin href="./assets/pagina-B8r70DLN.css">
   </head>
   <body>
     <canvas id="lienzo"></canvas>
@@ -23,6 +23,10 @@
       <h1 class="portada-titulo"><span style="--k:0">F</span><span style="--k:1">r</span><span style="--k:2">i</span><span style="--k:3">o</span><span style="--k:4">l</span><span style="--k:5">e</span><span style="--k:6">r</span><span style="--k:7">a</span></h1>
       <div class="portada-carga"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i></div>
     </div>
+    <!-- («friolera-entrega») en la versión compilada (la que va en Guiño) la dirección no lleva atajos de prueba
+         (?semilla, ?manual, ?nuevo, ?farol…): se quitan antes de que el juego la lea. Vite cambia true al compilar;
+         con «npm run dev» y en las pruebas siguen valiendo. -->
+    <script>if ('true' === 'true' && location.search) history.replaceState(history.state, '', location.pathname + location.hash);</script>
     <script>if (/[?&](semilla|manual|sinportada)\b/.test(location.search)) document.getElementById('portada').remove();</script>
   </body>
 </html>

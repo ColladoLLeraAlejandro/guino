@@ -74,7 +74,7 @@
     ponEstilo(); cierra();
     capa = doc.createElement('div'); capa.id = 'pg'; capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true');
     if (enMando) capa.classList.add('pg-mando');
-    capa.dataset.pantalla = o.cual || ''; capa.innerHTML = `<div class="pg-caja${o.cual === 'ajustes' ? ' pg-ancha' : ''}">${html}</div>`; doc.body.appendChild(capa);
+    capa.dataset.pantalla = o.cual || ''; capa.innerHTML = `<div class="pg-caja${o.cual === 'ajustes' || o.ancha ? ' pg-ancha' : ''}">${html}</div>`; doc.body.appendChild(capa);
     ops = o; atras = o.atras || null;
     capa.addEventListener('pointerdown', () => { if (enMando) { enMando = false; capa.classList.remove('pg-mando'); quitaFoco(); } }, true);
     return capa;
@@ -185,6 +185,7 @@
         <div class="pg-fila"><span class="pg-et">Tu nombre</span><div><span class="pg-valor">${p.nombre ? esc(p.nombre) : '<span style="opacity:.5">sin nombre</span>'}</span><button class="pg-b" data-que="nombre">Cambiar</button></div></div>
         <div class="pg-fila"><span class="pg-et">Sonido</span>${grupo('sonido')}</div>
         <div class="pg-fila"><span class="pg-et">Al encender</span>${grupo('encendido')}</div>
+        ${EXTRAS.map(x => `<div class="pg-fila"><span class="pg-et">${esc(x.et)}</span><div><button class="pg-b" data-extra="${esc(x.id)}">${esc(x.boton)}</button></div></div>`).join('')}
       </div>
       <div class="pg-botones">
         <button class="pg-b pg-si" data-que="volver" data-primero="1">Volver al menú</button>
@@ -195,6 +196,7 @@
     c.querySelector('[data-que="volver"]').addEventListener('click', () => { cierra(); o.alCerrar(); });
     c.querySelector('[data-que="nombre"]').addEventListener('click', () => o.alNombre());
     c.querySelector('[data-que="cero"]').addEventListener('click', () => confirma(o));
+    c.querySelectorAll('[data-extra]').forEach(b => b.addEventListener('click', () => { const x = EXTRAS.find(e => e.id === b.dataset.extra); if (x) x.abre(() => ajustes(o), o.suena); }));
     c.querySelectorAll('[data-ajuste]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.ajuste, v = b.dataset.valor;
       c.querySelectorAll(`[data-ajuste="${k}"]`).forEach(x => { const si = x === b; x.classList.toggle('pg-si', si); x.setAttribute('aria-checked', si); });
@@ -207,7 +209,7 @@
   function confirma(o) {
     const c = abre(`${ARO}
       <div class="pg-titulo">¿Empezar de cero?</div>
-      <p class="pg-sub" style="opacity:.85">Guiño olvidará en este dispositivo tu nombre, los ajustes y qué juegos has abierto,
+      <p class="pg-sub" style="opacity:.85">Guiño olvidará en este dispositivo tu nombre, los ajustes, qué juegos has abierto y qué cartas has leído,
         y se encenderá como la primera vez.<br><b>Las partidas de los juegos no se borran.</b></p>
       <div class="pg-botones">
         <button class="pg-b pg-si" data-que="no" data-primero="1">No, volver</button>
@@ -221,6 +223,12 @@
     return c;
   }
 
+  // ---------- filas de más en los ajustes, que ponen otros archivos (copia.js, …) ----------
+  // extra({ id, et: 'Copia de seguridad', boton: 'Abrir', abre(vuelve, suena) }): la fila sale en Ajustes; al pulsar, abre(vuelve, suena) abre su
+  // pantalla con GuinoPantallas.abre(html, { cual, suena, atras: vuelve }) y vuelve() regresa a los ajustes. Llega también suena (los sonidos del menú).
+  const EXTRAS = [];
+  function extra(x) { const i = EXTRAS.findIndex(e => e.id === x.id); if (i >= 0) EXTRAS[i] = x; else EXTRAS.push(x); }
+
   // ---------- el botón que abre los ajustes desde el menú ----------
   let boton = null;
   function botonAjustes(alPulsar) {
@@ -233,5 +241,7 @@
     return { ve(si, mando) { boton.classList.toggle('pg-ve', !!si); boton.classList.toggle('pg-mando', !!mando); } };
   }
 
-  global.GuinoPantallas = { abierta, nombre, ajustes, mando, cierra, botonAjustes, enMando: () => enMando };
+  global.GuinoPantallas = { abierta, nombre, ajustes, mando, cierra, botonAjustes, enMando: () => enMando,
+    // para las pantallas de otros archivos: abrir y cerrar con el mismo aspecto, el foco del mando, y su fila en Ajustes
+    abre, enfoca, quitaFoco, esc, ARO, COL, FUENTE, extra };
 })(typeof window !== 'undefined' ? window : globalThis);

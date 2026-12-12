@@ -1,0 +1,13 @@
+{
+  "cartas": [
+    {
+      "id": "ejemplo",
+      "desde": "2026-12-01",
+      "borrador": true,
+      "titulo": "Una carta de ejemplo",
+      "texto": "Así se ve una carta en Guiño.\nPuede llevar una nota, un dibujo o una foto, o las tres cosas.\nCuando la lees, se guarda en el cajón para releerla.",
+      "imagen": "cartas/ejemplo.svg",
+      "firma": "Guiño"
+    }
+  ]
+}

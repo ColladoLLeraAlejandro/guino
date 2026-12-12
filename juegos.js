@@ -20,7 +20,15 @@
 //             dónde os quedasteis, p. ej. «Expediente abierto · capítulo 2 de 4». Guiño la lee al enseñar el menú y la pone
 //             debajo del nombre. El juego la escribe (texto, o { texto }); si no hay nada, no sale nada.
 //
+//   llega:    'AAAA-MM-DD': hasta ese día sale como caja cerrada (sin portada ni nombre) con la fecha y lo que falta debajo
+//             («Llega el 6 de enero · faltan 25 días»). Ese día, si tiene url, aparece envuelto y con Lazo, como cualquier juego
+//             nuevo. Sin url, la caja se queda cerrada. La regla, en nucleo/llegadas.js.
+//
 //   yaLoTiene: true si es un juego que ella ya tenía antes de la consola. No llega envuelto ni trae Lazo: está abierto desde el primer día.
+//
+//   oculto:   true para guardar una ficha sin que se vea: no sale en el menú, ni en el álbum, ni la anuncia nadie. Para sacarla,
+//             se borra `oculto: true` de su ficha y se vuelve a montar y publicar. Para mirar las ocultas sin tocar nada, abrir
+//             Guiño con ?ocultos en la dirección (no deja huella). Todas las fichas, ocultas o no, están en GuinoJuegos.todos.
 //
 // Un juego con url que la tablet no ha visto nunca llega envuelto: la consola enciende con Lazo y se desenvuelve al tocarlo.
 // Si se prefiere que lleguen ya abiertos, con la portada a la vista: llegaEnvuelto: false.
@@ -29,7 +37,7 @@
 (function (global) {
   global.GuinoJuegos = {
     llegaEnvuelto: true,
-    juegos: [
+    todos: [
       // Marea Mansa va la primera: es su isla y ya juega en ella. Su dirección, tal cual, para que la partida siga donde está.
       { id: 'marea-mansa', nombre: 'Marea Mansa', url: 'https://isla-umber.vercel.app', portada: 'portadas/marea-mansa.jpg', luz: '120,214,232', yaLoTiene: true,
         deCasa: 'isla', turno: [
@@ -49,7 +57,16 @@
       // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
       { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
         dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [] },
-      { id: 'por-abrir-1' },
+      // Ejemplo de lo próximo que llega, oculto. Para usarlo: pon aquí el juego (nombre, url, portada…), la fecha en `llega` y
+      // quita `oculto: true`. Hasta ese día sale como caja cerrada con la fecha; ese día llega envuelto, con Lazo.
+      { id: 'por-abrir-1', llega: '2027-01-06', oculto: true },
+      // La estantería DS: otra estantería (ds/index.html) con los juegos de DS cargados en la tablet. Oculta hasta que haya juegos
+      // sacados de cartuchos vuestros: para sacarla, quita `oculto: true`, monta y publica (cómo cargar juegos: informes/ds.md).
+      { id: 'ds', nombre: 'DS', url: 'ds/index.html', portada: 'portadas/ds.jpg', luz: '46,196,182', yaLoTiene: true, vuelta: true,
+        dentro: 'ds/index.html', deCasa: 'ds', turno: [], oculto: true },
     ],
   };
+  // Lo que se ve: todas menos las ocultas (con ?ocultos en la dirección, todas).
+  let verOcultas = false; try { verOcultas = new URLSearchParams(global.location.search).has('ocultos'); } catch (e) {}
+  global.GuinoJuegos.juegos = global.GuinoJuegos.todos.filter(j => verOcultas || !j.oculto);
 })(typeof window !== 'undefined' ? window : globalThis);

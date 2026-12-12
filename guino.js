@@ -56,8 +56,12 @@
   }
 
   // ---------- la palabra «Guiño», de un solo trazo, del mismo grosor que los aros ----------
+  // Fuera (Alejandro, 12-12: «no sé ni si hace falta ponerlo»): ni en el encendido ni en la esquina del menú.
+  // Los aros, sus animaciones y el sonido no cambian. Para volver a ponerla: PALABRA = true.
+  const PALABRA = false;
   const LET = [0, 1.76, 2.9, 3.26, 4.36], ANCHO = 5.36, CENTRO = [[.7, -.7], [.39, -.5], [0, -.6], [.39, -.5], [.5, -.5]];
   function letras(ctx, cx, base, X, color, est) {
+    if (!PALABRA) return;
     ctx.save(); ctx.translate(cx - ANCHO * X / 2, base); ctx.scale(X, X);
     ctx.lineWidth = .25; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = color; ctx.fillStyle = color;
     for (let i = 0; i < 5; i++) {
@@ -557,6 +561,6 @@
   }
 
   // Las piezas sueltas, para que el menú (menu.js) dibuje y suene con lo mismo que el encendido.
-  const piezas = { aro, ycurva, guinar, letras, gorroNieve, papel, cinta, redondo, halo, radial, escala, caja, wav64, azar, mezcla, FUENTE };
+  const piezas = { PALABRA, aro, ycurva, guinar, letras, gorroNieve, papel, cinta, redondo, halo, radial, escala, caja, wav64, azar, mezcla, FUENTE };
   global.Guino = { CAND, ORDEN, COL, VOL, medidas, pinta, sonido, pintaClip, durClip, toqueClip, wavClip, carta, piezas };
 })(typeof window !== 'undefined' ? window : globalThis);
