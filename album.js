@@ -14,6 +14,8 @@
   const doc = global.document, C = global.GuinoCromos, PA = global.GuinoPantallas;
   const LISTA = global.GuinoCromosLista || {};
   const JUEGOS = ((global.GuinoJuegos && global.GuinoJuegos.juegos) || []).filter(j => LISTA[j.id] && LISTA[j.id].length);
+  // Lo que cuenta y se celebra: solo los juegos que se ven (los ocultos de juegos.js, no). Lo guardado no se toca.
+  const VISTA = Object.fromEntries(JUEGOS.map(j => [j.id, LISTA[j.id]]));
   const COL = { turq: '#2ec4b6', turqClaro: '#8be8dc', crema: '#f6ecd9', tinta: '#06302c', oro: '#ffd166' };
   const FUENTE = 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif';
   const q = new URLSearchParams(global.location ? global.location.search : '');
@@ -25,7 +27,7 @@
   if (DE_MUESTRA) {
     let d = C.nuevo(), n = 0; const t0 = Date.UTC(2026, 11, 20, 18);
     for (const j of JUEGOS) LISTA[j.id].forEach((c, i) => { if (DE_MUESTRA === 'todos' || (i * 7 + j.id.length) % 3 !== 0) d = C.da(d, j.id, c.id, t0 + (n++) * 36e5); });
-    d = C.marcaVistos(d, C.nuevos(d, LISTA));
+    d = C.marcaVistos(d, C.nuevos(d, VISTA));
     if (DE_MUESTRA === 'nuevos') { const k = Object.keys(d.tengo).slice(-3); for (const x of k) d.tengo[x] = { ...d.tengo[x], visto: false }; }
     memoria = d;
   }
@@ -133,7 +135,7 @@
   function abreAlbum(enJuego, foco) {
     if (!JUEGOS.length) return;
     if (enJuego) pagina = enJuego;
-    const d = lee(), tot = C.cuenta(d, LISTA), j = pagina;
+    const d = lee(), tot = C.cuenta(d, VISTA), j = pagina;
     const pest = JUEGOS.map(x => { const k = C.cuenta(d, LISTA, x.id);
       return `<button class="pg-b${x.id === j ? ' pg-si' : ''}" data-pagina="${x.id}" style="--luz:${x.luz}" aria-pressed="${x.id === j}"><i></i>${esc(x.nombre)} <small>${k.si}/${k.hay}</small></button>`; }).join('');
     const cartas = LISTA[j].map(c => carta(j, c, C.tiene(d, j, c.id), recienVistos.includes(C.clave(j, c.id)) ? ' cr-nuevo' : '')).join('');
@@ -171,7 +173,7 @@
   // ---------- la fiesta de los nuevos, al enseñar el menú ----------
   let fiestaEn = null;
   function fiesta() {
-    const d = lee(), nv = C.nuevos(d, LISTA); if (!nv.length) return false;
+    const d = lee(), nv = C.nuevos(d, VISTA); if (!nv.length) return false;
     guarda(C.marcaVistos(d, nv)); recienVistos = nv.map(x => C.clave(x.juego, x.id));
     const vistos = nv.slice(-3), mas = nv.length - vistos.length, jg = [...new Set(nv.map(x => juego(x.juego).nombre))];
     const caja = PA.abre(`<div class="pg-titulo">${nv.length === 1 ? '¡Cromo nuevo!' : `¡${nv.length} cromos nuevos!`}</div>
@@ -243,7 +245,7 @@
       },
       /** Se ha enseñado el menú: si hay cromos por celebrar, se celebran en cuanto el menú esté quieto. */
       alMenu(deVuelta) {
-        const n = C.nuevos(lee(), LISTA).length;
+        const n = C.nuevos(lee(), VISTA).length;
         if (boton) { boton.classList.toggle('cr-hay', n > 0); boton.querySelector('b').textContent = n || ''; }
         pendiente = n ? Date.now() + (deVuelta ? 700 : 1800) : null;
       },

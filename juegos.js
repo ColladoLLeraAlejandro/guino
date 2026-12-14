@@ -41,7 +41,7 @@
       // Marea Mansa va la primera: es su isla y ya juega en ella. Su partida vive en su nube (isla-umber.vercel.app): dentro
       // o fuera, es la misma. Montada (montar.sh, MAREA_MANSA=dentro) va en marea-mansa/ y se abre dentro; si no, su dirección.
       { id: 'marea-mansa', nombre: 'Marea Mansa', url: 'https://isla-umber.vercel.app', portada: 'portadas/marea-mansa.jpg', luz: '120,214,232', yaLoTiene: true,
-        vuelta: true, dentro: 'marea-mansa/index.html',
+        vuelta: true, dentro: 'marea-mansa/index.html', oculto: true,
         deCasa: 'isla', turno: [
           { id: 'vecinos', portada: 'portadas/marea-mansa-vecinos.jpg' },
           { id: 'noche', portada: 'portadas/marea-mansa-noche.jpg', cuando: 'noche' },
@@ -49,7 +49,7 @@
       { id: 'terrible', nombre: 'Terrible', url: 'https://terrible-consola.vercel.app', portada: 'portadas/terrible.jpg', luz: '255,212,120', deCasa: 'terrible', turno: [], vuelta: true,
         dentro: 'terrible/index.html' },
       { id: 'friolera', nombre: 'Friolera', url: 'https://friolera.vercel.app/monte.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
-        dentro: 'friolera/monte.html',
+        dentro: 'friolera/monte.html', oculto: true,
         deCasa: 'puntillas', turno: [
           { id: 'pillada', portada: 'portadas/friolera-pillada.jpg', cuando: 'noche' },
           { id: 'nieve', portada: 'portadas/friolera-nieve.jpg' },
@@ -58,7 +58,7 @@
       // Comisaría: el caso para dos, con su portada «Flexo». Va siempre dentro de Guiño: montar.sh lo
       // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
       { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
-        dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [] },
+        dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [], oculto: true },
       // Ejemplo de lo próximo que llega, oculto. Para usarlo: pon aquí el juego (nombre, url, portada…), la fecha en `llega` y
       // quita `oculto: true`. Hasta ese día sale como caja cerrada con la fecha; ese día llega envuelto, con Lazo.
       { id: 'por-abrir-1', llega: '2027-01-06', oculto: true },

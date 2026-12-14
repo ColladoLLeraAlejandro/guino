@@ -142,7 +142,7 @@
           : `<div><p class="cp-nota">La copia es demasiado grande para un código QR (${Math.round(u.enlace.length / 1000)} mil letras): usa el archivo o el código.</p></div>`}
       </div>
       <div class="pg-botones"><button class="pg-b" data-que="volver">Volver a Ajustes</button></div>
-      <div class="pg-pie">El archivo y el código no salen de aquí hasta que tú los mandes. Marea Mansa guarda su partida en su propia dirección.</div>`,
+      <div class="pg-pie">El archivo y el código no salen de aquí hasta que tú los mandes.${((global.GuinoJuegos && global.GuinoJuegos.juegos) || []).some(j => j.id === 'marea-mansa') ? ' Marea Mansa guarda su partida en su propia dirección.' : ''}</div>`,
       { cual: 'copia', ancha: true, suena: sonar, atras: vuelve });
     const ok = t => { c.querySelector('.cp-ok').textContent = t; };
     c.querySelector('[data-que="volver"]').addEventListener('click', vuelve);

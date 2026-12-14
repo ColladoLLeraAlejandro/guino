@@ -51,7 +51,7 @@
   function texto() {
     const v = est.version && est.version !== 'sin-montar' ? ` (versión ${String(est.version).slice(0, 8)})` : '';
     switch (est.fase) {
-      case 'lista': return ['Lista', `Guiño y sus juegos están guardados en este dispositivo: funcionan sin wifi${v}. ${(global.GuinoDentro || []).includes('marea-mansa') ? 'Marea Mansa también; su nube se pone al día cuando vuelve el wifi' : 'Marea Mansa necesita internet'}.`];
+      case 'lista': return ['Lista', `Guiño y sus juegos están guardados en este dispositivo: funcionan sin wifi${v}.${!((global.GuinoJuegos && global.GuinoJuegos.juegos) || []).some(j => j.id === 'marea-mansa') ? '' : (global.GuinoDentro || []).includes('marea-mansa') ? ' Marea Mansa también; su nube se pone al día cuando vuelve el wifi.' : ' Marea Mansa necesita internet.'}`];
       case 'guardada': return ['Lista', `Guardado en este dispositivo: ya funciona sin wifi${v}.`];
       case 'guardando': return ['Guardando…', `Guardando en este dispositivo: ${est.hechos || 0} de ${est.total || '?'} archivos${est.mb ? ` (${est.mb} MB en total)` : ''}. Deja Guiño abierta con wifi hasta que acabe.`];
       case 'nueva': return ['Versión nueva', 'Hay una versión nueva ya guardada: se pondrá la próxima vez que Guiño se encienda. Lo guardado y las partidas no cambian.'];
