@@ -149,7 +149,7 @@
     color: rgba(246,236,217,.75); font: 700 13px ${FUENTE}; animation: bn-flota 6s ease-in-out infinite; }
   @media (orientation: portrait) { #bn-luna { left: auto; transform: none; right: max(12px, env(safe-area-inset-right)); } }
   #bn-luna.bn-ve { display: flex; }
-  #bn-luna canvas { width: 58px; height: 58px; display: block; filter: drop-shadow(0 0 10px rgba(246,236,217,.35)); }
+  #bn-luna canvas { width: 58px; height: 58px; display: block; }
   #bn-luna .bn-chispa { position: absolute; left: 54px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: ${C.crema};
     box-shadow: 0 0 8px 3px rgba(139,232,220,.7); animation: bn-titila 1.6s ease-in-out infinite; display: none; }
   #bn-luna.bn-pend .bn-chispa { display: block; }
@@ -157,22 +157,42 @@
   #bn-luna.bn-mando .bn-tecla { display: inline; }
   @keyframes bn-flota { 50% { margin-top: 4px; } }
   @keyframes bn-titila { 50% { opacity: .25; transform: scale(.6); } }
+  @media (prefers-reduced-motion: reduce) { #bn, #bn-luna, #bn-luna .bn-chispa { animation: none; } #bn .bn-b { transition: none; } }
   `;
   let estilo = null;
   function ponEstilo() { if (estilo) return; estilo = doc.createElement('style'); estilo.textContent = css; doc.head.appendChild(estilo); }
 
-  // ---------- la luna dibujada, con su fase ----------
-  function pintaLuna(ctx, x, y, r, fase, alfa = 1) {
+  // ---------- la luna dibujada, con su fase, cráteres suaves y halo ----------
+  // o.halo: hasta dónde llega el halo, en radios (en el botón del menú, dentro de su lienzo para que no se vea el borde)
+  const CRATERES = [[-.38, -.3, .2], [.22, -.46, .13], [.3, .12, .24], [-.18, .34, .16], [-.52, .18, .09], [.55, -.12, .08], [.02, -.05, .1], [.12, .58, .08]];
+  function pintaLuna(ctx, x, y, r, fase, alfa = 1, o = {}) {
     ctx.save(); ctx.globalAlpha *= alfa;
-    const g = ctx.createRadialGradient(x, y, r * .6, x, y, r * 3.2); g.addColorStop(0, 'rgba(246,236,217,.16)'); g.addColorStop(1, 'rgba(246,236,217,0)');
-    ctx.fillStyle = g; ctx.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4);
-    ctx.fillStyle = 'rgba(246,236,217,.15)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();   // la parte a oscuras, apenas
+    const hr = r * (o.halo ?? 3.6), crece = fase < .5, ilum = crece ? fase * 2 : (1 - fase) * 2, luz = Math.sin(Math.PI * ilum / 2);
+    const g = ctx.createRadialGradient(x, y, r * .8, x, y, hr);
+    g.addColorStop(0, `rgba(255,244,220,${.1 + .16 * luz})`); g.addColorStop(.35, `rgba(220,240,236,${.03 + .06 * luz})`); g.addColorStop(1, 'rgba(220,240,236,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, hr, 0, TAU); ctx.fill();
+    // la parte a oscuras: azul de noche, con la luz de la Tierra apenas
+    const gd = ctx.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r);
+    gd.addColorStop(0, '#3a6670'); gd.addColorStop(1, '#22444e');
+    ctx.fillStyle = gd; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
     // la parte iluminada: medio círculo y el borde de la sombra (una elipse)
-    const crece = fase < .5, ilum = crece ? fase * 2 : (1 - fase) * 2, rx = r * Math.abs(Math.cos(Math.PI * ilum));
-    ctx.fillStyle = '#fbf1dc'; ctx.beginPath();
+    const rx = r * Math.abs(Math.cos(Math.PI * ilum)), lado = crece ? 1 : -1;
+    ctx.beginPath();
     ctx.arc(x, y, r, -Math.PI / 2, Math.PI / 2, !crece);
     ctx.ellipse(x, y, rx, r, 0, Math.PI / 2, -Math.PI / 2, ilum > .5 ? !crece : crece);
-    ctx.fill(); ctx.restore();
+    ctx.closePath();
+    const gl = ctx.createRadialGradient(x + lado * r * .35, y - r * .35, r * .1, x, y, r * 1.05);
+    gl.addColorStop(0, '#fffaec'); gl.addColorStop(.7, '#f8ebcf'); gl.addColorStop(1, '#e9d3a8');
+    ctx.fillStyle = gl; ctx.fill();
+    // los cráteres: manchas suaves con su borde de luz, solo en lo iluminado (y un recuerdo en lo oscuro)
+    ctx.save(); ctx.clip();
+    for (const [cx, cy, cr] of CRATERES) {
+      ctx.fillStyle = 'rgba(190,160,118,.32)'; ctx.beginPath(); ctx.arc(x + cx * r, y + cy * r, cr * r, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,252,240,.5)'; ctx.beginPath(); ctx.arc(x + cx * r + lado * cr * r * .25, y + cy * r + cr * r * .2, cr * r * .72, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(200,172,130,.28)'; ctx.beginPath(); ctx.arc(x + cx * r - lado * cr * r * .12, y + cy * r - cr * r * .1, cr * r * .62, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    ctx.restore();
   }
 
   // ---------- la luna del menú ----------
@@ -189,7 +209,7 @@
       b.classList.toggle('bn-ve', !!si); if (!si) return;
       b.classList.toggle('bn-mando', !!mando); b.classList.toggle('bn-pend', !!pend);
       const f = Math.round(luna(fecha || new Date()) * 60) / 60;
-      if (f !== faseDibujada) { faseDibujada = f; const c = b.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 92, 92); pintaLuna(c, 46, 46, 19, f); }
+      if (f !== faseDibujada) { faseDibujada = f; const c = b.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 92, 92); pintaLuna(c, 46, 46, 21, f, 1, { halo: 2.15 }); }
     } };
   }
 
@@ -216,7 +236,8 @@
     S = { o, raiz, cv, ctx: cv.getContext('2d'), rec, noche: h.noche, fig, n, mo, fase: h.noche.hecha ? 'hecha' : 'trazar',
       ruta: [], usadas: new Set(), dedo: null, pt: null, cursor: null, ayuda: false, tDeshace: null, fantasma: null, tFantasma: 0,
       t0: ahora(), tHecha: h.noche.hecha ? ahora() - 9 : null, tRepite: null, tNo: null, fugaces: [], tFugaz: ahora() + 3, foco: 0, mando: !!o.mando,
-      cielo: cielo(rec), cieloSel: 0, tCielo: 0, luna: luna(n.fecha), mantas: mantas(n.fecha), W: 1, H: 1, dpr: 1, kit: null, sonado: false };
+      cielo: cielo(rec), cieloSel: 0, tCielo: 0, luna: luna(n.fecha), mantas: mantas(n.fecha), W: 1, H: 1, dpr: 1, kit: null, sonado: false,
+      tSeg: [], quieto: quieto(), capas: {} };
     S.cieloSel = Math.max(0, S.cielo.length - 1);
     guarda();
     raiz.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { e.stopPropagation(); pulsa(b.dataset.b); } });
@@ -238,8 +259,9 @@
 
   function medir() {
     if (!S) return; S.dpr = Math.min(global.devicePixelRatio || 1, 2); S.W = Math.max(1, global.innerWidth); S.H = Math.max(1, global.innerHeight);
-    S.cv.width = Math.round(S.W * S.dpr); S.cv.height = Math.round(S.H * S.dpr);
+    S.cv.width = Math.round(S.W * S.dpr); S.cv.height = Math.round(S.H * S.dpr); S.capas = {};
   }
+  const quieto = () => { try { return !!global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
   // ---------- dónde va cada cosa ----------
   function lay() {
@@ -247,8 +269,8 @@
     const k = S.fase === 'hecha' ? eIO(tramo(ahora() - S.tHecha, 1.2, 2.2)) : 0;
     const s0 = v ? Math.min(W * .84, H * .44) : Math.min(W * .5, H * .58), s = s0 * lerp(1, .8, k);
     const cy = v ? lerp(H * .39, H * .33, k) : lerp(H * .42, H * .35, k);
-    return { v, u, W, H, s, cx: W / 2, cy, k, hit: Math.max(30, s * .07), yNombre: v ? H * .6 : H * .69, yFrase: v ? H * .655 : H * .755, yPie: v ? H * .75 : H * .84,
-      luna: v ? { x: W * .8, y: H * .14, r: u * .045 } : { x: W * .86, y: H * .22, r: u * .05 } };
+    return { v, u, W, H, s, cx: W / 2, cy, k, alf: H * (v ? .915 : .9), hit: Math.max(30, s * .07), yNombre: v ? H * .6 : H * .69, yFrase: v ? H * .655 : H * .755, yPie: v ? H * .75 : H * .84,
+      luna: v ? { x: W * .8, y: H * .14, r: u * .058 } : { x: W * .86, y: H * .22, r: u * .05 } };
   }
   const aPantalla = (L, p) => ({ x: L.cx + (p.x - 5) / 10 * L.s, y: L.cy + (p.y - 5) / 10 * L.s });
   function estrellaEn(L, x, y) {
@@ -261,16 +283,16 @@
 
   // ---------- trazar ----------
   function empieza(i) {
-    S.ruta = [i]; S.usadas = new Set(); S.tDeshace = null; S.cursor = i; suena('empieza');
+    S.ruta = [i]; S.tSeg = [ahora()]; S.usadas = new Set(); S.tDeshace = null; S.cursor = i; suena('empieza');
   }
   function une(j) {
     const a = S.ruta[S.ruta.length - 1], li = lineaEntre(a, j); if (li < 0) return false;
-    S.usadas.add(li); S.ruta.push(j); S.cursor = j; suena('une', { i: S.usadas.size - 1 });
+    S.usadas.add(li); S.ruta.push(j); S.tSeg.push(ahora()); S.cursor = j; suena('une', { i: S.usadas.size - 1 });
     if (S.usadas.size === S.fig.lineas.length) acaba();
     return true;
   }
   function deshace() {
-    S.fantasma = { ruta: S.ruta.slice() }; S.tFantasma = ahora(); S.ruta = []; S.usadas = new Set(); S.tDeshace = null; S.ayuda = true; S.dedo = null;
+    S.fantasma = { ruta: S.ruta.slice() }; S.tFantasma = ahora(); S.ruta = []; S.tSeg = []; S.usadas = new Set(); S.tDeshace = null; S.ayuda = true; S.dedo = null;
     suena('deshace');
   }
   function acaba() {
@@ -352,7 +374,7 @@
   doc.addEventListener('keydown', e => {
     if (!S || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key, enBoton = e.target && e.target.closest && e.target.closest('#bn [data-b]');
-    if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); mando({ atras: true }); return; }
+    if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); e.stopPropagation(); mando({ atras: true }); return; }   // (que no llegue al menú: Escape allí abre Ajustes)
     if ((k === 'Enter' || k === ' ') && enBoton) return;   // un botón con el foco del teclado: que lo pulse él
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], a: [-1, 0], d: [1, 0], w: [0, -1], s: [0, 1] }[k];
     if (d) { e.preventDefault(); mando({ dx: d[0], dy: d[1] }); return; }
@@ -417,24 +439,14 @@
     if (S.fase === 'trazar' && S.ruta.length > 1 && !libresDe(S.ruta[S.ruta.length - 1]).length) {
       if (S.tDeshace == null) S.tDeshace = t + .55; else if (t >= S.tDeshace && !S.pt) deshace();
     }
-    // el cielo de esta noche
-    P.radial(ctx, W, H, '#16394a', '#071820', W * .5, H * .3);
-    const rnd = P.azar(+S.n.clave.replace(/-/g, '') % 100000);
-    ctx.save(); ctx.fillStyle = '#fff3d6';
-    for (let i = 0; i < 110; i++) {
-      const sx = rnd() * W, sy = rnd() * H * .8, r = L.u * (.0012 + rnd() * .0028), f = rnd() * TAU, v = .4 + rnd();
-      ctx.globalAlpha = .1 + .42 * (.5 + .5 * Math.sin(t * v * 1.2 + f)); ctx.beginPath(); ctx.arc(sx, sy, r, 0, TAU); ctx.fill();
-    }
-    ctx.restore();
-    // dos aros enormes, casi invisibles (los del menú)
-    ctx.save(); ctx.globalAlpha = .045;
-    P.aro(ctx, W * .06 + Math.sin(t * .05) * L.u * .02, H * 1.02, L.u * .6, L.u * .1, { color: C.turqClaro });
-    ctx.restore();
+    // el cielo de esta noche: el fondo quieto (degradado y franja lechosa) va en una capa aparte; las estrellas de fondo, vivas
+    ctx.drawImage(capaFondo(L), 0, 0, W, H);
+    estrellasFondo(ctx, t, L);
     if (S.fase !== 'cielo') pintaLuna(ctx, L.luna.x, L.luna.y, L.luna.r, S.luna);
     if (S.o.nieve) nieve(ctx, t, L);
     // estrellas fugaces: las que tocas, alguna sola de vez en cuando, y muchas la noche de la lluvia
     const cada = S.fig.lluvia ? .7 : 9;
-    if (t > S.tFugaz) { S.tFugaz = t + cada * (.6 + Math.random() * .8); fugaz(Math.random() * W, Math.random() * H * .35, true); }
+    if (t > S.tFugaz && !S.quieto) { S.tFugaz = t + cada * (.6 + Math.random() * .8); fugaz(Math.random() * W, Math.random() * H * .35, true); }
     S.fugaces = S.fugaces.filter(f => t - f.t0 < f.dur);
     for (const f of S.fugaces) {
       const p = (t - f.t0) / f.dur, x = f.x + f.vx * p, y = f.y + f.vy * p, a = Math.sin(Math.PI * p);
@@ -446,6 +458,58 @@
     botones();
   }
 
+  // ---------- el fondo: degradado de arriba abajo, la franja lechosa y las estrellas de tres tamaños ----------
+  function lienzo() { const c = doc.createElement('canvas'); c.width = Math.round(S.W * S.dpr); c.height = Math.round(S.H * S.dpr); const x = c.getContext('2d'); x.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); return [c, x]; }
+  function capaFondo(L) {
+    if (S.capas.fondo) return S.capas.fondo;
+    const [c, ctx] = lienzo(), W = S.W, H = S.H, u = L.u, rnd = P().azar(+S.n.clave.replace(/-/g, '') % 100000 + 7);
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#040e13'); g.addColorStop(.42, '#0a222c'); g.addColorStop(.78, '#123844'); g.addColorStop(1, '#1a4652');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // un poco de la luz del menú, en el centro, y el resplandor de la luna
+    P().halo(ctx, W * .5, H * .4, Math.hypot(W, H) * .45, '46,196,182', .07);
+    P().halo(ctx, L.luna.x, L.luna.y, u * .5, '200,225,225', .07);
+    // la franja lechosa: nubecillas muy tenues en diagonal y su polvo de estrellas
+    ctx.save(); ctx.translate(W * .5, H * .42); ctx.rotate(L.v ? -1.05 : -.36);
+    const largo = Math.hypot(W, H) * .62, ancho = u * (L.v ? .16 : .13);
+    const gb = ctx.createLinearGradient(0, -ancho * 1.6, 0, ancho * 1.6);
+    gb.addColorStop(0, 'rgba(190,225,228,0)'); gb.addColorStop(.5, 'rgba(190,225,228,.07)'); gb.addColorStop(1, 'rgba(190,225,228,0)');
+    ctx.fillStyle = gb; ctx.fillRect(-largo, -ancho * 1.6, largo * 2, ancho * 3.2);
+    for (let i = 0; i < 34; i++) {
+      const x = (rnd() * 2 - 1) * largo, y = Math.sin(x / largo * 2.4) * ancho * .35 + (rnd() - .5) * ancho * .7;
+      P().halo(ctx, x, y, ancho * (.35 + rnd() * .55), rnd() < .3 ? '255,226,190' : '200,232,232', .03 + rnd() * .045);
+    }
+    ctx.fillStyle = '#f4f1e6';
+    for (let i = 0; i < 520; i++) {
+      const x = (rnd() * 2 - 1) * largo, n = (rnd() + rnd() + rnd() - 1.5) / 1.5, y = Math.sin(x / largo * 2.4) * ancho * .35 + n * ancho;
+      ctx.globalAlpha = (.08 + rnd() * .28) * (1 - Math.abs(n) * .6); ctx.beginPath(); ctx.arc(x, y, .35 + rnd() * .55, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+    return (S.capas.fondo = c);
+  }
+  // Las estrellas de fondo: muchas pequeñas, algunas medianas y pocas grandes con destello en cruz; cada una a su ritmo, despacio.
+  function estrellasFondo(ctx, t, L) {
+    if (!S.estrellas) {
+      const rnd = P().azar(+S.n.clave.replace(/-/g, '') % 100000); S.estrellas = [];
+      for (const [n, r0, r1, a0, tipo] of [[150, .45, .8, .35, 0], [55, .9, 1.35, .55, 1], [11, 1.5, 2, .8, 2]])
+        for (let i = 0; i < n; i++) S.estrellas.push({ x: rnd(), y: Math.pow(rnd(), 1.25), r: r0 + rnd() * (r1 - r0), a: a0, tipo, f: rnd() * TAU, v: (TAU / (3 + rnd() * 6)), c: rnd() < .18 ? '#ffe1b8' : rnd() < .25 ? '#cdeff0' : '#fff6e4' });
+    }
+    const alto = L.alf, esc = Math.max(1, L.u / 700);
+    ctx.save();
+    for (const e of S.estrellas) {
+      const x = e.x * S.W, y = e.y * alto, tw = S.quieto ? .8 : .55 + .45 * Math.sin(t * e.v + e.f), r = e.r * esc;
+      ctx.globalAlpha = e.a * tw; ctx.fillStyle = e.c;
+      if (e.tipo === 2) {
+        P().halo(ctx, x, y, r * 5, '255,244,220', .22 * tw);
+        ctx.globalAlpha = e.a * tw * .7; ctx.fillStyle = e.c; ctx.beginPath();
+        ctx.moveTo(x - r * 4, y); ctx.quadraticCurveTo(x, y, x, y - r * 4); ctx.quadraticCurveTo(x, y, x + r * 4, y); ctx.quadraticCurveTo(x, y, x, y + r * 4); ctx.quadraticCurveTo(x, y, x - r * 4, y); ctx.fill();
+        ctx.globalAlpha = e.a * tw;
+      }
+      ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function nieve(ctx, t, L) {
     const rnd = global.Guino.piezas.azar(24); ctx.save(); ctx.fillStyle = '#f3fbff';
     for (let i = 0; i < 40; i++) {
@@ -455,51 +519,136 @@
     ctx.restore();
   }
 
-  // El cuarto, abajo: la mesilla con su lamparita y la botellita rosa, y los pies de la cama con su montón de mantas.
-  const COLORES_MANTA = ['#b8574a', '#e9d6b4', '#2f7f7a', '#d39b45', '#7d6a9c', '#5f8f5a', '#c97c8f', '#3d6c8f'];
-  function cuarto(ctx, t, L) {
-    const W = S.W, H = S.H, u = L.u, suelo = H * (L.v ? .97 : .985);
-    ctx.save();
-    // la mesilla
-    const mx = W * (L.v ? .05 : .04), mw = u * .2, mh = u * .17, my = suelo - mh;
-    P().halo(ctx, mx + mw * .35, my - u * .06, u * .32, '255,196,120', .16 + .02 * Math.sin(t * 1.3));
-    ctx.fillStyle = '#123039'; P().redondo(ctx, mx, my, mw, mh, u * .012); ctx.fill();
-    ctx.fillStyle = '#0d252d'; P().redondo(ctx, mx + mw * .1, my + mh * .3, mw * .8, mh * .26, u * .008); ctx.fill();
-    ctx.fillStyle = 'rgba(246,236,217,.35)'; ctx.beginPath(); ctx.arc(mx + mw * .5, my + mh * .43, u * .006, 0, TAU); ctx.fill();
-    // la lamparita: pie y pantalla, encendida
-    const lx = mx + mw * .3; ctx.fillStyle = '#1f4a52'; ctx.fillRect(lx - u * .005, my - u * .07, u * .01, u * .07);
-    ctx.fillStyle = '#f7d9a8'; ctx.beginPath(); ctx.moveTo(lx - u * .045, my - u * .07); ctx.lineTo(lx + u * .045, my - u * .07); ctx.lineTo(lx + u * .028, my - u * .125); ctx.lineTo(lx - u * .028, my - u * .125); ctx.closePath(); ctx.fill();
-    // la botellita rosa
-    const bx = mx + mw * .72, bh = u * .055;
-    ctx.fillStyle = C.rosa; P().redondo(ctx, bx - u * .016, my - bh, u * .032, bh, u * .01); ctx.fill();
-    ctx.fillStyle = '#d97ea3'; ctx.fillRect(bx - u * .007, my - bh - u * .016, u * .014, u * .018);
-    ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(bx - u * .01, my - bh * .8, u * .005, bh * .5);
-    // la cama: el pie, el colchón y las mantas
-    const cw = u * (L.v ? .44 : .5), cx = W - cw * .92, ch = u * .05, cy = suelo - ch;
-    ctx.fillStyle = '#123039'; P().redondo(ctx, cx, cy, cw * 1.2, ch, u * .012); ctx.fill();
-    ctx.fillStyle = '#0d252d'; ctx.fillRect(cx + u * .02, suelo - u * .005, u * .03, u * .02);
-    let y = cy; const mh2 = u * .022, r = P().azar(5);
-    ctx.fillStyle = '#dfe9ea'; P().redondo(ctx, cx + u * .01, y - u * .02, cw * 1.2, u * .022, u * .01); ctx.fill(); y -= u * .02;   // la sábana
-    for (let i = 0; i < S.mantas; i++) {
-      const dx = (r() - .5) * u * .03, al = mh2 * (.8 + r() * .5); y -= al * .86;
-      ctx.fillStyle = COLORES_MANTA[i % COLORES_MANTA.length]; ctx.globalAlpha = .92;
-      P().redondo(ctx, cx + dx - u * .005, y, cw * 1.25, al, al * .45); ctx.fill();
-      ctx.globalAlpha = .18; ctx.fillStyle = '#000'; ctx.fillRect(cx + dx, y + al * .72, cw * 1.2, al * .14);
+  // ---------- el cuarto: la ventana en silueta, el alféizar, y en él una vela, una taza, una planta y las mantas dobladas ----------
+  // Las mantas siguen contando lo de antes (mantas(): dos en noviembre, una más cada semana de invierno, una en verano).
+  // Lo quieto (marco, alféizar y cosas, con su luz) va en una capa aparte; la llama, el vaho y la luz cálida, vivos.
+  const TINTA = '#06302c', CREMA = '#f6ecd9', TURQ = '#2ec4b6', CORAL = '#e2725b', ORO = '#ffd166', VERDE = '#7cc47a';
+  const COLORES_MANTA = [CORAL, CREMA, TURQ, ORO, '#f2a7c3', '#8be8dc', '#b07a4f', '#7fb2ff'];
+  function geoCuarto(L) {
+    const W = S.W, H = S.H, u = L.u, v = L.v, fw = u * (v ? .026 : .036), alf = L.alf;
+    const a = v ? Math.min(W * .15, (H - alf) * 1.1) : Math.min(u * .125, W * .09), y = alf + a * .07;
+    const vela = fw + u * .06 + a * .32, taza = vela + a * .78;
+    const mw = a * (v ? 1.2 : 1.4), mx = W - fw - u * .06 - a * .12 - mw;
+    // de pie, sin planta: el alféizar es estrecho y el centro queda libre para el botón de «Tu cielo»
+    const planta = v ? null : taza + a * .82;
+    return { W, H, u, v, fw, alf, a, y, vela, taza, planta, mw, mx, llama: { x: vela, y: y - a * .62 }, T: Math.max(1.4, a * .036) };
+  }
+  function trazo(ctx, T, fill) { ctx.lineWidth = T; ctx.strokeStyle = TINTA; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; if (fill) { ctx.fillStyle = fill; ctx.fill(); } ctx.stroke(); }
+  function capaCuarto(L) {
+    if (S.capas.cuarto) return S.capas.cuarto;
+    const [c, ctx] = lienzo(), g = geoCuarto(L), { W, H, u, fw, alf, a, y, T } = g;
+    // el marco: todo menos el hueco de la ventana, en silueta oscura
+    const rr = u * .06, hueco = () => { ctx.moveTo(fw, -10); ctx.lineTo(fw, alf - rr); ctx.quadraticCurveTo(fw, alf, fw + rr, alf); ctx.lineTo(W - fw - rr, alf); ctx.quadraticCurveTo(W - fw, alf, W - fw, alf - rr); ctx.lineTo(W - fw, -10); };
+    ctx.fillStyle = '#041417'; ctx.beginPath(); ctx.rect(-2, -2, W + 4, H + 4); hueco(); ctx.closePath(); ctx.fill('evenodd');
+    // la pared de abajo, un poco más clara junto a la vela
+    const gp = ctx.createLinearGradient(0, alf, 0, H); gp.addColorStop(0, '#08222a'); gp.addColorStop(1, '#030d10'); ctx.fillStyle = gp; ctx.fillRect(0, alf + a * .16, W, H);
+    // el alféizar: una losa redondeada que sobresale
+    const d = a * .17; ctx.fillStyle = '#0c2a31'; P().redondo(ctx, -d, alf - d * .15, W + d * 2, d * 1.15, d * .5); ctx.fill();
+    const gs = ctx.createLinearGradient(0, alf, 0, alf + d); gs.addColorStop(0, 'rgba(139,232,220,.10)'); gs.addColorStop(1, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = gs; P().redondo(ctx, -d, alf - d * .15, W + d * 2, d * 1.15, d * .5); ctx.fill();
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, alf + d, W, d * .45);
+    // las cosas, con el trazo de los cromos
+    sombraEn(ctx, g.vela, y, a * .34); sombraEn(ctx, g.taza, y, a * .3); if (g.planta != null) sombraEn(ctx, g.planta, y, a * .28); sombraEn(ctx, g.mx + g.mw / 2, y, g.mw * .55);
+    dibujaVela(ctx, g); dibujaTaza(ctx, g); if (g.planta != null) dibujaPlanta(ctx, g); dibujaMantas(ctx, g);
+    // la luz: cálida junto a la vela, de luna (fría y más oscura) lejos
+    ctx.save(); ctx.globalCompositeOperation = 'source-atop';
+    const gl = ctx.createRadialGradient(g.llama.x, g.llama.y, 0, g.llama.x, g.llama.y, Math.max(W, H) * .7);
+    gl.addColorStop(0, 'rgba(255,200,130,.12)'); gl.addColorStop(.12, 'rgba(255,200,130,0)'); gl.addColorStop(.35, 'rgba(6,26,34,.06)'); gl.addColorStop(1, 'rgba(6,26,34,.16)');
+    ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H); ctx.restore();
+    // el borde de luz del hueco y del alféizar: cálido cerca de la vela, turquesa de luna lejos
+    const gb = ctx.createLinearGradient(0, 0, W, 0); gb.addColorStop(0, 'rgba(255,196,128,.75)'); gb.addColorStop(.28, 'rgba(255,196,128,.3)'); gb.addColorStop(.55, 'rgba(139,232,220,.32)'); gb.addColorStop(1, 'rgba(139,232,220,.6)');
+    const gv = ctx.createLinearGradient(0, 0, 0, alf); gv.addColorStop(0, 'rgba(139,232,220,0)'); gv.addColorStop(.55, 'rgba(139,232,220,.14)'); gv.addColorStop(1, 'rgba(139,232,220,.4)');
+    ctx.strokeStyle = gv; ctx.lineWidth = Math.max(1.5, u * .0035); ctx.beginPath(); ctx.moveTo(fw, 0); ctx.lineTo(fw, alf - rr); ctx.moveTo(W - fw, 0); ctx.lineTo(W - fw, alf - rr); ctx.stroke();
+    ctx.strokeStyle = gb; ctx.beginPath(); ctx.moveTo(fw, alf - rr * 2.5); ctx.lineTo(fw, alf - rr); ctx.quadraticCurveTo(fw, alf, fw + rr, alf); ctx.moveTo(W - fw - rr, alf); ctx.quadraticCurveTo(W - fw, alf, W - fw, alf - rr); ctx.lineTo(W - fw, alf - rr * 2.5); ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, u * .004); ctx.beginPath(); const yr = alf - d * .15 + 1, huecos = [[g.vela - a * .32, g.vela + a * .32], [g.taza - a * .3, g.taza + a * .36], ...(g.planta == null ? [] : [[g.planta - a * .27, g.planta + a * .27]]), [g.mx - a * .05, g.mx + g.mw + a * .08]].sort((p, q) => p[0] - q[0]);
+    let x0 = 0; for (const [h0, h1] of huecos) { if (h0 > x0) { ctx.moveTo(x0, yr); ctx.lineTo(h0, yr); } x0 = Math.max(x0, h1); } ctx.moveTo(x0, yr); ctx.lineTo(W, yr); ctx.stroke();
+    return (S.capas.cuarto = c);
+  }
+  function sombraEn(ctx, x, y, r) { ctx.save(); ctx.translate(x, y); ctx.scale(1, .18); P().halo(ctx, 0, 0, r * 1.3, '0,8,10', .55); ctx.restore(); }
+  function dibujaVela(ctx, g) {
+    const { a, y, T, vela: x } = g;
+    ctx.beginPath(); ctx.ellipse(x, y - a * .03, a * .3, a * .075, 0, 0, TAU); trazo(ctx, T, ORO);           // el platito
+    ctx.beginPath(); ctx.moveTo(x - a * .11, y - a * .04); ctx.lineTo(x - a * .11, y - a * .44); ctx.quadraticCurveTo(x, y - a * .49, x + a * .11, y - a * .44);
+    ctx.lineTo(x + a * .11, y - a * .04); ctx.quadraticCurveTo(x, y + a * .0, x - a * .11, y - a * .04); trazo(ctx, T, CREMA);        // la vela
+    ctx.beginPath(); ctx.moveTo(x + a * .02, y - a * .465); ctx.quadraticCurveTo(x + a * .07, y - a * .38, x + a * .05, y - a * .32); ctx.lineWidth = T * .8; ctx.strokeStyle = 'rgba(6,48,44,.5)'; ctx.stroke();   // la gota
+    ctx.beginPath(); ctx.moveTo(x, y - a * .47); ctx.lineTo(x, y - a * .53); trazo(ctx, T);                                              // la mecha
+  }
+  function dibujaTaza(ctx, g) {
+    const { a, y, T, taza: x } = g, w = a * .44, h = a * .38;
+    ctx.beginPath(); ctx.arc(x + w * .5, y - h * .55, h * .26, -Math.PI * .5, Math.PI * .5); ctx.lineWidth = T * 3.4; ctx.strokeStyle = TINTA; ctx.stroke(); ctx.lineWidth = T * 1.4; ctx.strokeStyle = CORAL; ctx.stroke();   // el asa
+    ctx.beginPath(); ctx.moveTo(x - w / 2, y - h); ctx.lineTo(x - w / 2, y - h * .25); ctx.quadraticCurveTo(x - w / 2, y, x - w * .2, y); ctx.lineTo(x + w * .2, y); ctx.quadraticCurveTo(x + w / 2, y, x + w / 2, y - h * .25); ctx.lineTo(x + w / 2, y - h); ctx.closePath(); trazo(ctx, T, CORAL);
+    ctx.beginPath(); ctx.rect(x - w / 2 + T * .6, y - h * .58, w - T * 1.2, h * .14); ctx.fillStyle = CREMA; ctx.fill();   // la franja
+    ctx.beginPath(); ctx.ellipse(x, y - h, w / 2, h * .13, 0, 0, TAU); trazo(ctx, T, '#6b3b26');                         // el cacao
+  }
+  function dibujaPlanta(ctx, g) {
+    const { a, y, T, planta: x } = g, hp = a * .28;
+    const hoja = (ang, l, w) => { ctx.save(); ctx.translate(x, y - hp); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(w, -l * .5, 0, -l); ctx.quadraticCurveTo(-w, -l * .5, 0, 0); trazo(ctx, T, VERDE);
+      ctx.beginPath(); ctx.moveTo(0, -l * .12); ctx.lineTo(0, -l * .7); ctx.lineWidth = T * .7; ctx.stroke(); ctx.restore(); };
+    hoja(-.95, a * .42, a * .13); hoja(.9, a * .4, a * .13); hoja(-.42, a * .55, a * .15); hoja(.38, a * .52, a * .15); hoja(0, a * .62, a * .16);
+    ctx.beginPath(); ctx.moveTo(x - a * .2, y - hp); ctx.lineTo(x + a * .2, y - hp); ctx.lineTo(x + a * .15, y); ctx.lineTo(x - a * .15, y); ctx.closePath(); trazo(ctx, T, TURQ);   // la maceta
+    P().redondo(ctx, x - a * .23, y - hp - a * .02, a * .46, a * .09, a * .03); trazo(ctx, T, TURQ);
+  }
+  function dibujaMantas(ctx, g) {
+    const { a, y, mx, mw } = g, n = S.mantas, th = clamp(a * 1.3 / n, a * .09, a * .22), r = P().azar(11);
+    let yb = y;
+    for (let i = 0; i < n; i++) {
+      const col = COLORES_MANTA[i % COLORES_MANTA.length], dx = (r() - .5) * a * .08, x = mx + dx, T = Math.min(g.T, th * .2), top = yb - th;
+      // la manta doblada: el pliegue redondo a la izquierda; a la derecha, los bordes de las capas
+      const w = mw * (.94 + r() * .06), rl = th * .5, rd = th * .28;
+      ctx.beginPath(); ctx.moveTo(x + rl, top); ctx.quadraticCurveTo(x + w * .5, top - th * .14, x + w - rd, top); ctx.quadraticCurveTo(x + w, top, x + w, top + rd); ctx.lineTo(x + w, yb - rd); ctx.quadraticCurveTo(x + w, yb, x + w - rd, yb);
+      ctx.lineTo(x + rl, yb); ctx.arc(x + rl, top + th / 2, th / 2, Math.PI / 2, Math.PI * 1.5); ctx.closePath(); trazo(ctx, T, col);
+      ctx.save(); ctx.clip();
+      ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fillRect(x, top, w, th * .26);                       // la luz de arriba
+      ctx.fillStyle = 'rgba(6,48,44,.16)'; ctx.fillRect(x, yb - th * .24, w, th * .24);                  // la sombra de abajo
+      if (i % 3 === 1) { ctx.fillStyle = COLORES_MANTA[(i + 3) % COLORES_MANTA.length]; ctx.fillRect(x + w * .7, top, w * .07, th); ctx.fillRect(x + w * .81, top, w * .035, th); }
+      ctx.restore();
+      const lc = Math.min(w * .13, th * 1.1); ctx.beginPath(); for (const q of [.36, .66]) { ctx.moveTo(x + w - T * .6, top + th * q); ctx.lineTo(x + w - lc * (q < .5 ? 1 : .7), top + th * q); } ctx.lineWidth = T * .55; ctx.strokeStyle = 'rgba(6,48,44,.7)'; ctx.stroke();   // las capas
+      yb = top;
     }
-    ctx.globalAlpha = 1;
+  }
+  function cuarto(ctx, t, L) {
+    const g = geoCuarto(L), { a } = g, Q = S.quieto, fl = Q ? 1 : 1 + .06 * Math.sin(t * 9.1) + .04 * Math.sin(t * 13.7 + 1);
+    // la luz cálida de la vela, sobre la ventana y el cielo de abajo
+    P().halo(ctx, g.llama.x, g.llama.y, a * 3.2 * fl, '255,190,120', .17);
+    ctx.drawImage(capaCuarto(L), 0, 0, S.W, S.H);
+    P().halo(ctx, g.llama.x, g.llama.y, a * 1.3 * fl, '255,214,150', .28);
+    // la llama
+    const x = g.llama.x, y = g.llama.y + a * .1, h = a * .2 * fl, w = a * .075, sw = Q ? 0 : Math.sin(t * 3.3) * a * .012;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x - w * 1.4, y - h * .35, x + sw, y - h); ctx.quadraticCurveTo(x + w * 1.4, y - h * .35, x, y); ctx.fillStyle = ORO; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(x, y - h * .05); ctx.quadraticCurveTo(x - w * .7, y - h * .3, x + sw * .6, y - h * .62); ctx.quadraticCurveTo(x + w * .7, y - h * .3, x, y - h * .05); ctx.fillStyle = '#fff6d8'; ctx.fill();
+    // el vaho de la taza
+    if (!Q) {
+      ctx.lineCap = 'round'; ctx.lineWidth = Math.max(1.5, a * .03);
+      for (let k = 0; k < 2; k++) {
+        const ph = (t * .45 + k * .5) % 1, x0 = g.taza + (k - .5) * a * .12, y0 = g.y - a * .46 - ph * a * .35;
+        ctx.strokeStyle = `rgba(246,236,217,${.32 * Math.sin(Math.PI * ph)})`; ctx.beginPath();
+        for (let j = 0; j <= 8; j++) { const q = j / 8, yy = y0 - q * a * .28, xx = x0 + Math.sin(q * 5 + t * 1.6 + k * 2) * a * .035; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+        ctx.stroke();
+      }
+    }
     ctx.restore();
   }
   const P = () => global.Guino.piezas;
 
+  // Una chispa de cuatro puntas (las estrellas grandes, las del juego y las del nombre)
+  function chispa(ctx, x, y, R, color, alfa) {
+    if (alfa <= 0) return; ctx.save(); ctx.globalAlpha *= alfa; ctx.fillStyle = color; ctx.beginPath();
+    ctx.moveTo(x - R, y); ctx.quadraticCurveTo(x, y, x, y - R); ctx.quadraticCurveTo(x, y, x + R, y); ctx.quadraticCurveTo(x, y, x, y + R); ctx.quadraticCurveTo(x, y, x - R, y); ctx.fill(); ctx.restore();
+  }
+
   function pintaFigura(ctx, t, L) {
-    const f = S.fig, pts = f.pts.map(p => aPantalla(L, p)), hecha = S.fase === 'hecha', th = hecha ? t - S.tHecha : -1;
-    const lw = Math.max(2.5, L.s * .009), r0 = Math.max(3.5, L.s * .016);
+    const f = S.fig, pts = f.pts.map(p => aPantalla(L, p)), hecha = S.fase === 'hecha', th = hecha ? t - S.tHecha : -1, Q = S.quieto;
+    const lw = Math.max(2.5, L.s * .009), r0 = Math.max(4.5, L.s * .019);
+    // el destello al acabar: sube en una décima y se apaga en poco más de un segundo
+    const fl = hecha && !Q ? eOut(tramo(th, 0, .14)) * (1 - eIO(tramo(th, .14, 1.5))) : 0;
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    // al acabar, un resplandor detrás de la figura
-    if (hecha) P().halo(ctx, L.cx, L.cy, L.s * .75, '139,232,220', .14 * tramo(th, 0, .6) * (1 - .3 * Math.sin(t * .8) ** 2));
+    if (hecha) {
+      P().halo(ctx, L.cx, L.cy, L.s * (.78 + .2 * fl), '139,232,220', (.11 + .26 * fl) * (Q ? 1 : tramo(th, 0, .3)) * (1 - .25 * (Q ? 0 : Math.sin(t * .8) ** 2)));
+      if (fl > 0) P().halo(ctx, L.cx, L.cy, L.s * .55, '255,244,220', .3 * fl);
+    }
     // las líneas por hacer, en punteado suave
     if (!hecha) {
-      ctx.setLineDash([lw * .3, lw * 2.6]); ctx.strokeStyle = 'rgba(139,232,220,.38)'; ctx.lineWidth = lw * .7;
+      ctx.setLineDash([lw * .3, lw * 2.6]); ctx.strokeStyle = 'rgba(139,232,220,.34)'; ctx.lineWidth = lw * .7;
       f.lineas.forEach(([a, b], i) => { if (S.usadas.has(i)) return; ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke(); });
       ctx.setLineDash([]);
     }
@@ -508,35 +657,43 @@
       const a = 1 - (t - S.tFantasma) / .7; ctx.strokeStyle = `rgba(246,236,217,${.7 * a})`; ctx.lineWidth = lw;
       ctx.beginPath(); S.fantasma.ruta.forEach((v, i) => { const p = pts[v]; i ? ctx.lineTo(p.x, p.y + (1 - a) * L.s * .02) : ctx.moveTo(p.x, p.y); }); ctx.stroke();
     }
-    // lo trazado (o, al acabar, todo encendido; al repetir, se vuelve a encender línea a línea)
-    const rep = S.tRepite != null ? t - S.tRepite : 99, todas = hecha ? f.lineas.map((_, i) => i) : [...S.usadas];
-    ctx.shadowColor = 'rgba(139,232,220,.9)'; ctx.shadowBlur = lw * (hecha ? 4 + 2 * Math.sin(t * 1.6) : 3);
-    todas.forEach((i, n) => {
-      const [a, b] = f.lineas[i], q = hecha && rep < 3 ? tramo(rep, n * .12, n * .12 + .2) : 1; if (q <= 0) return;
-      ctx.strokeStyle = hecha ? `rgba(246,236,217,${.95})` : C.turqClaro; ctx.lineWidth = hecha ? lw * 1.1 : lw;
-      ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(lerp(pts[a].x, pts[b].x, q), lerp(pts[a].y, pts[b].y, q)); ctx.stroke();
-    });
-    if (!hecha && S.ruta.length) {   // el orden real del trazo, para que se vea por dónde vas
-      ctx.strokeStyle = C.turqClaro; ctx.lineWidth = lw; ctx.beginPath(); S.ruta.forEach((v, i) => (i ? ctx.lineTo(pts[v].x, pts[v].y) : ctx.moveTo(pts[v].x, pts[v].y))); ctx.stroke();
-    }
+    // lo trazado: cada línea nueva crece de una estrella a la otra; al acabar, todas (y al repetir, se encienden una a una)
+    const rep = S.tRepite != null ? t - S.tRepite : 99, segs = [];
+    if (hecha) f.lineas.forEach(([a, b], n) => segs.push([pts[a], pts[b], rep < 3 && !Q ? tramo(rep, n * .12, n * .12 + .2) : 1]));
+    else for (let k = 1; k < S.ruta.length; k++) segs.push([pts[S.ruta[k - 1]], pts[S.ruta[k]], Q ? 1 : eOut(tramo(t - (S.tSeg[k] ?? 0), 0, .22))]);
+    const pasada = (w, color, blur) => {
+      ctx.strokeStyle = color; ctx.lineWidth = w; ctx.shadowBlur = blur; ctx.shadowColor = 'rgba(139,232,220,.9)'; ctx.beginPath();
+      for (const [p, q, k] of segs) { if (k <= 0) continue; ctx.moveTo(p.x, p.y); ctx.lineTo(lerp(p.x, q.x, k), lerp(p.y, q.y, k)); }
+      ctx.stroke();
+    };
+    const vivo = hecha ? .5 + .5 * Math.sin(t * 1.6) : 0;
+    pasada(lw * (4.6 + 3 * fl), `rgba(46,196,182,${.13 + .18 * fl + .04 * vivo})`, 0);
+    pasada(lw * (2 + 1.4 * fl), `rgba(139,232,220,${.42 + .35 * fl})`, lw * (3 + 2 * vivo));
+    pasada(lw * (.9 + .5 * fl), hecha ? '#fffaf0' : '#e9fffb', 0);
     ctx.shadowBlur = 0;
+    for (const [p, q, k] of segs) if (k > 0 && k < 1) { const x = lerp(p.x, q.x, k), y = lerp(p.y, q.y, k); P().halo(ctx, x, y, lw * 5, '230,255,250', .8); }   // la punta que avanza
     // la goma: del último punto al dedo
     if (!hecha && S.dedo && S.ruta.length) {
       const p = pts[S.ruta[S.ruta.length - 1]]; ctx.strokeStyle = 'rgba(246,236,217,.5)'; ctx.lineWidth = lw * .6; ctx.setLineDash([lw, lw * 1.4]);
       ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(S.dedo.x, S.dedo.y); ctx.stroke(); ctx.setLineDash([]);
     }
-    // las estrellas
+    // las estrellas: mucho más grandes que las del fondo, con halo y chispa; late la que toca (la de empezar, o las que puedes unir)
     const sal = new Set(salidas(f)), fin = S.ruta.length ? S.ruta[S.ruta.length - 1] : -1;
+    const siguientes = new Set(!hecha && fin >= 0 ? libresDe(fin).map(i => f.lineas[i].find(v => v !== fin) ?? fin) : []);
     pts.forEach((p, i) => {
-      const enRuta = S.ruta.includes(i) || hecha, brillo = enRuta ? 1 : .75, tw = .85 + .15 * Math.sin(t * 2.2 + i * 1.7);
-      P().halo(ctx, p.x, p.y, r0 * (hecha ? 5 : 3.6), '255,240,205', (hecha ? .5 : .3) * brillo * tw);
-      ctx.fillStyle = '#fff6e2'; ctx.beginPath(); ctx.arc(p.x, p.y, r0 * (enRuta ? 1.05 : .85) * tw, 0, TAU); ctx.fill();
-      // por dónde empezar: un aro que late (suave al principio; más claro si ya te has quedado sin camino)
-      if (!hecha && !S.ruta.length && sal.has(i) && (S.ayuda || i === salidas(f)[0])) {
-        const q = (t * .9 + i * .13) % 1;
-        P().aro(ctx, p.x, p.y, r0 * lerp(1.6, 4.2, q), lw * .5, { color: C.turqClaro, alfa: (S.ayuda ? .9 : .55) * (1 - q) });
+      const enRuta = S.ruta.includes(i) || hecha, empezar = !hecha && !S.ruta.length && sal.has(i) && (S.ayuda || i === salidas(f)[0]);
+      const toca = empezar || siguientes.has(i), lat = toca ? (Q ? .6 : .5 + .5 * Math.sin(t * 4.4 + i)) : 0;
+      const tw = Q ? 1 : .92 + .08 * Math.sin(t * 1.9 + i * 1.7), rr = r0 * (enRuta ? 1.06 : .92) * tw * (1 + .25 * lat) * (1 + .45 * fl);
+      P().halo(ctx, p.x, p.y, r0 * (hecha ? 6 : 4.8) * (1 + .35 * lat + .5 * fl), enRuta && !hecha ? '139,232,220' : '255,238,200', (enRuta ? .42 : .3) + .22 * lat + .3 * fl);
+      chispa(ctx, p.x, p.y, rr * (2.5 + 1.1 * lat + 1.5 * fl), '#fff6e2', .5 + .3 * lat);
+      const gc = ctx.createRadialGradient(p.x - rr * .25, p.y - rr * .25, 0, p.x, p.y, rr); gc.addColorStop(0, '#ffffff'); gc.addColorStop(.6, '#fff7e4'); gc.addColorStop(1, enRuta && !hecha ? '#bff3ec' : '#ffe9bf');
+      ctx.fillStyle = gc; ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, TAU); ctx.fill();
+      // por dónde empezar: un aro que se abre (suave al principio; más claro si ya te has quedado sin camino)
+      if (empezar) {
+        const q = Q ? .35 : (t * .9 + i * .13) % 1;
+        P().aro(ctx, p.x, p.y, r0 * lerp(1.6, 4.2, q), lw * .5, { color: C.turqClaro, alfa: (S.ayuda ? .9 : .6) * (1 - q) });
       }
-      if (!hecha && i === fin) P().aro(ctx, p.x, p.y, r0 * 2.6, lw * .55, { color: C.turqClaro, alfa: .9 });
+      if (!hecha && i === fin) P().aro(ctx, p.x, p.y, r0 * 2.5, lw * .55, { color: C.turqClaro, alfa: .9 });
     });
     // el cursor del mando
     if (!hecha && S.mando && S.cursor != null) {
@@ -544,12 +701,23 @@
       P().aro(ctx, p.x + sh, p.y, r0 * 3.4, lw * .7, { color: C.crema, alfa: .9 });
     }
     ctx.restore();
-    // el nombre y la frase
+    // el nombre, grande y redondo, y la frase
     if (hecha) {
-      const an = tramo(th, .9, 1.6), af = tramo(th, 1.6, 2.4);
-      texto(ctx, f.nombre, L.cx, L.yNombre, Math.max(22, L.u * .055), an, 800);
-      frase(ctx, fraseDe(S.noche), L.cx, L.yFrase, Math.max(16, L.u * .03), af, S.W * (L.v ? .86 : .6));
+      const an = Q ? tramo(th, .9, 1.2) : tramo(th, .9, 1.6), af = tramo(th, 1.6, 2.4);
+      nombre(ctx, f.nombre, L.cx, L.yNombre + (1 - eOut(an)) * L.u * .025, L.v ? Math.max(30, L.W * .085) : Math.max(34, L.u * .072), an, t, L);
+      frase(ctx, fraseDe(S.noche), L.cx, L.yFrase + (L.v ? L.u * .02 : L.u * .012), Math.max(16, L.u * .03), af, S.W * (L.v ? .86 : .6));
     }
+  }
+  function nombre(ctx, txt, x, y, px, alfa, t, L) {
+    if (alfa <= 0) return; ctx.save(); ctx.font = `800 ${px}px ${FUENTE}`;
+    const max = L.W * (L.v ? .8 : .7), w0 = ctx.measureText(txt).width; if (w0 > max) { px *= max / w0; ctx.font = `800 ${px}px ${FUENTE}`; }
+    const w = ctx.measureText(txt).width;
+    ctx.globalAlpha = alfa; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(46,196,182,.6)'; ctx.shadowBlur = px * .7; ctx.fillStyle = C.crema; ctx.fillText(txt, x, y);
+    ctx.shadowColor = 'rgba(3,12,16,.6)'; ctx.shadowBlur = px * .15; ctx.shadowOffsetY = px * .05; ctx.fillText(txt, x, y);
+    ctx.restore();
+    const tw = S.quieto ? 1 : .75 + .25 * Math.sin(t * 2.1);
+    chispa(ctx, x - w / 2 - px * .62, y - px * .12, px * .26 * tw, ORO, alfa); chispa(ctx, x + w / 2 + px * .62, y - px * .12, px * .26 * (1.75 - tw), ORO, alfa);
   }
 
   function texto(ctx, txt, x, y, px, alfa, peso = 700) {

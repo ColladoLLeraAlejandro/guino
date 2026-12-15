@@ -40,7 +40,8 @@
 // Si se prefiere que lleguen ya abiertos, con la portada a la vista: llegaEnvuelto: false. (Así está desde el estreno: Lazo
 // sale igual la primera vez, a pantalla completa, y luego el juego ya está a la vista; un solo envoltorio, no dos.)
 //
-// extras:   lo que Guiño tiene además de los juegos. false lo esconde del todo (ni botón, ni tecla, ni mando, ni aviso, ni fila,
+// extras:   lo que Guiño tiene además de los juegos. Desde el estreno 3 se ven el álbum y Buenas noches; lo demás, escondido.
+//           false lo esconde del todo (ni botón, ni tecla, ni mando, ni aviso, ni fila,
 //           ni dirección que lo abra); lo guardado sigue ahí y se sigue guardando. Para volver a enseñar uno: ponerlo a true,
 //           montar y publicar. Para mirarlos todos sin tocar nada, abrir Guiño con ?extras en la dirección (no deja huella).
 //   album:      el álbum de cromos (botón «Álbum», flecha abajo o C, cruceta abajo), la fiesta de cromos nuevos y el aviso al jugar.
@@ -56,7 +57,7 @@
 (function (global) {
   global.GuinoJuegos = {
     llegaEnvuelto: false,
-    extras: { album: false, noches: false, cartas: false, copia: false, filaSinRed: false, alEncender: false },
+    extras: { album: true, noches: true, cartas: false, copia: false, filaSinRed: false, alEncender: false },
     todos: [
       // Marea Mansa va la primera: es su isla y ya juega en ella. Su partida vive en su nube (isla-umber.vercel.app): dentro
       // o fuera, es la misma. Montada (montar.sh, MAREA_MANSA=dentro) va en marea-mansa/ y se abre dentro; si no, su dirección.
