@@ -237,8 +237,8 @@
 
   // ---------- el mando: probarlo y cambiar sus botones (las reglas y lo guardado, en mando.js) ----------
   // La fila de Ajustes mira el mando en cada cuadro: sin mando, pide que se pulse algo (el navegador no lo enseña antes);
-  // con mando, su nombre, las diez piezas que se encienden al pulsar (ya con la colocación guardada) y los dos botones.
-  const LUCES = { a: 'A', b: 'B', x: 'X', y: 'Y', start: 'Start', select: 'Select', arriba: '↑', abajo: '↓', izq: '←', der: '→' };
+  // con mando, su nombre, las catorce piezas que se encienden al pulsar (ya con la colocación guardada) y los dos botones.
+  const LUCES = { a: 'A', b: 'B', x: 'X', y: 'Y', start: 'Start', select: 'Select', arriba: '↑', abajo: '↓', izq: '←', der: '→', l: 'L', r: 'R', l2: 'L2', r2: 'R2' };
   function vigilaMando(c, fila, o) {
     const MD = global.GuinoMando;
     function pinta() {
@@ -261,7 +261,7 @@
     });
     (function bucle() { if (capa !== c) return; pinta(); global.requestAnimationFrame(bucle); })();
   }
-  // «Cambiar botones»: pide una a una las diez piezas; cada una, con lo que se pulse en el mando (botón o eje). «Saltar» la deja
+  // «Cambiar botones»: pide una a una las catorce piezas; cada una, con lo que se pulse en el mando (botón o eje). «Saltar» la deja
   // como venía. Escape o «Cancelar» salen sin guardar (el mando aquí no maneja la pantalla, para no quedarse encerrado).
   function cambiaBotones(o, id) {
     const MD = global.GuinoMando, col = {}; let paso = 0;
@@ -280,7 +280,8 @@
     const pide = c.querySelector('[data-mando="pide"]'), cuenta = c.querySelector('[data-mando="cuenta"]');
     function muestra() {
       const [k, nom] = MD.PIEZAS[paso];
-      pide.textContent = 'Pulsa ' + (['arriba', 'abajo', 'izq', 'der'].includes(k) ? nom.toLowerCase() + ' en la cruceta' : nom);
+      pide.textContent = 'Pulsa ' + (['arriba', 'abajo', 'izq', 'der'].includes(k) ? nom.toLowerCase() + ' en la cruceta' : nom)
+        + (MD.ARRIBA.includes(k) ? ' (si tu mando no lo tiene, «Saltar»)' : '');
       pide.dataset.pieza = k; cuenta.textContent = `${paso + 1} de ${MD.PIEZAS.length}`;
     }
     function avanza() {
@@ -292,9 +293,16 @@
     c.querySelector('[data-que="cancelar"]').addEventListener('click', () => ajustes(o));
     muestra();
     const base = busca(); let antes = base;   // lo que ya esté pulsado al abrir (la A con que se ha entrado) no cuenta
+    const gatillos = new Set();               // ejes que ya son un gatillo: al soltarlo vuelven a moverse y no son otra pulsación
     (function bucle() {
       if (capa !== c) return;
-      const ahora = busca(), x = ahora && MD.nuevaPulsacion(antes, ahora, base); if (ahora) antes = ahora;
+      const ahora = busca(); let x = ahora && MD.nuevaPulsacion(antes, ahora, base); if (ahora) antes = ahora;
+      if (x && x.e != null && gatillos.has(x.e)) x = null;
+      // un gatillo que llega como eje va de su reposo (−1 o 0) al otro lado: se guarda el lado, no el valor del momento
+      if (x && x.e != null && ['l2', 'r2'].includes(MD.PIEZAS[paso][0])) {
+        const r = base && typeof base.axes[x.e] === 'number' ? base.axes[x.e] : 0;
+        x = { e: x.e, v: Math.sign(x.v - r) || 1 }; gatillos.add(x.e);
+      }
       if (x) {
         if (Object.values(col).some(y => JSON.stringify(y) === JSON.stringify(x))) suena('no');   // ya hace otra cosa
         else { col[MD.PIEZAS[paso][0]] = x; suena('mueve', { i: paso }); avanza(); }

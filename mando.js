@@ -13,9 +13,12 @@
 (function (global) {
   'use strict';
   const CLAVE = 'guino.mando';
-  // las diez cosas, en el orden en que se piden, con su botón en la colocación «standard»
+  // las catorce cosas, en el orden en que se piden, con su botón en la colocación «standard»
   const PIEZAS = [['a', 'A', 0], ['b', 'B', 1], ['x', 'X', 2], ['y', 'Y', 3], ['start', 'Start', 9], ['select', 'Select', 8],
-    ['arriba', 'Arriba', 12], ['abajo', 'Abajo', 13], ['izq', 'Izquierda', 14], ['der', 'Derecha', 15]];
+    ['arriba', 'Arriba', 12], ['abajo', 'Abajo', 13], ['izq', 'Izquierda', 14], ['der', 'Derecha', 15],
+    // los de arriba, al final (se añadieron el 15-12-2026: lo guardado antes no los trae, ver deArriba)
+    ['l', 'L', 4], ['r', 'R', 5], ['l2', 'L2', 6], ['r2', 'R2', 7]];
+  const ARRIBA = ['l', 'r', 'l2', 'r2'];
   const ESTANDAR = Object.fromEntries(PIEZAS.map(([k, , i]) => [k, i]));
   const NUM = x => typeof x === 'number' && isFinite(x);
 
@@ -59,12 +62,27 @@
   const copia = b => b ? { pressed: !!b.pressed, touched: !!(b.touched || b.pressed), value: NUM(b.value) ? b.value : (b.pressed ? 1 : 0) } : boton(false);
 
   /**
+   * Lo guardado antes de que se pidieran L, R, L2 y R2 no los trae, y sin ellos se quedaban en el botón de su mismo número,
+   * que en los mandos que llegan desordenados es otro (8BitDo Lite 2 en Chrome de Mac: R es el 7, y el 5 no existe).
+   * Si la colocación tiene la forma de esos mandos (A 0, B 1, X 3, Y 4), los de arriba son 6, 7, 8 y 9. Si no, como venían.
+   * Devuelve la colocación completa, sin cambiar la que recibe ni lo guardado.
+   */
+  function deArriba(col) {
+    if (!col || ARRIBA.some(k => col[k])) return col;
+    const es = (k, i) => col[k] && col[k].b === i;
+    if (!(es('x', 3) && es('y', 4) && (!col.a || es('a', 0)) && (!col.b || es('b', 1)))) return col;
+    const usados = new Set(Object.values(col).filter(x => x.b != null).map(x => x.b)), mas = {};
+    ARRIBA.forEach((k, n) => { if (!usados.has(6 + n)) mas[k] = { b: 6 + n }; });
+    return { ...col, ...mas };
+  }
+
+  /**
    * El mando arreglado. Sin colocación guardada para su id, el mismo objeto. Con ella, uno con forma «standard»: 17 botones
-   * (las diez piezas de su sitio guardado; el resto, el botón de su mismo número si no se usa para otra cosa) y 4 ejes (los sticks, tal cual).
+   * (las catorce piezas de su sitio guardado; el resto, el botón de su mismo número si no se usa para otra cosa) y 4 ejes (los sticks, tal cual).
    */
   function arregla(pad, datos) {
     if (!pad || typeof pad.id !== 'string') return pad;
-    const d = datos === undefined ? cargada() : lee(datos), col = d.mandos[pad.id];
+    const d = datos === undefined ? cargada() : lee(datos), col = deArriba(d.mandos[pad.id]);
     if (!col) return pad;
     const usados = new Set(Object.values(col).filter(x => x.b != null).map(x => x.b)), src = pad.buttons || [];
     const buttons = Array.from({ length: 17 }, (_, i) => (usados.has(i) ? boton(false) : copia(src[i])));
@@ -76,7 +94,7 @@
   /** ¿Hay colocación guardada para este mando? */
   function tiene(pad, datos) { return !!pad && typeof pad.id === 'string' && !!(datos === undefined ? cargada() : lee(datos)).mandos[pad.id]; }
 
-  /** Qué piezas están pulsadas en un mando (ya arreglado): { a, b, x, y, start, select, arriba, abajo, izq, der }. */
+  /** Qué piezas están pulsadas en un mando (ya arreglado): { a, b, x, y, start, select, arriba, abajo, izq, der, l, r, l2, r2 }. */
   function pulsadas(pad) {
     const o = {}; for (const [k, , i] of PIEZAS) o[k] = activa(pad, { b: i });
     const ax = (pad && pad.axes) || [];
@@ -122,6 +140,6 @@
     try { const n = global.navigator; return n && n.getGamepads ? [...n.getGamepads()].filter(p => p && p.connected !== false) : []; } catch (e) { return []; }
   }
 
-  global.GuinoMando = { CLAVE, PIEZAS, ESTANDAR, nuevo, lee, pon, quita, activa, arregla, tiene, pulsadas, nuevaPulsacion, foto, nombreCorto,
+  global.GuinoMando = { CLAVE, PIEZAS, ESTANDAR, ARRIBA, deArriba, nuevo, lee, pon, quita, activa, arregla, tiene, pulsadas, nuevaPulsacion, foto, nombreCorto,
     carga: cargada, guarda, mandos, olvidaMemo() { memo = null; } };
 })(typeof window !== 'undefined' ? window : globalThis);
