@@ -31,12 +31,26 @@
 //             Guiño con ?ocultos en la dirección (no deja huella). Todas las fichas, ocultas o no, están en GuinoJuegos.todos.
 //
 // Un juego con url que la tablet no ha visto nunca llega envuelto: la consola enciende con Lazo y se desenvuelve al tocarlo.
-// Si se prefiere que lleguen ya abiertos, con la portada a la vista: llegaEnvuelto: false.
+// Si se prefiere que lleguen ya abiertos, con la portada a la vista: llegaEnvuelto: false. (Así está desde el estreno: Lazo
+// sale igual la primera vez, a pantalla completa, y luego el juego ya está a la vista; un solo envoltorio, no dos.)
+//
+// extras:   lo que Guiño tiene además de los juegos. false lo esconde del todo (ni botón, ni tecla, ni mando, ni aviso, ni fila,
+//           ni dirección que lo abra); lo guardado sigue ahí y se sigue guardando. Para volver a enseñar uno: ponerlo a true,
+//           montar y publicar. Para mirarlos todos sin tocar nada, abrir Guiño con ?extras en la dirección (no deja huella).
+//   album:      el álbum de cromos (botón «Álbum», flecha abajo o C, cruceta abajo), la fiesta de cromos nuevos y el aviso al jugar.
+//               Los cromos se guardan igual aunque esté escondido.
+//   noches:     Buenas noches: la luna del menú (de 20 a 6 h), flecha arriba o N, cruceta arriba y ?noches.
+//   cartas:     el sobre del menú y la fila «Cartas» de Ajustes.
+//   copia:      la fila «Copia de seguridad» de Ajustes y los enlaces #copia=.
+//   filaSinRed: la fila «Sin conexión» de Ajustes. Guiño funciona sin wifi igual: solo se esconde la fila.
+//   alEncender: la fila «Al encender» de Ajustes. Lo que ya estuviera elegido se sigue respetando.
+// GuinoJuegos.hay('album') dice si se ve.
 // Las portadas se rehacen con portadas/hacer/todas.sh (2560 px de lado; lo importante, en el centro).
 // Para añadir una al turno: sacarla con su guion de portadas/hacer y añadirla a `turno` aquí. Nada más.
 (function (global) {
   global.GuinoJuegos = {
-    llegaEnvuelto: true,
+    llegaEnvuelto: false,
+    extras: { album: false, noches: false, cartas: false, copia: false, filaSinRed: false, alEncender: false },
     todos: [
       // Marea Mansa va la primera: es su isla y ya juega en ella. Su partida vive en su nube (isla-umber.vercel.app): dentro
       // o fuera, es la misma. Montada (montar.sh, MAREA_MANSA=dentro) va en marea-mansa/ y se abre dentro; si no, su dirección.
@@ -71,4 +85,7 @@
   // Lo que se ve: todas menos las ocultas (con ?ocultos en la dirección, todas).
   let verOcultas = false; try { verOcultas = new URLSearchParams(global.location.search).has('ocultos'); } catch (e) {}
   global.GuinoJuegos.juegos = global.GuinoJuegos.todos.filter(j => verOcultas || !j.oculto);
+  // Los extras que se ven (con ?extras en la dirección, todos).
+  let verExtras = false; try { verExtras = new URLSearchParams(global.location.search).has('extras'); } catch (e) {}
+  global.GuinoJuegos.hay = id => verExtras || !!global.GuinoJuegos.extras[id];
 })(typeof window !== 'undefined' ? window : globalThis);

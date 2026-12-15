@@ -21,6 +21,8 @@
   const q = new URLSearchParams(global.location ? global.location.search : '');
   const DE_MUESTRA = q.get('cromos'), SIN_GUARDAR = !!DE_MUESTRA || q.has('prueba') || q.has('grabar');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Escondido (extras.album: false en juegos.js): ni botón, ni teclas, ni fiesta, ni aviso. Los cromos se guardan igual.
+  const SE_VE = !global.GuinoJuegos || !global.GuinoJuegos.hay || global.GuinoJuegos.hay('album');
 
   // ---------- lo guardado (o el de muestra, que no se guarda) ----------
   let memoria = null;
@@ -209,7 +211,7 @@
   // Los juegos de dentro avisan con un mensaje (cromos.js). Solo de la misma dirección y de un marco de esta página.
   if (global.addEventListener) global.addEventListener('message', e => {
     try {
-      const m = e.data; if (!m || m.guino !== 'cromo' || e.origin !== global.location.origin || e.source === global) return;
+      const m = e.data; if (!SE_VE || !m || m.guino !== 'cromo' || e.origin !== global.location.origin || e.source === global) return;
       avisa(String(m.juego), String(m.id));
     } catch (er) {}
   });
@@ -229,12 +231,12 @@
   function monta(o) {
     ctx = { ...ctx, ...o };
     const abre = conMando => {
-      if (!JUEGOS.length || !ctx.libre()) return false;
+      if (!SE_VE || !JUEGOS.length || !ctx.libre()) return false;
       suena('abre'); const c = abreAlbum();
       if (conMando) { PA.mando({}); PA.enfoca(c.querySelector('[data-pagina].pg-si'), true); }   // abierto con el mando: el foco, a la vista
       return true;
     };
-    if (JUEGOS.length) ponBoton(abre);
+    if (SE_VE && JUEGOS.length) ponBoton(abre);
     return {
       abre,
       /** Cada cuadro: enseña o esconde el botón y, si toca, celebra los nuevos. */
@@ -245,6 +247,7 @@
       },
       /** Se ha enseñado el menú: si hay cromos por celebrar, se celebran en cuanto el menú esté quieto. */
       alMenu(deVuelta) {
+        if (!SE_VE) return;
         const n = C.nuevos(lee(), VISTA).length;
         if (boton) { boton.classList.toggle('cr-hay', n > 0); boton.querySelector('b').textContent = n || ''; }
         pendiente = n ? Date.now() + (deVuelta ? 700 : 1800) : null;

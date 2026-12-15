@@ -8,6 +8,8 @@
   const COL = { turq: '#2ec4b6', turqClaro: '#8be8dc', turqOsc: '#1e9f93', crema: '#f6ecd9', tinta: '#06302c', rojo: '#e2725b' };
   const FUENTE = 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif';
   const doc = global.document;
+  // Lo que tiene además de los juegos y si se ve (extras en juegos.js; sin juegos.js, todo).
+  const hay = id => !global.GuinoJuegos || !global.GuinoJuegos.hay || global.GuinoJuegos.hay(id);
   const ARO = `<svg class="pg-aros" viewBox="0 0 120 56" aria-hidden="true"><circle cx="31" cy="28" r="22"/><circle cx="89" cy="28" r="22"/></svg>`;
 
   // ---------- el aspecto ----------
@@ -184,7 +186,7 @@
       <div class="pg-filas">
         <div class="pg-fila"><span class="pg-et">Tu nombre</span><div><span class="pg-valor">${p.nombre ? esc(p.nombre) : '<span style="opacity:.5">sin nombre</span>'}</span><button class="pg-b" data-que="nombre">Cambiar</button></div></div>
         <div class="pg-fila"><span class="pg-et">Sonido</span>${grupo('sonido')}</div>
-        <div class="pg-fila"><span class="pg-et">Al encender</span>${grupo('encendido')}</div>
+        ${hay('alEncender') ? `<div class="pg-fila"><span class="pg-et">Al encender</span>${grupo('encendido')}</div>` : ''}
         ${EXTRAS.map(x => `<div class="pg-fila"><span class="pg-et">${esc(x.et)}</span><div><button class="pg-b" data-extra="${esc(x.id)}">${esc(x.boton)}</button></div></div>`).join('')}
       </div>
       <div class="pg-botones">
@@ -209,7 +211,7 @@
   function confirma(o) {
     const c = abre(`${ARO}
       <div class="pg-titulo">¿Empezar de cero?</div>
-      <p class="pg-sub" style="opacity:.85">Guiño olvidará en este dispositivo tu nombre, los ajustes, qué juegos has abierto y qué cartas has leído,
+      <p class="pg-sub" style="opacity:.85">Guiño olvidará en este dispositivo tu nombre, los ajustes${hay('cartas') ? ', qué juegos has abierto y qué cartas has leído' : ' y qué juegos has abierto'},
         y se encenderá como la primera vez.<br><b>Las partidas de los juegos no se borran.</b></p>
       <div class="pg-botones">
         <button class="pg-b pg-si" data-que="no" data-primero="1">No, volver</button>

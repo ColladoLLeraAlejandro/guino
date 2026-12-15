@@ -72,7 +72,9 @@
     c.querySelector('[data-que="volver"]').addEventListener('click', () => { pinta = null; vuelve(); });
     const b = c.querySelector('[data-que="volver"]'); if (P.enMando()) P.enfoca(b, true); else try { b.focus({ preventScroll: true }); } catch (e) {}
   }
-  function arranca() { if (PA()) PA().extra({ id: 'sinred', et: 'Sin conexión', boton: 'Ver', abre: pantalla }); }
+  // La fila se esconde con extras.filaSinRed: false (juegos.js); lo de guardar para sin wifi sigue igual.
+  const seVe = () => !global.GuinoJuegos || !global.GuinoJuegos.hay || global.GuinoJuegos.hay('filaSinRed');
+  function arranca() { if (PA() && seVe()) PA().extra({ id: 'sinred', et: 'Sin conexión', boton: 'Ver', abre: pantalla }); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', arranca); else arranca();
 
   global.GuinoSinRed = { estado: () => ({ ...est }), alDormir: () => ponNueva(), texto };

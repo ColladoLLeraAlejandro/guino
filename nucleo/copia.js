@@ -241,7 +241,9 @@
     desdeTexto(m[1]).then(c => confirma(c, cerrar)).catch(e => error(cerrar, e.message));
   }
 
-  if (global.document) {
+  // Escondida (extras.copia: false en juegos.js): ni fila en Ajustes ni enlaces #copia=.
+  const seVe = () => !global.GuinoJuegos || !global.GuinoJuegos.hay || global.GuinoJuegos.hay('copia');
+  if (global.document && seVe()) {
     if (PA()) PA().extra({ id: 'copia', et: 'Copia de seguridad', boton: 'Abrir', abre: pantalla });
     global.addEventListener('load', alAbrir);
   }

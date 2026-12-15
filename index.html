@@ -61,7 +61,8 @@
   'use strict';
   const G = window.Guino, M = window.Menu, PF = window.GuinoPerfil, PA = window.GuinoPantallas, NO = window.GuinoNoches, R = window.Reparto, TU = window.Turno,
     CAT = window.GuinoLlegadas ? window.GuinoLlegadas.aplica(window.GuinoJuegos) : window.GuinoJuegos,   // lo que aún no ha llegado (llega:), como caja cerrada
-    FECHAS = window.GuinoFechas || [];
+    FECHAS = window.GuinoFechas || [],
+    HAY = id => !window.GuinoJuegos.hay || window.GuinoJuegos.hay(id);   // los extras que se ven (extras en juegos.js; ?extras, todos)
   const q = new URLSearchParams(location.search), GRABAR = q.has('grabar'), PRUEBA = GRABAR || q.has('prueba');
   const cv = document.getElementById('escena'), ctx = cv.getContext('2d'), sonda = document.getElementById('sonda');
   const CLAVE = 'guino.recuerdo', CLAVE_TURNO = 'guino.portadas', SALIDA = 'guino.salida', PAUSA = .45, MEDIA_HORA = 30 * 60e3;
@@ -210,7 +211,7 @@
     else { E.tLlegada = t; E.llegada = { cand: eleccion.cand, nav: nav(), t: G.CAND[eleccion.cand].dur + PAUSA, oc: ocToque }; suena('llegada', { n: items.length, sel: E.sel }); }
     etiqueta();
     if (faltaNombre() && !PA.abierta()) pideNombre(false, () => {});   // al menú sin pasar por el encendido: se pregunta aquí
-    else if (q.has('noches')) setTimeout(abreNoches, deVuelta ? 400 : 1500);
+    else if (q.has('noches') && HAY('noches')) setTimeout(abreNoches, deVuelta ? 400 : 1500);
     album.alMenu(deVuelta);                                              // cromos nuevos: se celebran en cuanto el menú esté quieto
   }
 
@@ -241,7 +242,7 @@
     alCerrar() { suena('vuelta'); pad.ok = true; pad.sel = true; pad.dy = 1; try { cv.focus({ preventScroll: true }); } catch (e) {} } });
 
   // ---------- Buenas noches (noches.js): la luna del menú, solo de noche ----------
-  const deNoche = () => NO.deNoche(momento().h);
+  const deNoche = () => HAY('noches') && NO.deNoche(momento().h);   // escondida (extras.noches: false): nunca es de noche para ella
   function abreNoches() {
     if (fase !== 'menu' || PA.abierta() || NO.abierta() || juego || E.tEntra != null || !deNoche()) return;
     suena('abre');
@@ -249,7 +250,7 @@
       audio: () => (ac && ac.state === 'running' ? { ac, salida } : null),
       alCerrar() { pad.ok = true; pad.dy = leeMando().dy; try { cv.focus({ preventScroll: true }); } catch (e) {} } });
   }
-  const lunaBoton = NO.boton(() => { despiertaAudio(); abreNoches(); });
+  const lunaBoton = HAY('noches') ? NO.boton(() => { despiertaAudio(); abreNoches(); }) : { ve() {} };
 
   function etiqueta() {
     const it = items[E.sel];
@@ -269,7 +270,8 @@
     if (E.tAbre[it.id] != null && t - E.tAbre[it.id] < M.DUR.abre) return;
     if (it.tipo === 'dormido' || (it.tipo === 'juego' && navigator.onLine === false && !GRABAR)) { E.tNo = t; suena('no'); return; }   // aún no ha llegado, o no hay wifi
     if (it.tipo === 'regalo') { E.tAbre[it.id] = t; it.tipo = 'juego'; recuerdo = R.estrena(recuerdo, it.id); guarda(); suena('abre'); etiqueta(); return; }
-    E.tEntra = t; suena('entra'); recuerdo = R.entra(recuerdo, it.id); guarda();
+    // (llegaEnvuelto: false: no hay que desenvolverlo, pero al entrar queda como estrenado, igual que si se hubiera abierto el papel)
+    E.tEntra = t; suena('entra'); recuerdo = R.entra(it.suyo ? recuerdo : R.estrena(recuerdo, it.id), it.id); guarda();
   }
   function salir() {
     fase = 'fuera'; tFuera = ahora(); destino = items[E.sel].dentro || items[E.sel].url;
@@ -383,7 +385,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey || juego || PA.abierta() || NO.abierta()) return;
     if (e.target && e.target.id === 'pg-abre') return;                  // Tab hasta el botón de Ajustes e Intro: lo abre
     if ((e.key === 'Escape' || e.key === 'o' || e.key === 'O') && fase === 'menu') { e.preventDefault(); abreAjustes(); return; }   // O (o Escape, fuera de pantalla completa): los ajustes
-    if ((e.key === 'ArrowDown' || e.key === 'c' || e.key === 'C') && fase === 'menu') { e.preventDefault(); E.mando = false; album.abre(); return; }   // el álbum de cromos
+    if ((e.key === 'ArrowDown' || e.key === 'c' || e.key === 'C') && fase === 'menu' && HAY('album')) { e.preventDefault(); E.mando = false; album.abre(); return; }   // el álbum de cromos
     if ((e.key === 'ArrowUp' || e.key === 'n' || e.key === 'N') && fase === 'menu' && deNoche()) { e.preventDefault(); despiertaAudio(); E.mando = false; abreNoches(); return; }   // flecha arriba o N: Buenas noches
     const k = e.key, ok = k === 'Enter' || k === ' ', izq = k === 'ArrowLeft' || k === 'a', der = k === 'ArrowRight' || k === 'd';
     if (!ok && !izq && !der) return; e.preventDefault(); if (e.repeat && ok) return;
@@ -421,7 +423,7 @@
       Object.assign(pad, { dx: m.dx, dy: m.dy, a: m.a, b: m.b, ok: m.ok, sel: m.sel, rep: Infinity }); return;
     }
     if (m.sel && !pad.sel && fase === 'menu') { E.mando = true; abreAjustes(); }
-    if (m.dy > 0 && pad.dy <= 0 && fase === 'menu') { E.mando = true; album.abre(true); }   // cruceta abajo: el álbum de cromos
+    if (m.dy > 0 && pad.dy <= 0 && fase === 'menu' && HAY('album')) { E.mando = true; album.abre(true); }   // cruceta abajo: el álbum de cromos
     if (m.dy < 0 && pad.dy >= 0 && fase === 'menu' && deNoche()) { E.mando = true; pad.dy = m.dy; abreNoches(); return; }   // cruceta arriba: Buenas noches
     pad.sel = m.sel; pad.dy = m.dy; pad.a = m.a; pad.b = m.b;
     if (m.dx !== pad.dx) { pad.dx = m.dx; if (m.dx) { E.mando = true; mover(m.dx); pad.rep = t + .42; } }

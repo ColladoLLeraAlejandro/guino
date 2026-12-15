@@ -258,7 +258,7 @@
 
     // Los puntos: cuántos hay y por cuál vas. Hueco, el que aún no ha llegado.
     const pa = tramo(ll, 1.0, 1.35) * sale, pr = L.u * .0085, paso = pr * 4.4;
-    if (pa > 0) {
+    if (pa > 0 && n > 1) {                                                   // con un juego solo, ninguno
       ctx.save(); ctx.globalAlpha *= pa;
       E.items.forEach((it, i) => {
         const s = clamp(1 - Math.abs(i - pos)), px = L.cx + (i - (n - 1) / 2) * paso;

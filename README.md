@@ -20,19 +20,7 @@
 <table>
   <tr>
     <td width="50%"><img src="capturas/3-terrible.jpg" alt="Terrible"></td>
-    <td width="50%"><img src="capturas/4-friolera.jpg" alt="Friolera"></td>
-  </tr>
-  <tr>
-    <td><b>Terrible</b>. Eres la cabra de una casa de pueblo encalada: topetazos, mordiscos, balidos y, cuando conviene, hacerse la buena.</td>
-    <td><b>Friolera</b>. Una yeti bajita y muy friolera baja de noche al pueblo a por una manta, sin que la pillen.</td>
-  </tr>
-  <tr>
-    <td><img src="capturas/5-comisaria.jpg" alt="Comisaría en la estantería"></td>
-    <td></td>
-  </tr>
-  <tr>
-    <td><b>Comisaría</b>. Un caso policial para dos, por capítulos, en el Grupo de Homicidios de Valdeoro.</td>
-    <td><b>Marea Mansa</b>. Una isla tranquila. Está en la estantería, pero se abre en su propia web.</td>
+    <td width="50%"><b>Terrible</b>. Eres la cabra de una casa de pueblo encalada: topetazos, mordiscos, balidos y, cuando conviene, hacerse la buena.</td>
   </tr>
 </table>
 

@@ -138,7 +138,9 @@
     setInterval(ve, 250);
     fetch(ARCHIVO, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).then(j => { cartas = limpia(j); cargadas = true; ve(); }).catch(() => { cargadas = true; });
   }
-  if (doc) {
+  // Escondidas (extras.cartas: false en juegos.js): ni sobre ni fila en Ajustes.
+  const seVe = () => !global.GuinoJuegos || !global.GuinoJuegos.hay || global.GuinoJuegos.hay('cartas');
+  if (doc && seVe()) {
     if (PA()) PA().extra({ id: 'cartas', et: 'Cartas', boton: 'Abrir el cajón', abre: abreCajon });
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', arranca); else arranca();
   }
