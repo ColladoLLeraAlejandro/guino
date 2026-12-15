@@ -20,7 +20,11 @@
 <table>
   <tr>
     <td width="50%"><img src="capturas/3-terrible.jpg" alt="Terrible"></td>
-    <td width="50%"><b>Terrible</b>. Eres la cabra de una casa de pueblo encalada: topetazos, mordiscos, balidos y, cuando conviene, hacerse la buena.</td>
+    <td width="50%"><img src="capturas/5-comisaria.jpg" alt="Comisaría en la estantería"></td>
+  </tr>
+  <tr>
+    <td><b>Terrible</b>. Eres la cabra de una casa de pueblo encalada: topetazos, mordiscos, balidos y, cuando conviene, hacerse la buena.</td>
+    <td><b>Comisaría</b>. Un caso policial para dos, por capítulos, en el Grupo de Homicidios de Valdeoro.</td>
   </tr>
 </table>
 

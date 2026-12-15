@@ -27,12 +27,14 @@
 <div id="sonda"></div>
 <script src="fechas.js"></script>
 <script src="juegos.js"></script>
+<script src="nucleo/llaves.js"></script>
 <script src="dentro.js"></script>
 <script src="guino.js"></script>
 <script src="reparto.js"></script>
 <script src="turno.js"></script>
 <script src="menu.js"></script>
 <script src="perfil.js"></script>
+<script src="mando.js"></script>
 <script src="pantallas.js"></script>
 <script src="nucleo/qrcode.js"></script>
 <script src="nucleo/copia.js"></script>
@@ -301,11 +303,17 @@
     try { history.pushState({ guinoJuego: it.id }, ''); } catch (e) {}
   }
   // El mando dentro del marco: si el juego no ve ninguno, se le pasan los que ve Guiño.
+  // Si un mando conectado tiene sus botones colocados en Ajustes (mando.js), el juego recibe siempre los de Guiño, arreglados.
   function puente(f) {
     try {
       const nv = f.contentWindow.navigator; if (!nv || nv.__guino) return;
       const suyo = typeof nv.getGamepads === 'function' ? nv.getGamepads.bind(nv) : () => [];
       Object.defineProperty(nv, 'getGamepads', { configurable: true, value: () => {
+        const MD = window.GuinoMando;
+        if (MD) try {
+          const mios = navigator.getGamepads ? [...navigator.getGamepads()] : [];
+          if (mios.some(p => p && p.connected && MD.tiene(p))) return mios.map(p => (p ? MD.arregla(p) : p));
+        } catch (e) {}
         let a = []; try { a = [...suyo()]; } catch (e) {}
         if (a.some(p => p && p.connected)) return a;
         try { return navigator.getGamepads ? [...navigator.getGamepads()] : a; } catch (e) { return a; }
@@ -400,6 +408,7 @@
   function leeMando() {
     let pads = []; try { pads = navigator.getGamepads ? [...navigator.getGamepads()].filter(Boolean) : []; } catch (e) {}
     if (mandoFalso) pads = [mandoFalso];
+    if (window.GuinoMando) pads = pads.map(p => window.GuinoMando.arregla(p));   // los botones colocados en Ajustes (mando.js)
     let dx = 0, dy = 0, ok = false, a = false, bb = false, sel = false;
     for (const p of pads) {
       const b = i => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > .5)), ax = p.axes || [];

@@ -13,7 +13,7 @@
   'use strict';
   const doc = global.document, C = global.GuinoCromos, PA = global.GuinoPantallas;
   const LISTA = global.GuinoCromosLista || {};
-  const JUEGOS = ((global.GuinoJuegos && global.GuinoJuegos.juegos) || []).filter(j => LISTA[j.id] && LISTA[j.id].length);
+  const JUEGOS = ((global.GuinoJuegos && global.GuinoJuegos.juegos) || []).filter(j => j.url && LISTA[j.id] && LISTA[j.id].length);   // (una caja cerrada, de llave o de fecha, no tiene página)
   // Lo que cuenta y se celebra: solo los juegos que se ven (los ocultos de juegos.js, no). Lo guardado no se toca.
   const VISTA = Object.fromEntries(JUEGOS.map(j => [j.id, LISTA[j.id]]));
   const COL = { turq: '#2ec4b6', turqClaro: '#8be8dc', crema: '#f6ecd9', tinta: '#06302c', oro: '#ffd166' };

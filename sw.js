@@ -9,7 +9,7 @@
 // - Las partidas no se tocan nunca: viven en la memoria de la página (localStorage, IndexedDB), no en estas cajas.
 // - cartas/cartas.json va primero por la red (3 s como mucho) y, sin red, de la caja: así una carta nueva sale en cuanto se publica.
 'use strict';
-const VERSION = 'a97dcb7a';   // montar.sh pone aquí el commit
+const VERSION = 'd78cea07';   // montar.sh pone aquí el commit
 const CAJA = 'guino-' + VERSION, PREFIJO = 'guino-', INDICE = '__indice__';
 const BASE = new URL('./', self.location).href;
 const PRIMERO_RED = ['cartas/cartas.json'];

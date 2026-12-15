@@ -1,6 +1,6 @@
 // Guiño: las dos pantallas que van encima del menú, hechas con sus colores, su letra y sus aros:
 //   - la pregunta del nombre (la primera vez, o «Cambiar» desde los ajustes);
-//   - los ajustes (nombre, sonido, encendido y «empezar de cero en este dispositivo», con su confirmación).
+//   - los ajustes (nombre, sonido, encendido, mando y «empezar de cero en este dispositivo», con su confirmación).
 // Van con dedo, teclado y mando. index.html les pasa el mando ya leído con GuinoPantallas.mando({ dx, dy, ok, atras }) y
 // les da los sonidos del menú (suena). No guardan nada: avisan con alAcabar / alCambiar / alOlvidar y lo guarda index.html.
 (function (global) {
@@ -62,6 +62,14 @@
   #pg-abre.pg-ve { display: flex; }
   #pg-abre .pg-tecla-mando { display: none; opacity: .7; font-size: 12px; border: 1.5px solid rgba(246,236,217,.4); border-radius: 6px; padding: 0 5px; }
   #pg-abre.pg-mando .pg-tecla-mando { display: inline; }
+  .pg-mando-de { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .pg-tenue { opacity: .6; font-weight: 700; font-size: clamp(14px, 2.4vmin, 18px); }
+  .pg-luces { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+  .pg-luz { font: 800 clamp(12px, 2vmin, 15px) ${FUENTE}; min-width: 2.2em; padding: .3em .5em; border-radius: 9px; text-align: center;
+    background: rgba(246,236,217,.08); border: 1.5px solid rgba(246,236,217,.22); color: rgba(246,236,217,.75); transition: background .08s; }
+  .pg-luz.pg-on { background: ${COL.turq}; border-color: ${COL.turqClaro}; color: ${COL.tinta}; box-shadow: 0 0 12px rgba(139,232,220,.6); }
+  .pg-pide { font-weight: 800; font-size: clamp(26px, 6vmin, 46px); color: ${COL.turqClaro}; margin: 10px 0 4px; }
+  .pg-cuenta { font-weight: 700; font-size: clamp(13px, 2.2vmin, 16px); opacity: .6; }
   `;
   let estilo = null;
   function ponEstilo() { if (estilo) return; estilo = doc.createElement('style'); estilo.textContent = css; doc.head.appendChild(estilo); }
@@ -112,7 +120,7 @@
   }
   /** El mando, ya leído por index.html: flancos de cruceta (dx, dy), A (ok) y B (atras). */
   function mando({ dx = 0, dy = 0, ok = false, atras: b = false }) {
-    if (!capa) return;
+    if (!capa || (ops && ops.sinMando)) return;   // (sinMando: la pantalla lee el mando ella sola, p. ej. «Cambiar botones»)
     if (!enMando) {
       enMando = true; capa.classList.add('pg-mando');
       const t = capa.querySelector('.pg-tecla'); if (t && !enfocado()) { enfoca(t, true); return; }   // el nombre: a las letras
@@ -187,6 +195,7 @@
         <div class="pg-fila"><span class="pg-et">Tu nombre</span><div><span class="pg-valor">${p.nombre ? esc(p.nombre) : '<span style="opacity:.5">sin nombre</span>'}</span><button class="pg-b" data-que="nombre">Cambiar</button></div></div>
         <div class="pg-fila"><span class="pg-et">Sonido</span>${grupo('sonido')}</div>
         ${hay('alEncender') ? `<div class="pg-fila"><span class="pg-et">Al encender</span>${grupo('encendido')}</div>` : ''}
+        ${global.GuinoMando ? '<div class="pg-fila" data-fila="mando"></div>' : ''}
         ${EXTRAS.map(x => `<div class="pg-fila"><span class="pg-et">${esc(x.et)}</span><div><button class="pg-b" data-extra="${esc(x.id)}">${esc(x.boton)}</button></div></div>`).join('')}
       </div>
       <div class="pg-botones">
@@ -204,6 +213,7 @@
       c.querySelectorAll(`[data-ajuste="${k}"]`).forEach(x => { const si = x === b; x.classList.toggle('pg-si', si); x.setAttribute('aria-checked', si); });
       o.alCambiar({ [k]: v });
     }));
+    const filaM = c.querySelector('[data-fila="mando"]'); if (filaM) vigilaMando(c, filaM, o);
     if (enMando) enfoca(c.querySelector('[data-primero]'), true);
     else if (!dedo()) try { c.querySelector('[data-primero]').focus({ preventScroll: true }); } catch (e) {}   // teclado: Intro, Tab y flechas
     return c;
@@ -222,6 +232,75 @@
     // el foco empieza en «No» (también con teclado: Intro no borra nada sin querer)
     enfoca(c.querySelector('[data-que="no"]'), true); if (!enMando) quitaFoco();
     try { c.querySelector('[data-que="no"]').focus({ preventScroll: true }); } catch (e) {}
+    return c;
+  }
+
+  // ---------- el mando: probarlo y cambiar sus botones (las reglas y lo guardado, en mando.js) ----------
+  // La fila de Ajustes mira el mando en cada cuadro: sin mando, pide que se pulse algo (el navegador no lo enseña antes);
+  // con mando, su nombre, las diez piezas que se encienden al pulsar (ya con la colocación guardada) y los dos botones.
+  const LUCES = { a: 'A', b: 'B', x: 'X', y: 'Y', start: 'Start', select: 'Select', arriba: '↑', abajo: '↓', izq: '←', der: '→' };
+  function vigilaMando(c, fila, o) {
+    const MD = global.GuinoMando;
+    function pinta() {
+      const pad = MD.mandos()[0] || null, clave = pad ? pad.id + '|' + MD.tiene(pad) : '-';
+      if (fila.dataset.clave !== clave) {
+        const f = fila.querySelector('.pg-foco'), que = f && f.dataset.que;
+        fila.dataset.clave = clave;
+        fila.innerHTML = '<span class="pg-et">Mando</span>' + (!pad ? '<span class="pg-tenue" data-mando="sin">Pulsa un botón del mando</span>'
+          : `<div class="pg-mando-de"><span class="pg-valor" data-mando="nombre">${esc(MD.nombreCorto(pad.id))}</span>
+            <div class="pg-luces" aria-label="Lo que pulsas se enciende">${MD.PIEZAS.map(([k]) => `<span class="pg-luz" data-luz="${k}">${LUCES[k]}</span>`).join('')}</div>
+            <div class="pg-grupo"><button class="pg-b" data-que="cambia">Cambiar botones</button>${MD.tiene(pad) ? '<button class="pg-b" data-que="como">Como venía</button>' : ''}</div></div>`);
+        if (que) enfoca(fila.querySelector(`[data-que="${que}"]`) || fila.querySelector('[data-que="cambia"]'), true);
+      }
+      if (pad) { const on = MD.pulsadas(MD.arregla(pad)); fila.querySelectorAll('[data-luz]').forEach(l => l.classList.toggle('pg-on', !!on[l.dataset.luz])); }
+    }
+    fila.addEventListener('click', e => {
+      const b = e.target.closest('[data-que]'), pad = MD.mandos()[0]; if (!b || !pad) return;
+      if (b.dataset.que === 'cambia') cambiaBotones(o, pad.id);
+      else if (b.dataset.que === 'como') { MD.guarda(MD.quita(MD.carga(), pad.id)); suena('mueve', { i: 0 }); pinta(); }
+    });
+    (function bucle() { if (capa !== c) return; pinta(); global.requestAnimationFrame(bucle); })();
+  }
+  // «Cambiar botones»: pide una a una las diez piezas; cada una, con lo que se pulse en el mando (botón o eje). «Saltar» la deja
+  // como venía. Escape o «Cancelar» salen sin guardar (el mando aquí no maneja la pantalla, para no quedarse encerrado).
+  function cambiaBotones(o, id) {
+    const MD = global.GuinoMando, col = {}; let paso = 0;
+    const busca = () => MD.foto(MD.mandos().find(p => p.id === id) || null);
+    const c = abre(`${ARO}
+      <div class="pg-titulo">Cambiar botones</div>
+      <p class="pg-sub">${esc(MD.nombreCorto(id))}</p>
+      <div class="pg-pide" aria-live="polite" data-mando="pide"></div>
+      <div class="pg-cuenta" data-mando="cuenta"></div>
+      <div class="pg-botones">
+        <button class="pg-b" data-que="saltar">Saltar</button>
+        <button class="pg-b pg-ojo" data-que="cancelar">Cancelar</button>
+      </div>
+      <div class="pg-pie">Pulsa en el mando lo que se pide. «Cancelar» o Escape: sale sin guardar.</div>`,
+      { cual: 'mando', suena: o.suena, sinMando: true, atras: () => ajustes(o) });
+    const pide = c.querySelector('[data-mando="pide"]'), cuenta = c.querySelector('[data-mando="cuenta"]');
+    function muestra() {
+      const [k, nom] = MD.PIEZAS[paso];
+      pide.textContent = 'Pulsa ' + (['arriba', 'abajo', 'izq', 'der'].includes(k) ? nom.toLowerCase() + ' en la cruceta' : nom);
+      pide.dataset.pieza = k; cuenta.textContent = `${paso + 1} de ${MD.PIEZAS.length}`;
+    }
+    function avanza() {
+      if (++paso < MD.PIEZAS.length) { muestra(); return; }
+      if (Object.keys(col).length) MD.guarda(MD.pon(MD.carga(), id, col));
+      suena('abre'); ajustes(o);
+    }
+    c.querySelector('[data-que="saltar"]').addEventListener('click', () => { suena('mueve', { i: paso }); avanza(); });
+    c.querySelector('[data-que="cancelar"]').addEventListener('click', () => ajustes(o));
+    muestra();
+    const base = busca(); let antes = base;   // lo que ya esté pulsado al abrir (la A con que se ha entrado) no cuenta
+    (function bucle() {
+      if (capa !== c) return;
+      const ahora = busca(), x = ahora && MD.nuevaPulsacion(antes, ahora, base); if (ahora) antes = ahora;
+      if (x) {
+        if (Object.values(col).some(y => JSON.stringify(y) === JSON.stringify(x))) suena('no');   // ya hace otra cosa
+        else { col[MD.PIEZAS[paso][0]] = x; suena('mueve', { i: paso }); avanza(); }
+      }
+      global.requestAnimationFrame(bucle);
+    })();
     return c;
   }
 

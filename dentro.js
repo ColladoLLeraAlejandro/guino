@@ -1,2 +1,2 @@
-// Escrito por montar.sh (a97dcb7a): estos juegos están dentro, en su subcarpeta (la de `dentro` en juegos.js).
+// Escrito por montar.sh (d78cea07): estos juegos están dentro, en su subcarpeta (la de `dentro` en juegos.js).
 window.GuinoDentro = ['terrible', 'friolera', 'comisaria', 'marea-mansa', 'ds'];

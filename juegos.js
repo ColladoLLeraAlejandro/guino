@@ -24,6 +24,12 @@
 //             («Llega el 6 de enero · faltan 25 días»). Ese día, si tiene url, aparece envuelto y con Lazo, como cualquier juego
 //             nuevo. Sin url, la caja se queda cerrada. La regla, en nucleo/llegadas.js.
 //
+//   llave:    'palabra': un regalo cerrado con llave. Sin ella sale como la caja cerrada de `llega` (sin url, portada, nombre, turno
+//             ni luz), con «Un regalo» y «se abre más adelante» debajo, y nadie la anuncia. Se abre entrando una vez en Guiño con
+//             ?llave=palabra (sin mayúsculas ni tildes); el aparato la guarda (guino.llaves) y desde entonces el juego llega como
+//             cualquier juego nuevo, con Lazo. «Empezar de cero» no la borra. Con `llega` también, vale cualquiera de las dos.
+//             La regla, en nucleo/llaves.js.
+//
 //   yaLoTiene: true si es un juego que ella ya tenía antes de la consola. No llega envuelto ni trae Lazo: está abierto desde el primer día.
 //
 //   oculto:   true para guardar una ficha sin que se vea: no sale en el menú, ni en el álbum, ni la anuncia nadie. Para sacarla,
@@ -62,17 +68,18 @@
         ] },
       { id: 'terrible', nombre: 'Terrible', url: 'https://terrible-consola.vercel.app', portada: 'portadas/terrible.jpg', luz: '255,212,120', deCasa: 'terrible', turno: [], vuelta: true,
         dentro: 'terrible/index.html' },
+      // Comisaría: el caso para dos, con su portada «Flexo». Va siempre dentro de Guiño: montar.sh lo
+      // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
+      { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
+        dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [] },
+      // Friolera: el regalo cerrado con llave (la última). Sin la llave, caja cerrada «Un regalo · se abre más adelante».
       { id: 'friolera', nombre: 'Friolera', url: 'https://friolera.vercel.app/monte.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
-        dentro: 'friolera/monte.html', oculto: true,
+        dentro: 'friolera/monte.html', llave: 'abrigate',
         deCasa: 'puntillas', turno: [
           { id: 'pillada', portada: 'portadas/friolera-pillada.jpg', cuando: 'noche' },
           { id: 'nieve', portada: 'portadas/friolera-nieve.jpg' },
           { id: 'tiritando', portada: 'portadas/friolera-tiritando.jpg', cuando: 'frio' },
         ] },
-      // Comisaría: el caso para dos, con su portada «Flexo». Va siempre dentro de Guiño: montar.sh lo
-      // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
-      { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
-        dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [], oculto: true },
       // Ejemplo de lo próximo que llega, oculto. Para usarlo: pon aquí el juego (nombre, url, portada…), la fecha en `llega` y
       // quita `oculto: true`. Hasta ese día sale como caja cerrada con la fecha; ese día llega envuelto, con Lazo.
       { id: 'por-abrir-1', llega: '2027-01-06', oculto: true },
