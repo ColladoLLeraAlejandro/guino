@@ -73,6 +73,10 @@
       // compila (npm run construir:dos) en comisaria/; en Guiño sola, ahí hay una página de relleno que solo sabe volver.
       { id: 'comisaria', nombre: 'Comisaría', url: 'comisaria/dos.html', portada: 'portadas/comisaria.jpg', luz: '255,207,138', vuelta: true,
         dentro: 'comisaria/dos.html', ojo: 'comisaria.ojo', deCasa: 'flexo', turno: [] },
+      // El golpe: ocho golpes para dos, juntos o cada uno en su aparato (sala con enlace). Hace falta mando o teclado: el juego lo dice si no los hay.
+      // montar.sh lo compila en golpe/ del mismo commit; con la web de siempre se juega junto si las dos salen del mismo código.
+      { id: 'golpe', nombre: 'El golpe', url: 'https://colladolleraalejandro.github.io/golpe/', portada: 'portadas/golpe.jpg', luz: '255,206,96', vuelta: true,
+        dentro: 'golpe/index.html', deCasa: 'huevo', turno: [] },
       // Friolera: el regalo cerrado con llave (la última). Sin la llave, caja cerrada «Un regalo · se abre más adelante».
       { id: 'friolera', nombre: 'Friolera', url: 'https://friolera.vercel.app/monte.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
         dentro: 'friolera/monte.html', llave: 'abrigate',
