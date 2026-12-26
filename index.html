@@ -119,7 +119,7 @@
 
   // ---------- los juegos ----------
   // De cada juego se carga solo la portada que toca. Si cambia (al dormirse y despertar otro día), la nueva entra cuando ha cargado.
-  const items = CAT.juegos.map(j => ({ id: j.id, nombre: j.nombre || '', url: j.url || null, luz: j.luz || '46,196,182', suyo: !!j.yaLoTiene, vuelta: !!j.vuelta,
+  const items = CAT.juegos.map(j => ({ id: j.id, nombre: j.nombre || '', url: j.url || null, luz: j.luz || '46,196,182', suyo: !!j.yaLoTiene, envuelto: !!j.envuelto, vuelta: !!j.vuelta,
     dentro: j.dentro && (window.GuinoDentro || []).includes(j.id) ? j.dentro : null, ojo: j.ojo || null, linea: '', cartel: j.cartel || '', faltan: j.faltan || '', img: null, src: null, tipo: 'dormido' }));
   // La línea de «dónde os quedasteis» que deja el juego (ojo: en juegos.js). Se lee cada vez que se enseña el menú.
   function leeLineas() {
@@ -141,7 +141,12 @@
   }
   cargaPortadas();
   // 'dormido': aún no ha llegado. 'regalo': envuelto, por desenvolver. 'juego': abierto (lo que ya era suyo lo está desde el primer día).
-  function ponTipos() { for (const it of items) it.tipo = !it.url ? 'dormido' : it.suyo || CAT.llegaEnvuelto === false || recuerdo.estrenados.includes(it.id) ? 'juego' : 'regalo'; }
+  // Envueltos llegan todos (llegaEnvuelto) o solo los que lo dicen en su ficha (envuelto: true). El que ya se abrió con su llave (nucleo/llaves.js) no se vuelve a envolver.
+  function conLlave() { const K = window.GuinoLlaves; try { return K ? K.lee(localStorage.getItem(K.CLAVE)) : []; } catch (e) { return []; } }
+  function ponTipos() {
+    const abiertos = [...recuerdo.estrenados, ...conLlave()];
+    for (const it of items) it.tipo = !it.url ? 'dormido' : it.suyo || (CAT.llegaEnvuelto === false && !it.envuelto) || abiertos.includes(it.id) ? 'juego' : 'regalo';
+  }
 
   // ---------- el estado ----------
   // fase: 'dormida' (espera el toque) → 'encendido' → 'menu' → 'fuera' (se ha ido a un juego)

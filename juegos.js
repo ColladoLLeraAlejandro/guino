@@ -30,6 +30,9 @@
 //             cualquier juego nuevo, con Lazo. «Empezar de cero» no la borra. Con `llega` también, vale cualquiera de las dos.
 //             La regla, en nucleo/llaves.js.
 //
+//   envuelto: true: sale envuelto en su papel, con moño y sin nombre, hasta que se toca (aunque llegaEnvuelto sea false para los demás).
+//             Desenvuelto, se queda abierto. Si lleva llave, o la llevó, quien lo abrió con ella no lo ve envuelto otra vez.
+//
 //   yaLoTiene: true si es un juego que ella ya tenía antes de la consola. No llega envuelto ni trae Lazo: está abierto desde el primer día.
 //
 //   oculto:   true para guardar una ficha sin que se vea: no sale en el menú, ni en el álbum, ni la anuncia nadie. Para sacarla,
@@ -39,6 +42,7 @@
 // Un juego con url que la tablet no ha visto nunca llega envuelto: la consola enciende con Lazo y se desenvuelve al tocarlo.
 // Si se prefiere que lleguen ya abiertos, con la portada a la vista: llegaEnvuelto: false. (Así está desde el estreno: Lazo
 // sale igual la primera vez, a pantalla completa, y luego el juego ya está a la vista; un solo envoltorio, no dos.)
+// Para envolver solo uno: `envuelto: true` en su ficha.
 //
 // extras:   lo que Guiño tiene además de los juegos. Desde el estreno 3 se ven el álbum y Buenas noches; lo demás, escondido.
 //           false lo esconde del todo (ni botón, ni tecla, ni mando, ni aviso, ni fila,
@@ -77,9 +81,12 @@
       // montar.sh lo compila en golpe/ del mismo commit; con la web de siempre se juega junto si las dos salen del mismo código.
       { id: 'golpe', nombre: 'El golpe', url: 'https://colladolleraalejandro.github.io/golpe/', portada: 'portadas/golpe.jpg', luz: '255,206,96', vuelta: true,
         dentro: 'golpe/index.html', deCasa: 'huevo', turno: [] },
-      // Friolera: el regalo cerrado con llave (la última). Sin la llave, caja cerrada «Un regalo · se abre más adelante».
-      { id: 'friolera', nombre: 'Friolera', url: 'https://friolera.vercel.app/monte.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
-        dentro: 'friolera/monte.html', llave: 'abrigate',
+      // Friolera: el regalo (la última). Desde el 26-12-2026, sin llave: sale envuelta con su moño, sin nombre, y se desenvuelve al tocarla.
+      // (Hasta entonces iba cerrada con `llave: 'abrigate'`. Quien ya la abrió con ella la tiene abierta.)
+      // Es la nueva (consola/friolera-entera), hasta el final de su primer capítulo; va siempre dentro. La antigua sigue en friolera.vercel.app/monte.html.
+      // sinCromos: sin página en el álbum, porque los de cromos-lista.js son de la antigua y la nueva aún no da ninguno (propuesta: friolera-entera/informes/guino-1.md).
+      { id: 'friolera', nombre: 'Friolera', url: 'friolera/index.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
+        dentro: 'friolera/index.html', envuelto: true, sinCromos: true,
         deCasa: 'puntillas', turno: [
           { id: 'pillada', portada: 'portadas/friolera-pillada.jpg', cuando: 'noche' },
           { id: 'nieve', portada: 'portadas/friolera-nieve.jpg' },
