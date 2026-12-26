@@ -1,2 +1,2 @@
-Guiño 3f017c51, montada 23-12-2026 19:27. Juegos dentro: terrible friolera comisaria golpe marea-mansa ds.
+Guiño 4d723202 (solo cambia El golpe; lo demás, de 1c001c6b), montada 26-12-2026 11:08. Juegos dentro: terrible friolera comisaria golpe marea-mansa ds.
 Marea Mansa: dentro, la isla eb40171, con su nube en https://isla-umber.vercel.app/api/isla.
