@@ -1,0 +1,1 @@
+new URLSearchParams(globalThis.location?.search??``);var e=`silla`,t=e,n={silla:`segundo`};export{t as n,e as r,n as t};

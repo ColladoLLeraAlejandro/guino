@@ -83,7 +83,7 @@
         dentro: 'golpe/index.html', deCasa: 'huevo', turno: [] },
       // Friolera: el regalo (la última). Desde el 26-12-2026, sin llave: sale envuelta con su moño, sin nombre, y se desenvuelve al tocarla.
       // (Hasta entonces iba cerrada con `llave: 'abrigate'`. Quien ya la abrió con ella la tiene abierta.)
-      // Es la nueva (consola/friolera-entera), hasta el final de su primer capítulo; va siempre dentro. La antigua sigue en friolera.vercel.app/monte.html.
+      // Es la nueva (consola/friolera-entera), hasta el final de su segundo capítulo; va siempre dentro. La antigua sigue en friolera.vercel.app/monte.html.
       // sinCromos: sin página en el álbum, porque los de cromos-lista.js son de la antigua y la nueva aún no da ninguno (propuesta: friolera-entera/informes/guino-1.md).
       { id: 'friolera', nombre: 'Friolera', url: 'friolera/index.html', portada: 'portadas/friolera.jpg', luz: '150,176,255', vuelta: true,
         dentro: 'friolera/index.html', envuelto: true, sinCromos: true,

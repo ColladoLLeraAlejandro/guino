@@ -1,0 +1,1 @@
+export{r as almohadaEn}from"./cama-BHy6_NW6.js";

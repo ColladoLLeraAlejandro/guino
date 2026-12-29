@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-BnyTyFZV.js";import{S as e,g as t,r,s as n,x as i,y as a}from"./mando-rwTexz9p.js";await a().catch(()=>{}),r({clave:e,acciones:i}),t(()=>{window.parent===window?history.back():window.parent.postMessage({guino:`controles-ya`},location.origin)}),window.focus();var o=()=>{n(),requestAnimationFrame(o)};o();

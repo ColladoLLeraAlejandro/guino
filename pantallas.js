@@ -85,11 +85,21 @@
     capa = doc.createElement('div'); capa.id = 'pg'; capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true');
     if (enMando) capa.classList.add('pg-mando');
     capa.dataset.pantalla = o.cual || ''; capa.innerHTML = `<div class="pg-caja${o.cual === 'ajustes' || o.ancha ? ' pg-ancha' : ''}">${html}</div>`; doc.body.appendChild(capa);
-    ops = o; atras = o.atras || null;
+    ops = o; atras = o.atras || null; if (o.sujeta) suelta = sujeta(o.sujeta);
     capa.addEventListener('pointerdown', () => { if (enMando) { enMando = false; capa.classList.remove('pg-mando'); quitaFoco(); } }, true);
     return capa;
   }
-  function cierra() { if (!capa) return; capa.remove(); capa = null; ops = null; atras = null; }
+  // El «atrás» de la tableta, mientras se calibra un mando: algunos lo mandan con Select o con el de volver, y sacaba de Guiño. No se distingue del dedo, así que
+  // no saca nunca y se avisa (`alIntentar`). Con CloseWatcher si el navegador lo tiene; si no, con una entrada de más en el historial.
+  let suelta = null;
+  function sujeta(alIntentar) {
+    let viva = true, vela = null; const CW = global.CloseWatcher;
+    if (CW) { const pon = () => { try { vela = new CW(); vela.onclose = () => { vela = null; if (viva) { alIntentar(); pon(); } }; } catch (e) { vela = null; } }; pon(); }
+    const marca = { guinoSujeta: 1 }, empuja = () => { try { history.pushState(marca, ''); } catch (e) {} }, vuelto = () => { if (viva) { alIntentar(); empuja(); } };
+    empuja(); global.addEventListener('popstate', vuelto);
+    return () => { viva = false; global.removeEventListener('popstate', vuelto); if (vela) { vela.onclose = null; vela.destroy(); } if (history.state && history.state.guinoSujeta) history.back(); };
+  }
+  function cierra() { if (!capa) return; if (suelta) { const s = suelta; suelta = null; s(); } capa.remove(); capa = null; ops = null; atras = null; }
   const suena = (n, d) => { try { ops && ops.suena && ops.suena(n, d); } catch (e) {} };
 
   // ---------- el foco del mando ----------
@@ -275,8 +285,10 @@
         <button class="pg-b" data-que="saltar">Saltar</button>
         <button class="pg-b pg-ojo" data-que="cancelar">Cancelar</button>
       </div>
-      <div class="pg-pie">Pulsa en el mando lo que se pide. «Cancelar» o Escape: sale sin guardar.</div>`,
-      { cual: 'mando', suena: o.suena, sinMando: true, atras: () => ajustes(o) });
+      <div class="pg-pie" data-mando="salir" style="opacity:.85">Pulsa en el mando lo que se pide: ningún botón te saca de aquí. Para salir sin guardar, toca «Cancelar».</div>`,
+      { cual: 'mando', suena: o.suena, sinMando: true, sujeta: () => avisa(), atras: () => setTimeout(() => { if (capa !== c) return; if (tocado != null && performance.now() - tocado < 3000) avisa(); else ajustes(o); }, 90) });
+    // Escape puede venir del propio mando: si se acaba de tocar, no saca
+    let huella = '', tocado = null; const avisa = () => { const p = c.querySelector('[data-mando="salir"]'); p.textContent = 'Eso era «atrás», del mando o de la tableta. Aquí no saca: para salir, toca «Cancelar».'; p.style.opacity = 1; };
     const pide = c.querySelector('[data-mando="pide"]'), cuenta = c.querySelector('[data-mando="cuenta"]');
     function muestra() {
       const [k, nom] = MD.PIEZAS[paso];
@@ -296,6 +308,7 @@
     const gatillos = new Set();               // ejes que ya son un gatillo: al soltarlo vuelven a moverse y no son otra pulsación
     (function bucle() {
       if (capa !== c) return;
+      const h = MD.mandos().map(p => [...p.buttons].map(q => +(q.pressed || q.value > .5)).join('') + p.axes.map(v => Math.round(v * 2)).join()).join('|'); if (huella && h !== huella) tocado = performance.now(); huella = h;
       const ahora = busca(); let x = ahora && MD.nuevaPulsacion(antes, ahora, base); if (ahora) antes = ahora;
       if (x && x.e != null && gatillos.has(x.e)) x = null;
       // un gatillo que llega como eje va de su reposo (−1 o 0) al otro lado: se guarda el lado, no el valor del momento

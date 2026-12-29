@@ -1,0 +1,1 @@
+export{t as cabeza,n as default,r as pie}from"./tapar-MdWuXPqM.js";

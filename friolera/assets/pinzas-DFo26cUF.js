@@ -1,0 +1,1 @@
+export{t as default,n as hazPinza}from"./pinzas-DN59jPKE.js";

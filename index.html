@@ -234,6 +234,7 @@
   function abreAjustes() {
     if (fase !== 'menu' || PA.abierta() || juego || E.tEntra != null) return;
     suena('abre');
+    if (items.some(it => it.id === 'friolera' && it.tipo === 'juego' && it.dentro)) PA.extra({ id: 'controles-friolera', et: 'Controles de Friolera', boton: 'Ver y cambiar', abre: controlesFriolera });   // (envuelta aún, ni se nombra)
     PA.ajustes({ perfil: yo, suena,
       alCambiar(a) { perfiles = PF.cambia(perfiles, { ajustes: a }); guardaPerfil(); ponVolumen(); suena('mueve', { i: 1 }); },
       alNombre() { pideNombre(true, abreAjustes); },
@@ -242,6 +243,16 @@
         PF.olvida(); try { localStorage.removeItem(CLAVE); localStorage.removeItem(CLAVE_TURNO); } catch (e) {}
         location.reload();
       } });
+  }
+  // Los controles de Friolera, con su propio panel (friolera/controles.html): lo que se cambia aquí o dentro del juego es lo mismo. Mientras, el mando es suyo.
+  function controlesFriolera(vuelve, suena) {
+    const c = PA.abre(`<p class="pg-sub">Abriendo…</p><div class="pg-botones"><button class="pg-b" data-que="volver">Volver a Ajustes</button></div>`, { cual: 'controles', suena, sinMando: true, sujeta: () => pregunta(f, 'atras'), atras: () => { if (!pregunta(f, 'tecla')) fin(); } });
+    const f = document.createElement('iframe'); f.title = 'Controles de Friolera'; f.allow = 'gamepad'; f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;visibility:hidden';
+    function oye(e) { if (e.source === f.contentWindow && e.origin === location.origin && e.data && e.data.guino === 'controles-ya') fin(); }
+    function fin() { removeEventListener('message', oye); f.remove(); vuelve(); }
+    c.querySelector('[data-que="volver"]').addEventListener('click', fin); addEventListener('message', oye);
+    f.addEventListener('load', () => { let bien = false; try { bien = !!f.contentDocument.getElementById('capa'); } catch (e) {} if (!bien) return; puente(f); f.style.visibility = 'visible'; try { f.contentWindow.focus(); } catch (e) {} });   // (si no carga, se queda el botón de volver)
+    f.src = 'friolera/controles.html'; c.appendChild(f);
   }
   const ajustesBoton = PA.botonAjustes(abreAjustes);
   // El álbum de cromos (album.js): botón abajo a la izquierda; flecha abajo o C; cruceta abajo del mando.
@@ -348,7 +359,13 @@
   addEventListener('message', e => {
     if (juego && e.source === juego.contentWindow && e.origin === location.origin && e.data && e.data.guino === 'vuelve') cierraJuego();
   });
-  addEventListener('popstate', () => { if (juego) quitaJuego(); });
+  // Antes de salir por «atrás» se le pregunta al juego: si está calibrando el mando (Friolera, con sus Controles abiertos), se queda. Los demás no contestan y salen como siempre.
+  function pregunta(f, que) { try { const w = f.contentWindow; return !w.dispatchEvent(new w.CustomEvent('guino-atras', { cancelable: true, detail: que })); } catch (e) { return false; } }
+  addEventListener('popstate', () => {
+    if (!juego) return;
+    if (pregunta(juego, 'atras')) { try { history.pushState({ guinoJuego: 'friolera' }, ''); } catch (e) {} return; }
+    quitaJuego();
+  });
 
   // En una pestaña del navegador (no instalada en la pantalla de inicio), un toque de dedo pide la pantalla completa.
   // Como los juegos se abren dentro, se conserva al jugar y al volver.

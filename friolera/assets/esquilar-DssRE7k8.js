@@ -1,0 +1,1 @@
+export{t as default,n as tijeras}from"./esquilar-CjgdsYnI.js";

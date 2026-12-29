@@ -1,0 +1,1 @@
+export{p as PALETA,a as forma}from"./materia-TwjK115V.js";

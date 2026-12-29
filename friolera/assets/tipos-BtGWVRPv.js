@@ -1,0 +1,1 @@
+var e=[`usar`,`brrr`,`bola`,`nieve`,`correr`,`libreta`,`pausa`,`atras`];export{e as t};
